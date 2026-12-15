@@ -1,0 +1,58 @@
+# Node.js
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Build outputs
+out/
+dist/
+*.vsix
+
+# OS generated files
+.DS_Store
+.DS_Store?
+Thumbs.db
+
+# IDE files
+.vscode/settings.json
+.idea/
+
+
+AICodingDoc/
+# IDE files (Cursor, Kiro, Qoder, ZCode, DeepSeek Harness, Grok Build, Hermes & CodeBuddy)
+.vscode/
+.cursor/
+.cursorrules/
+.kiro/
+.qoder/
+.pi/
+.omp/
+.zcode/
+.dsh/
+.grok/
+.agents/
+.iflow/
+.gemini/
+.codex/
+.claude/
+.opencode/
+.workspace/
+.repo/
+.manifest/
+.aiassistant/
+.junie/
+.ai/
+.antigravitycli/
+.hermes/
+.codebuddy/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+# Secrets / local
+.env
+_orig_backup/
