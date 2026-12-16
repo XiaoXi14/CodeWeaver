@@ -516,12 +516,23 @@ class CodingAgent:
 
 def main():
     """Example usage"""
-    api_key = os.getenv("ANTHROPIC_API_KEY")
-    if not api_key:
-        print("Error: ANTHROPIC_API_KEY environment variable not set")
+    # Resolve provider / key / model from .env and environment variables
+    # (PROVIDER, DEEPSEEK_API_KEY, DEFAULT_MODEL, ...) instead of hardcoding Anthropic.
+    from config import Config
+    try:
+        Config.validate()
+        resolved = Config.resolve()
+    except ValueError as e:
+        print(f"Configuration error: {e}")
         return
     
-    agent = CodingAgent(api_key=api_key)
+    agent = CodingAgent(
+        api_key=resolved["api_key"],
+        model=resolved["model"],
+        base_url=resolved["base_url"],
+        provider=resolved["provider"],
+    )
+    print(f"Provider: {resolved['provider']} | Model: {resolved['model']}")
     
     user_query = "List all Python files in the current directory using the Glob tool"
     
