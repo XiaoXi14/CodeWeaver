@@ -161,16 +161,11 @@ class CodingAgentCLI:
             print()
             print(self.color("Please check your .env file configuration:", Colors.YELLOW))
             print(self.color("Example:", Colors.DIM))
-            print(self.color("  PROVIDER=anthropic", Colors.DIM))
-            print(self.color("  ANTHROPIC_API_KEY=your-anthropic-api-key", Colors.DIM))
-            print(self.color("  DEFAULT_MODEL=claude-sonnet-5", Colors.DIM))
-            print()
-            print(self.color("Or for DeepSeek:", Colors.DIM))
             print(self.color("  PROVIDER=deepseek", Colors.DIM))
             print(self.color("  DEEPSEEK_API_KEY=your-deepseek-api-key", Colors.DIM))
             print(self.color("  DEFAULT_MODEL=deepseek-flash", Colors.DIM))
             print()
-            print(self.color("Supported providers: anthropic, openai, openrouter, deepseek", Colors.DIM))
+            print(self.color("Supported providers: deepseek, openai, openrouter", Colors.DIM))
             print()
             sys.exit(1)
     
@@ -429,7 +424,7 @@ def build_parser() -> "argparse.ArgumentParser":
             "  # 离线查看全部可用工具（无需 API Key）\n"
             "  python main.py --list-tools\n\n"
             "  # 临时指定模型 / 供应商（覆盖 .env）\n"
-            "  python main.py --provider openrouter --model anthropic/claude-sonnet-4\n\n"
+            "  python main.py --provider deepseek --model deepseek-v4-pro\n\n"
             "配置：复制 .env.example 为 .env，填入所选供应商的 API Key。"
             "详见 README.md 与 PROVIDERS.md。"
         ),
@@ -447,13 +442,13 @@ def build_parser() -> "argparse.ArgumentParser":
     )
     parser.add_argument(
         "--provider",
-        choices=["anthropic", "openai", "openrouter", "deepseek"],
+        choices=["deepseek", "openai", "openrouter"],
         help="临时覆盖 .env 中的 PROVIDER 设置。",
     )
     parser.add_argument(
         "--model",
         metavar="模型名",
-        help="临时覆盖 .env 中的 DEFAULT_MODEL（例如 claude-sonnet-5）。",
+        help="临时覆盖 .env 中的 DEFAULT_MODEL（例如 deepseek-v4-pro）。",
     )
     parser.add_argument(
         "--base-url",
