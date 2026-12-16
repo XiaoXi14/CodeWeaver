@@ -56,3 +56,5 @@ htmlcov/
 # Secrets / local
 .env
 _orig_backup/
+# Book manuscript (local reference only)
+book/
