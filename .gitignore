@@ -58,3 +58,9 @@ htmlcov/
 _orig_backup/
 # Book manuscript (local reference only)
 book/
+# Downloaded benchmark data (reproducible via benchmark/load_swebench.py)
+benchmark/data/
+benchmark/repos/
+benchmark/workspaces/
+benchmark/runs/
+benchmark/eval/
