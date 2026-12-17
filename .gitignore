@@ -58,9 +58,9 @@ htmlcov/
 _orig_backup/
 # Book manuscript (local reference only)
 book/
-# Downloaded benchmark data (reproducible via benchmark/load_swebench.py)
+# Benchmark: 可重新生成或体积大的内容不提交
 benchmark/data/
 benchmark/repos/
 benchmark/workspaces/
-benchmark/runs/
 benchmark/eval/
+benchmark/runs/smoke/
