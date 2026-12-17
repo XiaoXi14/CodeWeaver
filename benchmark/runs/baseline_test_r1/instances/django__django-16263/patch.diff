@@ -1,0 +1,156 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce1..de2993f 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -550,9 +550,151 @@ class Query(BaseExpression):
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        if obj.annotations:
++            obj._strip_unused_annotations()
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 
++    def _strip_unused_annotations(self):
++        """
++        Strip annotations that aren't referenced by filters, ordering, other
++        annotations, or selected values. This is safe on a cloned query used
++        solely to compute a count.
++        """
++        annotations = self.annotations
++        annotation_ids = {}
++        for alias, annotation in annotations.items():
++            annotation_ids.setdefault(id(annotation), set()).add(alias)
++
++        referenced = set()
++        if self.annotation_select_mask is not None:
++            referenced.update(
++                alias for alias in self.annotation_select_mask if alias in annotations
++            )
++
++        def collect(exprs):
++            stack = list(exprs)
++            seen = set()
++            while stack:
++                expr = stack.pop()
++                if expr is None:
++                    continue
++                expr_id = id(expr)
++                if expr_id in seen:
++                    continue
++                seen.add(expr_id)
++                aliases = annotation_ids.get(expr_id)
++                if aliases:
++                    referenced.update(aliases)
++                if isinstance(expr, Ref):
++                    if expr.refs in annotations:
++                        referenced.add(expr.refs)
++                elif isinstance(expr, F):
++                    if expr.name in annotations:
++                        referenced.add(expr.name)
++                if isinstance(expr, Query):
++                    continue
++                if isinstance(expr, Node):
++                    stack.extend(expr.children)
++                elif hasattr(expr, "get_source_expressions"):
++                    stack.extend(expr.get_source_expressions())
++
++        # Ordering can reference annotations by alias or by expression.
++        for item in (*self.order_by, *self.extra_order_by):
++            if isinstance(item, str):
++                if item == "?":
++                    continue
++                name = item[1:] if item[0] in "+-" else item
++                parts = name.split(LOOKUP_SEP)
++                for n in range(1, len(parts) + 1):
++                    prefix = LOOKUP_SEP.join(parts[:n])
++                    if prefix in annotations:
++                        referenced.add(prefix)
++                        break
++            else:
++                collect((item,))
++        for name in self.distinct_fields:
++            if name in annotations:
++                referenced.add(name)
++        if isinstance(self.group_by, tuple):
++            collect(self.group_by)
++        collect(self.select)
++        collect((self.where,))
++
++        # Annotations referenced by other used annotations must also be kept.
++        pending = list(referenced)
++        processed = set()
++        while pending:
++            alias = pending.pop()
++            if alias in processed:
++                continue
++            processed.add(alias)
++            annotation = annotations.get(alias)
++            if annotation is None:
++                continue
++            before = len(referenced)
++            collect((annotation,))
++            if len(referenced) != before:
++                pending.extend(referenced - processed)
++
++        unused_aliases = [
++            alias for alias in annotations if alias not in referenced
++        ]
++        if not unused_aliases:
++            return
++
++        kept_ids = {
++            id(annotation)
++            for alias, annotation in annotations.items()
++            if alias not in unused_aliases
++        }
++        unrefed_ids = set()
++        for alias in unused_aliases:
++            annotation = annotations.pop(alias)
++            annotation_id = id(annotation)
++            if annotation_id in kept_ids or annotation_id in unrefed_ids:
++                continue
++            unrefed_ids.add(annotation_id)
++            self._unref_annotation_joins(annotation, annotation_ids)
++        if self.annotation_select_mask is not None:
++            self.annotation_select_mask.difference_update(unused_aliases)
++        self._annotation_select_cache = None
++
++    def _unref_annotation_joins(self, annotation, annotation_ids):
++        """
++        Release the join references introduced by an annotation expression.
++        """
++        stack = list(annotation.get_source_expressions())
++        seen = set()
++        while stack:
++            expr = stack.pop()
++            if expr is None:
++                continue
++            expr_id = id(expr)
++            if expr_id in seen:
++                continue
++            seen.add(expr_id)
++            if expr_id in annotation_ids:
++                # Reference to another annotation; its joins are released
++                # when that annotation is handled.
++                continue
++            if isinstance(expr, Col):
++                alias = expr.alias
++                while alias and alias in self.alias_map:
++                    join = self.alias_map[alias]
++                    if join.join_type is None:
++                        break
++                    if self.alias_refcount.get(alias, 0) > 0:
++                        self.unref_alias(alias)
++                    alias = join.parent_alias
++                continue
++            if isinstance(expr, Query):
++                continue
++            if isinstance(expr, Node):
++                stack.extend(expr.children)
++            elif hasattr(expr, "get_source_expressions"):
++                stack.extend(expr.get_source_expressions())
++
+     def has_filters(self):
+         return self.where
+ 

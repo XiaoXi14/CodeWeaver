@@ -1,0 +1,54 @@
+[
+  {
+    "role": "user",
+    "content": "[2026-12-17 17:39:54] You are working in a Python repository located at the current working directory.\nResolve the GitHub issue below by editing the repository's source code.\n\nRules:\n- Make the minimal source code change that fixes the issue.\n- Do not modify or delete existing tests.\n- You have no internet access. The project's dependencies may not be installed;\n  if running code or tests fails for environment reasons, rely on reading the code.\n- When you are done, reply with a short summary of the change and stop calling tools.\n\n<issue>\ninspect.signature() returns incorrect signature on manager methods.\nDescription\n\t \n\t\t(last modified by Shiva Kumar)\n\t \ninspect.signature returns incorrect signature information when used on queryset methods\nimport inspect\nfrom django.db import models\nclass Person(models.Model):\n\tname = models.CharField(max_length=100)\nprint(inspect.signature(Person.objects.bulk_create))\n# actual: (*args, **kwargs)\n# expected: (objs, batch_size=None, ignore_conflicts=False)\nipython and jupyter seem to internally use inspect.signature to show documentation when using the <obj>? command and they too show incorrect signature information:\n \nThe issue is due to the code at ​https://github.com/django/django/blob/fe2e1478464846638082219c933a4302e5cf3037/django/db/models/manager.py#L84\nAlthough we are ensuring the decorated method has the right name and docstring on lines 87 and 88, complete metadata is not copied.\nThe fix is to use functools.wraps instead of manually assigning name and docstring. wraps will take care of all the metadata and inspect.signature will return the expected output.\nIf the bug is acknowledged please assign the ticket to me, I would like to raise a PR for this.\n\n</issue>\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let's look at the file.",
+    "tool_calls": [
+      {
+        "id": "call_00_nEJeAGutv24O3T0F4HMF7217",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"limit\": 120}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_nEJeAGutv24O3T0F4HMF7217",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"total_lines\": 213, \"showing_lines\": \"1-120\", \"content\": \"     1|import copy\\n     2|import inspect\\n     3|from importlib import import_module\\n     4|\\n     5|from django.db import router\\n     6|from django.db.models.query import QuerySet\\n     7|\\n     8|\\n     9|class BaseManager:\\n    10|    # To retain order, track each time a Manager instance is created.\\n    11|    creation_counter = 0\\n    12|\\n    13|    # Set to True for the 'objects' managers that are automatically created.\\n    14|    auto_created = False\\n    15|\\n    16|    #: If set to True the manager will be serialized into migrations and will\\n    17|    #: thus be available in e.g. RunPython operations.\\n    18|    use_in_migrations = False\\n    19|\\n    20|    def __new__(cls, *args, **kwargs):\\n    21|        # Capture the arguments to make returning them trivial.\\n    22|        obj = super().__new__(cls)\\n    23|        obj._constructor_args = (args, kwargs)\\n    24|        return obj\\n    25|\\n    26|    def __init__(self):\\n    27|        super().__init__()\\n    28|        self._set_creation_counter()\\n    29|        self.model = None\\n    30|        self.name = None\\n    31|        self._db = None\\n    32|        self._hints = {}\\n    33|\\n    34|    def __str__(self):\\n    35|        \\\"\\\"\\\"Return \\\"app_label.model_label.manager_name\\\".\\\"\\\"\\\"\\n    36|        return \\\"%s.%s\\\" % (self.model._meta.label, self.name)\\n    37|\\n    38|    def __class_getitem__(cls, *args, **kwargs):\\n    39|        return cls\\n    40|\\n    41|    def deconstruct(self):\\n    42|        \\\"\\\"\\\"\\n    43|        Return a 5-tuple of the form (as_manager (True), manager_class,\\n    44|        queryset_class, args, kwargs).\\n    45|\\n    46|        Raise a ValueError if the manager is dynamically generated.\\n    47|        \\\"\\\"\\\"\\n    48|        qs_class = self._queryset_class\\n    49|        if getattr(self, \\\"_built_with_as_manager\\\", False):\\n    50|            # using MyQuerySet.as_manager()\\n    51|            return (\\n    52|                True,  # as_manager\\n    53|                None,  # manager_class\\n    54|                \\\"%s.%s\\\" % (qs_class.__module__, qs_class.__name__),  # qs_class\\n    55|                None,  # args\\n    56|                None,  # kwargs\\n    57|            )\\n    58|        else:\\n    59|            module_name = self.__module__\\n    60|            name = self.__class__.__name__\\n    61|            # Make sure it's actually there and not an inner class\\n    62|            module = import_module(module_name)\\n    63|            if not hasattr(module, name):\\n    64|                raise ValueError(\\n    65|                    \\\"Could not find manager %s in %s.\\\\n\\\"\\n    66|                    \\\"Please note that you need to inherit from managers you \\\"\\n    67|                    \\\"dynamically generated with 'from_queryset()'.\\\"\\n    68|                    % (name, module_name)\\n    69|                )\\n    70|            return (\\n    71|                False,  # as_manager\\n    72|                \\\"%s.%s\\\" % (module_name, name),  # manager_class\\n    73|                None,  # qs_class\\n    74|                self._constructor_args[0],  # args\\n    75|                self._constructor_args[1],  # kwargs\\n    76|            )\\n    77|\\n    78|    def check(self, **kwargs):\\n    79|        return []\\n    80|\\n    81|    @classmethod\\n    82|    def _get_queryset_methods(cls, queryset_class):\\n    83|        def create_method(name, method):\\n    84|            def manager_method(self, *args, **kwargs):\\n    85|                return getattr(self.get_queryset(), name)(*args, **kwargs)\\n    86|\\n    87|            manager_method.__name__ = method.__name__\\n    88|            manager_method.__doc__ = method.__doc__\\n    89|            return manager_method\\n    90|\\n    91|        new_methods = {}\\n    92|        for name, method in inspect.getmembers(\\n    93|            queryset_class, predicate=inspect.isfunction\\n    94|        ):\\n    95|            # Only copy missing methods.\\n    96|            if hasattr(cls, name):\\n    97|                continue\\n    98|            # Only copy public methods or methods with the attribute\\n    99|            # queryset_only=False.\\n   100|            queryset_only = getattr(method, \\\"queryset_only\\\", None)\\n   101|            if queryset_only or (queryset_only is None and name.startswith(\\\"_\\\")):\\n   102|                continue\\n   103|            # Copy the method onto the manager.\\n   104|            new_methods[name] = create_method(name, method)\\n   105|        return new_methods\\n   106|\\n   107|    @classmethod\\n   108|    def from_queryset(cls, queryset_class, class_name=None):\\n   109|        if class_name is None:\\n   110|            class_name = \\\"%sFrom%s\\\" % (cls.__name__, queryset_class.__name__)\\n   111|        return type(\\n   112|            class_name,\\n   113|            (cls,),\\n   114|            {\\n   115|                \\\"_queryset_class\\\": queryset_class,\\n   116|                **cls._get_queryset_methods(queryset_class),\\n   117|            },\\n   118|        )\\n   119|\\n   120|    def contribute_to_class(self, cls, name):\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 1, \"timestamp\": \"2026-12-17 17:39:58\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Use functools.wraps. Also need to handle name vs method.__name__? functools.wraps(method). Let's edit.\n\nActually the actual Django fix used functools.wraps(method). Let's apply.",
+    "tool_calls": [
+      {
+        "id": "call_00_IjbLyCSsh7DitdQevZIr5329",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"old_string\": \"import copy\\nimport inspect\\nfrom importlib import import_module\", \"new_string\": \"import copy\\nimport functools\\nimport inspect\\nfrom importlib import import_module\"}"
+      },
+      {
+        "id": "call_01_EmV2uU9nZMc3zGB5feAS1004",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"old_string\": \"        def create_method(name, method):\\n            def manager_method(self, *args, **kwargs):\\n                return getattr(self.get_queryset(), name)(*args, **kwargs)\\n\\n            manager_method.__name__ = method.__name__\\n            manager_method.__doc__ = method.__doc__\\n            return manager_method\", \"new_string\": \"        def create_method(name, method):\\n            @functools.wraps(method)\\n            def manager_method(self, *args, **kwargs):\\n                return getattr(self.get_queryset(), name)(*args, **kwargs)\\n\\n            return manager_method\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_IjbLyCSsh7DitdQevZIr5329",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"replacements\": 1, \"old_length\": 6917, \"new_length\": 6934, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 1, \"timestamp\": \"2026-12-17 17:40:01\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_EmV2uU9nZMc3zGB5feAS1004",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-15731/django/db/models/manager.py\", \"replacements\": 1, \"old_length\": 6934, \"new_length\": 6865, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 2, \"timestamp\": \"2026-12-17 17:40:01\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "Changed `create_method` in `django/db/models/manager.py` to use `functools.wraps(method)` instead of manually copying `__name__` and `__doc__`, so `inspect.signature()` correctly reports queryset method signatures on manager methods."
+  }
+]

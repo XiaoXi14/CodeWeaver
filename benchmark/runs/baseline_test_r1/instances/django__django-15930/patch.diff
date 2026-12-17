@@ -1,0 +1,173 @@
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index 7be4e16..98ffcc7 100644
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -233,6 +233,12 @@ class EmptyResultSet(Exception):
+     pass
+ 
+ 
++class FullResultSet(Exception):
++    """A database query predicate matches everything."""
++
++    pass
++
++
+ class SynchronousOnlyOperation(Exception):
+     """The user tried to call a sync-only function from an async context."""
+ 
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 822968e..1bc9c43 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -7,7 +7,7 @@ from collections import defaultdict
+ from decimal import Decimal
+ from uuid import UUID
+ 
+-from django.core.exceptions import EmptyResultSet, FieldError
++from django.core.exceptions import EmptyResultSet, FieldError, FullResultSet
+ from django.db import DatabaseError, NotSupportedError, connection
+ from django.db.models import fields
+ from django.db.models.constants import LOOKUP_SEP
+@@ -944,6 +944,8 @@ class Func(SQLiteNumericMixin, Expression):
+                 if empty_result_set_value is NotImplemented:
+                     raise
+                 arg_sql, arg_params = compiler.compile(Value(empty_result_set_value))
++            except FullResultSet:
++                arg_sql, arg_params = compiler.compile(Value(True))
+             sql_parts.append(arg_sql)
+             params.extend(arg_params)
+         data = {**self.extra, **extra_context}
+@@ -1298,8 +1300,14 @@ class When(Expression):
+         connection.ops.check_expression_support(self)
+         template_params = extra_context
+         sql_params = []
+-        condition_sql, condition_params = compiler.compile(self.condition)
+-        template_params["condition"] = condition_sql
++        try:
++            condition_sql, condition_params = compiler.compile(self.condition)
++        except FullResultSet:
++            condition_sql, condition_params = "1=1", []
++        # Filters that match everything are handled as empty strings in the
++        # WHERE clause, but in a CASE WHEN expression they should be treated
++        # as a match.
++        template_params["condition"] = condition_sql or "1=1"
+         sql_params.extend(condition_params)
+         result_sql, result_params = compiler.compile(self.result)
+         template_params["result"] = result_sql
+diff --git a/django/db/models/query_utils.py b/django/db/models/query_utils.py
+index d566cc1..e353dce 100644
+--- a/django/db/models/query_utils.py
++++ b/django/db/models/query_utils.py
+@@ -10,7 +10,7 @@ import inspect
+ import logging
+ from collections import namedtuple
+ 
+-from django.core.exceptions import FieldError
++from django.core.exceptions import FieldError, FullResultSet
+ from django.db import DEFAULT_DB_ALIAS, DatabaseError
+ from django.db.models.constants import LOOKUP_SEP
+ from django.utils import tree
+@@ -377,4 +377,7 @@ class FilteredRelation:
+         # Resolve the condition in Join.filtered_relation.
+         query = compiler.query
+         where = query.build_filtered_relation_q(self.condition, reuse=set(self.path))
+-        return compiler.compile(where)
++        try:
++            return compiler.compile(where)
++        except FullResultSet:
++            return "", []
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index cfac22a..aca425d 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -4,7 +4,7 @@ import re
+ from functools import partial
+ from itertools import chain
+ 
+-from django.core.exceptions import EmptyResultSet, FieldError
++from django.core.exceptions import EmptyResultSet, FieldError, FullResultSet
+ from django.db import DatabaseError, NotSupportedError
+ from django.db.models.constants import LOOKUP_SEP
+ from django.db.models.expressions import F, OrderBy, RawSQL, Ref, Value
+@@ -299,6 +299,9 @@ class SQLCompiler:
+                     sql, params = "0", ()
+                 else:
+                     sql, params = self.compile(Value(empty_result_set_value))
++            except FullResultSet:
++                sql, params = self.compile(Value(True))
++                sql, params = col.select_format(self, sql, params)
+             else:
+                 sql, params = col.select_format(self, sql, params)
+             ret.append((col, (sql, params), alias))
+@@ -620,9 +623,16 @@ class SQLCompiler:
+                         raise
+                     # Use a predicate that's always False.
+                     where, w_params = "0 = 1", []
+-                having, h_params = (
+-                    self.compile(self.having) if self.having is not None else ("", [])
+-                )
++                except FullResultSet:
++                    where, w_params = "", []
++                try:
++                    having, h_params = (
++                        self.compile(self.having)
++                        if self.having is not None
++                        else ("", [])
++                    )
++                except FullResultSet:
++                    having, h_params = "", []
+                 result = ["SELECT"]
+                 params = []
+ 
+diff --git a/django/db/models/sql/where.py b/django/db/models/sql/where.py
+index 42a4b05..0414f01 100644
+--- a/django/db/models/sql/where.py
++++ b/django/db/models/sql/where.py
+@@ -4,7 +4,7 @@ Code to manage the creation and SQL rendering of 'where' constraints.
+ import operator
+ from functools import reduce
+ 
+-from django.core.exceptions import EmptyResultSet
++from django.core.exceptions import EmptyResultSet, FullResultSet
+ from django.db.models.expressions import Case, When
+ from django.db.models.lookups import Exact
+ from django.utils import tree
+@@ -81,9 +81,9 @@ class WhereNode(tree.Node):
+     def as_sql(self, compiler, connection):
+         """
+         Return the SQL version of the where clause and the value to be
+-        substituted in. Return '', [] if this node matches everything,
+-        None, [] if this node is empty, and raise EmptyResultSet if this
+-        node can't match anything.
++        substituted in. Return '', [] if this node is empty, raise
++        EmptyResultSet if this node can't match anything, and raise
++        FullResultSet if it matches everything.
+         """
+         result = []
+         result_params = []
+@@ -112,6 +112,8 @@ class WhereNode(tree.Node):
+                 sql, params = compiler.compile(child)
+             except EmptyResultSet:
+                 empty_needed -= 1
++            except FullResultSet:
++                full_needed -= 1
+             else:
+                 if sql:
+                     result.append(sql)
+@@ -125,14 +127,14 @@ class WhereNode(tree.Node):
+             # counts.
+             if empty_needed == 0:
+                 if self.negated:
+-                    return "", []
++                    raise FullResultSet
+                 else:
+                     raise EmptyResultSet
+             if full_needed == 0:
+                 if self.negated:
+                     raise EmptyResultSet
+                 else:
+-                    return "", []
++                    raise FullResultSet
+         conn = " %s " % self.connector
+         sql_string = conn.join(result)
+         if sql_string:

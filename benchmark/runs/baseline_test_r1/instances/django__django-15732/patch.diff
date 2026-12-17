@@ -1,0 +1,25 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index f2ca8c8..48e6fb4 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -528,7 +528,10 @@ class BaseDatabaseSchemaEditor:
+         # Deleted uniques
+         for fields in olds.difference(news):
+             self._delete_composed_index(
+-                model, fields, {"unique": True}, self.sql_delete_unique
++                model,
++                fields,
++                {"unique": True, "primary_key": False},
++                self.sql_delete_unique,
+             )
+         # Created uniques
+         for field_names in news.difference(olds):
+@@ -548,7 +551,7 @@ class BaseDatabaseSchemaEditor:
+             self._delete_composed_index(
+                 model,
+                 fields,
+-                {"index": True, "unique": False},
++                {"index": True, "unique": False, "primary_key": False},
+                 self.sql_delete_index,
+             )
+         # Created indexes
