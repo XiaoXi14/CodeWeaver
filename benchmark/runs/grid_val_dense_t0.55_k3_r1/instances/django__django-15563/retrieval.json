@@ -1,0 +1,68 @@
+{
+  "query": {
+    "problem": "QuerySet.update() on a model with multiple inheritance updates rows in the wrong parent table, using primary keys from a different parent model and leaving the child instances unchanged.",
+    "context": [
+      "QuerySet.update()",
+      "models.Model multiple inheritance",
+      "multi-table inheritance parent links",
+      "QuerySet SQL compiler"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12273#0",
+      "score": 0.6399,
+      "bm25": 13.0239,
+      "source_instance": "django__django-12273",
+      "source_created_at": "2020-01-03T18:47:56Z",
+      "payload": {
+        "problem": "In multi-table inheritance, resetting the primary key of a child model instance to None does not force an insert; the save still updates the existing parent rows because the parent/child link primary keys are not synchronized or reset.",
+        "solution": "In Model._save_parents in django/db/models/base.py, when iterating meta.parents, distinguish between adding (self._state.adding) and existing objects: sync parent pk from the parent link field when adding, and when not adding, if either the parent pk or link field is None, set both to None so a new parent and child row are created on save.",
+        "context": [
+          "django.db.models.base",
+          "Model._save_parents",
+          "multi-table inheritance",
+          "meta.parents",
+          "primary key reset"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12965#1",
+      "score": 0.5759,
+      "bm25": 10.4763,
+      "source_instance": "django__django-12965",
+      "source_created_at": "2020-05-24T13:20:03Z",
+      "payload": {
+        "problem": "A Django-generated UPDATE/DELETE unexpectedly wraps the target in a self-referencing subquery (WHERE pk IN (SELECT pk FROM same_table ...)) instead of a direct statement, breaking LOCK TABLES and hurting performance.",
+        "solution": "The subquery fast-path is bypassed because the alias analysis doesn't see the base table; ensure the query's initial/base alias is registered (via query.get_initial_alias()) before the compiler decides whether an aliased/subquery form is required.",
+        "context": [
+          "django.db.models.sql",
+          "SQLDeleteCompiler",
+          "QuerySet.delete",
+          "get_initial_alias",
+          "subquery SQL generation"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13925#0",
+      "score": 0.5546,
+      "bm25": 12.9934,
+      "source_instance": "django__django-13925",
+      "source_created_at": "2021-01-21T08:08:55Z",
+      "payload": {
+        "problem": "A model system check (e.g. models.W042) fires incorrectly for concrete models whose primary key is inherited via multi-table inheritance (parent link), because the auto-created OneToOneField pk is mistaken for an auto-generated pk.",
+        "solution": "In the check method on Model (django/db/models/base.py, _check_default_pk), exclude pks that are OneToOneField with remote_field.parent_link, and skip abstract models, so only models truly lacking a user-defined pk trigger the warning.",
+        "context": [
+          "django/db/models/base.py",
+          "Model._check_default_pk",
+          "OneToOneField",
+          "models.W042",
+          "multi-table inheritance"
+        ]
+      }
+    }
+  ]
+}

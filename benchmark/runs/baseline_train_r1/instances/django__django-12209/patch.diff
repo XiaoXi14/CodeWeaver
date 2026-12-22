@@ -1,0 +1,75 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index e3b14a4..dd34bd8 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -447,6 +447,7 @@ class Model(metaclass=ModelBase):
+ 
+         for field in fields_iter:
+             is_related_object = False
++            field_used_default = False
+             # Virtual field
+             if field.attname not in kwargs and field.column is None:
+                 continue
+@@ -462,6 +463,7 @@ class Model(metaclass=ModelBase):
+                             val = kwargs.pop(field.attname)
+                         except KeyError:
+                             val = field.get_default()
++                            field_used_default = True
+                 else:
+                     try:
+                         val = kwargs.pop(field.attname)
+@@ -471,8 +473,10 @@ class Model(metaclass=ModelBase):
+                         # get_default() to be evaluated, and then not used.
+                         # Refs #12057.
+                         val = field.get_default()
++                        field_used_default = True
+             else:
+                 val = field.get_default()
++                field_used_default = True
+ 
+             if is_related_object:
+                 # If we are passed a related instance, set it using the
+@@ -484,6 +488,10 @@ class Model(metaclass=ModelBase):
+             else:
+                 if val is not _DEFERRED:
+                     _setattr(self, field.attname, val)
++                    if field_used_default and field.primary_key and field.has_default():
++                        if not hasattr(self._state, '_pk_default_values'):
++                            self._state._pk_default_values = {}
++                        self._state._pk_default_values[field.attname] = val
+ 
+         if kwargs:
+             property_names = opts._property_names
+@@ -840,19 +848,30 @@ class Model(metaclass=ModelBase):
+                        if f.name in update_fields or f.attname in update_fields]
+ 
+         pk_val = self._get_pk_val(meta)
++        pk_generated = False
+         if pk_val is None:
+             pk_val = meta.pk.get_pk_value_on_save(self)
+             setattr(self, meta.pk.attname, pk_val)
++            pk_generated = True
+         pk_set = pk_val is not None
+         if not pk_set and (force_update or update_fields):
+             raise ValueError("Cannot force an update in save() with no primary key.")
+         updated = False
++        pk_default_values = getattr(self._state, '_pk_default_values', {})
+         # Skip an UPDATE when adding an instance and primary key has a default.
+         if (
++            not raw and
+             not force_insert and
+             self._state.adding and
+-            self._meta.pk.default and
+-            self._meta.pk.default is not NOT_PROVIDED
++            meta.pk.default and
++            meta.pk.default is not NOT_PROVIDED and
++            (
++                pk_generated or
++                (
++                    meta.pk.attname in pk_default_values and
++                    pk_default_values[meta.pk.attname] == pk_val
++                )
++            )
+         ):
+             force_insert = True
+         # If possible, try an UPDATE. If that doesn't update anything, do an INSERT.

@@ -1,0 +1,83 @@
+{
+  "query": {
+    "problem": "Migration autodetector raises a KeyError when a model and one of its fields are both renamed in the same changeset, because the old model name is no longer present in the new project state while generating renamed fields.",
+    "context": [
+      "django.db.migrations.autodetector",
+      "MigrationAutodetector.generate_renamed_fields",
+      "MigrationAutodetector._detect_changes",
+      "makemigrations"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12754#0",
+      "score": 0.7955,
+      "bm25": 12.4369,
+      "source_instance": "django__django-12754",
+      "source_created_at": "2020-04-19T10:59:30Z",
+      "payload": {
+        "problem": "Makemigrations generates operations in an order that fails at migrate time with a FieldError when a new model subclass (inheriting from a base model in another app) reuses a field name that is being simultaneously removed from that base model.",
+        "solution": "In MigrationAutodetector._detect_changes / dependency collection (where model dependencies on cross-app base models are added), also add a dependency on the removed field(s) of the old base model: when the new model's bases reference an external app model whose name is unchanged, diff the old vs new base model state fields and append (base_app_label, base_name, field_name, False) dependencies for fields present in both the new model and the removed set.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector",
+          "cross-app model inheritance",
+          "operation ordering dependencies"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11740#0",
+      "score": 0.7078,
+      "bm25": 17.9818,
+      "source_instance": "django__django-11740",
+      "source_created_at": "2019-09-03T10:44:38Z",
+      "payload": {
+        "problem": "Converting a non-relational field (e.g. UUIDField/IntegerField) into a ForeignKey/relational field produces an AlterField migration without a dependency on the referenced model's app, causing 'Related model ... cannot be resolved'.",
+        "solution": "In MigrationAutodetector._generate_altered_fields, compute dependencies via self._get_dependencies_for_foreign_key(new_field) for fields with a remote_field.model and pass them to the AlterField operation's dependencies argument.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector._generate_altered_fields",
+          "_get_dependencies_for_foreign_key",
+          "AlterField"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14999#0",
+      "score": 0.6858,
+      "bm25": 3.0354,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14580#0",
+      "score": 0.6376,
+      "bm25": 6.7369,
+      "source_instance": "django__django-14580",
+      "source_created_at": "2021-07-01T07:38:03Z",
+      "payload": {
+        "problem": "Generated migration files reference symbols like models.Model (or other serialized special-case types) without adding the required import statement, causing NameError at migration import time.",
+        "solution": "In django/db/migrations/serializer.py, special-case serializers (e.g. TypeSerializer.serialize) must return the needed import along with the string representation; add the missing import tuple entry for the affected special case.",
+        "context": [
+          "django.db.migrations.serializer",
+          "TypeSerializer",
+          "BaseSequenceSerializer",
+          "migration writer imports"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[iter 1]
+  tool: Read
+  tool: Bash
+[iter 2]
+  tool: Read
+[iter 3]
+  tool: Edit
+[iter 4]
+  tool: Bash
+[iter 5]
+  tool: Bash
+[iter 6]

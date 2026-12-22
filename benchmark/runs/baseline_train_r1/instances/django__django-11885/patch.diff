@@ -1,0 +1,56 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index ae82d26..a285dd4 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -1,4 +1,4 @@
+-from collections import Counter
++from collections import Counter, defaultdict
+ from itertools import chain
+ from operator import attrgetter
+ 
+@@ -67,9 +67,9 @@ class Collector:
+         # Initially, {model: {instances}}, later values become lists.
+         self.data = {}
+         self.field_updates = {}  # {model: {(field, value): {instances}}}
+-        # fast_deletes is a list of queryset-likes that can be deleted without
+-        # fetching the objects into memory.
+-        self.fast_deletes = []
++        # fast_deletes is a mapping of model to a list of queryset-likes that
++        # can be deleted without fetching the objects into memory.
++        self.fast_deletes = defaultdict(list)
+ 
+         # Tracks deletion-order dependency for databases without transactions
+         # or ability to defer constraint checks. Only concrete model classes
+@@ -191,7 +191,7 @@ class Collector:
+         If 'keep_parents' is True, data of parent model's will be not deleted.
+         """
+         if self.can_fast_delete(objs):
+-            self.fast_deletes.append(objs)
++            self.fast_deletes[objs.model].append(objs)
+             return
+         new_objs = self.add(objs, source, nullable,
+                             reverse_dependency=reverse_dependency)
+@@ -225,7 +225,7 @@ class Collector:
+                 for batch in batches:
+                     sub_objs = self.related_objects(related, batch)
+                     if self.can_fast_delete(sub_objs, from_field=field):
+-                        self.fast_deletes.append(sub_objs)
++                        self.fast_deletes[sub_objs.model].append(sub_objs)
+                     else:
+                         related_model = related.related_model
+                         # Non-referenced fields can be deferred if no signal
+@@ -310,9 +310,12 @@ class Collector:
+                     )
+ 
+             # fast deletes
+-            for qs in self.fast_deletes:
++            for model, qs_list in self.fast_deletes.items():
++                qs = qs_list[0]
++                for other_qs in qs_list[1:]:
++                    qs = qs | other_qs
+                 count = qs._raw_delete(using=self.using)
+-                deleted_counter[qs.model._meta.label] += count
++                deleted_counter[model._meta.label] += count
+ 
+             # update fields
+             for model, instances_for_fieldvalues in self.field_updates.items():

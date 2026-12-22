@@ -1,0 +1,96 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8733.36it/s]
+记忆库 memory/bank/baseline_train_r1：165 条，tau=0.6 k=4 query_mode=rewrite retrieval=dense
+共 21 题，已完成 0 题，run_id=grid_val_dense_t0.6_k4_r1
+
+===== [1/21] django__django-15128 =====
+检索命中 3 条：[('django__django-15022#1', 0.6499), ('django__django-11490#0', 0.6373), ('django__django-12965#0', 0.6228)]
+finish=done iters=20 tools=31 patch_lines=47
+
+===== [2/21] django__django-15161 =====
+检索命中 0 条：[]
+finish=done iters=19 tools=39 patch_lines=52
+
+===== [3/21] django__django-15252 =====
+检索命中 0 条：[]
+finish=done iters=46 tools=74 patch_lines=19
+
+===== [4/21] django__django-15268 =====
+检索命中 2 条：[('django__django-13786#0', 0.6233), ('django__django-12708#0', 0.608)]
+finish=done iters=7 tools=9 patch_lines=21
+
+===== [5/21] django__django-15278 =====
+检索命中 1 条：[('django__django-11740#0', 0.6011)]
+finish=done iters=5 tools=5 patch_lines=16
+
+===== [6/21] django__django-15280 =====
+检索命中 0 条：[]
+finish=done iters=21 tools=28 patch_lines=34
+
+===== [7/21] django__django-15315 =====
+检索命中 3 条：[('django__django-13401#0', 0.6579), ('django__django-14672#0', 0.6096), ('django__django-14915#0', 0.6067)]
+finish=done iters=4 tools=3 patch_lines=17
+
+===== [8/21] django__django-15375 =====
+检索命中 3 条：[('django__django-11603#0', 0.6534), ('django__django-10880#0', 0.624), ('django__django-12663#0', 0.6064)]
+finish=done iters=6 tools=7 patch_lines=15
+
+===== [9/21] django__django-15380 =====
+检索命中 4 条：[('django__django-12754#0', 0.7955), ('django__django-11740#0', 0.7078), ('django__django-14999#0', 0.6858), ('django__django-14580#0', 0.6376)]
+finish=done iters=5 tools=4 patch_lines=13
+
+===== [10/21] django__django-15382 =====
+检索命中 4 条：[('django__django-11265#0', 0.6528), ('django__django-14351#0', 0.6219), ('django__django-11265#1', 0.6119), ('django__django-12663#0', 0.6064)]
+finish=done iters=22 tools=39 patch_lines=30
+
+===== [11/21] django__django-15467 =====
+检索命中 4 条：[('django__django-12406#0', 0.7424), ('django__django-12406#1', 0.6766), ('django__django-13964#0', 0.6116), ('django__django-12713#0', 0.6081)]
+finish=done iters=4 tools=3 patch_lines=14
+
+===== [12/21] django__django-15499 =====
+检索命中 1 条：[('django__django-12754#0', 0.6268)]
+finish=done iters=7 tools=8 patch_lines=24
+
+===== [13/21] django__django-15503 =====
+检索命中 2 条：[('django__django-13346#0', 0.6967), ('django__django-13346#1', 0.6213)]
+finish=done iters=9 tools=9 patch_lines=20
+
+===== [14/21] django__django-15525 =====
+检索命中 1 条：[('django__django-11740#0', 0.601)]
+finish=done iters=6 tools=5 patch_lines=15
+
+===== [15/21] django__django-15554 =====
+检索命中 4 条：[('django__django-11265#1', 0.7069), ('django__django-15022#1', 0.7012), ('django__django-11265#0', 0.6519), ('django__django-12965#0', 0.6356)]
+finish=done iters=22 tools=30 patch_lines=18
+
+===== [16/21] django__django-15561 =====
+检索命中 2 条：[('django__django-14999#0', 0.6879), ('django__django-11740#0', 0.6021)]
+finish=done iters=10 tools=17 patch_lines=12
+
+===== [17/21] django__django-15563 =====
+检索命中 1 条：[('django__django-12273#0', 0.6399)]
+finish=done iters=25 tools=33 patch_lines=65
+
+===== [18/21] django__django-15569 =====
+检索命中 0 条：[]
+finish=done iters=3 tools=3 patch_lines=12
+
+===== [19/21] django__django-15572 =====
+检索命中 1 条：[('django__django-14771#0', 0.6472)]
+finish=done iters=9 tools=8 patch_lines=22
+
+===== [20/21] django__django-15629 =====
+检索命中 1 条：[('django__django-11740#0', 0.6744)]
+finish=done iters=24 tools=53 patch_lines=88
+
+===== [21/21] django__django-15695 =====
+检索命中 0 条：[]
+finish=done iters=23 tools=36 patch_lines=41
+
+完成。判分文件：/Users/hb35353/workForFun/coding-agent/benchmark/runs/grid_val_dense_t0.6_k4_r1/preds.jsonl
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10092.12it/s]
+记忆库 memory/bank/baseline_train_r1：165 条，tau=0.6 k=4 query_mode=rewrite retrieval=dense
+共 21 题，已完成 21 题，run_id=grid_val_dense_t0.6_k4_r1
+
+完成。判分文件：/Users/hb35353/workForFun/coding-agent/benchmark/runs/grid_val_dense_t0.6_k4_r1/preds.jsonl

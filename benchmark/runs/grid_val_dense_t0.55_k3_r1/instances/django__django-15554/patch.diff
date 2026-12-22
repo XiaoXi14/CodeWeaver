@@ -1,0 +1,33 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 54f3258..b9b67dc 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -805,7 +805,13 @@ class Query(BaseExpression):
+ 
+         # Create a new alias for this table.
+         if alias_list:
+-            alias = "%s%d" % (self.alias_prefix, len(self.alias_map) + 1)
++            if (
++                filtered_relation is not None
++                and filtered_relation.alias not in self.alias_map
++            ):
++                alias = filtered_relation.alias
++            else:
++                alias = "%s%d" % (self.alias_prefix, len(self.alias_map) + 1)
+             alias_list.append(alias)
+         else:
+             # The first occurrence of a table uses the table name directly.
+@@ -1027,7 +1033,12 @@ class Query(BaseExpression):
+         reuse_aliases = [
+             a
+             for a, j in self.alias_map.items()
+-            if (reuse is None or a in reuse) and j.equals(join)
++            if (reuse is None or a in reuse)
++            and j.equals(join)
++            and (
++                join.filtered_relation is None
++                or j.filtered_relation == join.filtered_relation
++            )
+         ]
+         if reuse_aliases:
+             if join.table_alias in reuse_aliases:

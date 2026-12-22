@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "Unregistering a lookup does not clear the lookup cache, so stale cached lookups remain after unregistration.",
+    "context": [
+      "django/db/models/query_utils.py",
+      "RegisterLookupMixin",
+      "register_lookup",
+      "_unregister_lookup",
+      "schema.tests.SchemaTests.test_func_unique_constraint_lookups"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13964#1",
+      "score": 0.5986,
+      "bm25": 1.723,
+      "source_instance": "django__django-13964",
+      "source_created_at": "2021-02-02T17:07:43Z",
+      "payload": {
+        "problem": "Stale FK value assigned at relation-assignment time is never refreshed when the related object's primary key is subsequently populated, causing silent data loss or deferred FK violations.",
+        "solution": "Ensure the save-time FK synchronization uses the field's configured empty-value sentinel (field.empty_values) rather than the assumption that an unset FK is None, covering char/string-based non-auto primary keys.",
+        "context": [
+          "django/db/models/base.py",
+          "field.empty_values",
+          "non-auto primary keys",
+          "ForeignKey"
+        ]
+      }
+    }
+  ]
+}

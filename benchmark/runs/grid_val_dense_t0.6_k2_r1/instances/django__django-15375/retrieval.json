@@ -1,0 +1,49 @@
+{
+  "query": {
+    "problem": "Calling aggregate() with an aggregate that has a default argument after annotate() generates invalid SQL referencing the subquery without selecting the aggregate expression.",
+    "context": [
+      "django.db.models.query.QuerySet.aggregate",
+      "django.db.models.aggregates",
+      "annotate",
+      "subquery",
+      "default argument"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11603#0",
+      "score": 0.6534,
+      "bm25": 13.5947,
+      "source_instance": "django__django-11603",
+      "source_created_at": "2019-07-28T18:14:23Z",
+      "payload": {
+        "problem": "A built-in aggregate raises an error when passed a DISTINCT argument because it does not opt in to distinct support, even though the underlying SQL aggregate supports it.",
+        "solution": "Set allow_distinct = True on the aggregate class in django/db/models/aggregates.py (Aggregate subclasses declare this class attribute and the base Aggregate.__init__ validates it).",
+        "context": [
+          "django/db/models/aggregates.py",
+          "Aggregate",
+          "allow_distinct",
+          "aggregates"
+        ]
+      }
+    },
+    {
+      "id": "django__django-10880#0",
+      "score": 0.624,
+      "bm25": 11.8878,
+      "source_instance": "django__django-10880",
+      "source_created_at": "2019-01-21T00:22:36Z",
+      "payload": {
+        "problem": "Aggregate SQL generation concatenates keyword prefixes like DISTINCT directly with expression SQL, producing malformed queries (e.g. 'COUNT(DISTINCTCASE WHEN ...)') when an aggregate combines distinct with an expression or filter.",
+        "solution": "In django/db/models/aggregates.py Aggregate.as_sql, include trailing whitespace in extra_context['distinct'] ('DISTINCT ') so the keyword token is properly separated from the following template placeholder regardless of whether an expression is inserted.",
+        "context": [
+          "django/db/models/aggregates.py",
+          "Aggregate.as_sql",
+          "distinct aggregate",
+          "Func SQL templates"
+        ]
+      }
+    }
+  ]
+}

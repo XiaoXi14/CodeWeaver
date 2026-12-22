@@ -1,0 +1,44 @@
+21 题待判，本地已有 21 个镜像，需要拉取 0 个
+拉取完成：成功 0，失败 0
+Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/hb35353/.cache/huggingface/datasets/SWE-bench___swe-bench_verified/default/0.0.0/78f471bf655a3137b2e8a75af1501690ec009ec3 (last modified on Thu Dec 17 17:08:25 2026).
+Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/hb35353/.cache/huggingface/datasets/SWE-bench___swe-bench_verified/default/0.0.0/78f471bf655a3137b2e8a75af1501690ec009ec3 (last modified on Thu Dec 17 17:08:25 2026).
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]  5%|▍         | 1/21 [00:32<10:52, 32.62s/it]1 ran successfully, 0 failed:   5%|▍         | 1/21 [00:32<10:52, 32.62s/it]1 ran successfully, 0 failed:  10%|▉         | 2/21 [00:36<05:50, 18.44s/it]2 ran successfully, 0 failed:  10%|▉         | 2/21 [00:36<05:50, 18.44s/it]2 ran successfully, 0 failed:  14%|█▍        | 3/21 [01:02<06:15, 20.86s/it]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [01:02<06:15, 20.86s/it]3 ran successfully, 0 failed:  19%|█▉        | 4/21 [01:05<04:36, 16.26s/it]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [01:05<04:36, 16.26s/it]4 ran successfully, 0 failed:  24%|██▍       | 5/21 [01:30<04:49, 18.08s/it]5 ran successfully, 0 failed:  24%|██▍       | 5/21 [01:30<04:49, 18.08s/it]5 ran successfully, 0 failed:  29%|██▊       | 6/21 [01:35<03:59, 16.00s/it]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [01:35<03:59, 16.00s/it]6 ran successfully, 0 failed:  33%|███▎      | 7/21 [01:58<03:56, 16.86s/it]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [01:58<03:56, 16.86s/it]7 ran successfully, 0 failed:  38%|███▊      | 8/21 [02:03<03:20, 15.42s/it]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [02:03<03:20, 15.42s/it]8 ran successfully, 0 failed:  43%|████▎     | 9/21 [02:32<03:23, 16.94s/it]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [02:32<03:23, 16.94s/it]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [02:32<02:47, 15.25s/it]10 ran successfully, 0 failed:  52%|█████▏    | 11/21 [03:01<02:45, 16.52s/it]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [03:01<02:45, 16.52s/it]11 ran successfully, 0 failed:  57%|█████▋    | 12/21 [03:07<02:20, 15.59s/it]12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [03:07<02:20, 15.59s/it]12 ran successfully, 0 failed:  62%|██████▏   | 13/21 [03:36<02:12, 16.62s/it]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [03:36<02:12, 16.62s/it]13 ran successfully, 0 failed:  67%|██████▋   | 14/21 [03:39<01:49, 15.70s/it]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [03:39<01:49, 15.70s/it]14 ran successfully, 0 failed:  71%|███████▏  | 15/21 [04:05<01:38, 16.38s/it]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [04:05<01:38, 16.38s/it]15 ran successfully, 0 failed:  76%|███████▌  | 16/21 [04:07<01:17, 15.49s/it]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [04:07<01:17, 15.49s/it]16 ran successfully, 0 failed:  81%|████████  | 17/21 [04:32<01:04, 16.01s/it]17 ran successfully, 0 failed:  81%|████████  | 17/21 [04:32<01:04, 16.01s/it]17 ran successfully, 0 failed:  86%|████████▌ | 18/21 [04:35<00:45, 15.30s/it]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [04:35<00:45, 15.30s/it]18 ran successfully, 0 failed:  90%|█████████ | 19/21 [05:04<00:32, 16.05s/it]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [05:04<00:32, 16.05s/it]19 ran successfully, 0 failed:  95%|█████████▌| 20/21 [05:05<00:15, 15.28s/it]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [05:05<00:15, 15.28s/it]20 ran successfully, 0 failed: 100%|██████████| 21/21 [05:42<00:00, 16.33s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [05:42<00:00, 16.33s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [05:42<00:00, 16.33s/it]
+All instances run.
+Total instances: 21
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 0
+Instances resolved: 18
+Instances unresolved: 3
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 21
+Report written to coding-agent-memory.grid_val_dense_t0.6_k4_r1.json
+
+仍没有判分结果：0 题
+Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/hb35353/.cache/huggingface/datasets/SWE-bench___swe-bench_verified/default/0.0.0/78f471bf655a3137b2e8a75af1501690ec009ec3 (last modified on Thu Dec 17 17:08:25 2026).
+Using the latest cached version of the dataset since SWE-bench/SWE-bench_Verified couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /Users/hb35353/.cache/huggingface/datasets/SWE-bench___swe-bench_verified/default/0.0.0/78f471bf655a3137b2e8a75af1501690ec009ec3 (last modified on Thu Dec 17 17:08:25 2026).
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]1 ran successfully, 0 failed:   5%|▍         | 1/21 [00:00<00:00, 254.90it/s]2 ran successfully, 0 failed:  10%|▉         | 2/21 [00:00<00:00, 500.22it/s]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [00:00<00:00, 340.56it/s]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [00:00<00:00, 450.14it/s]5 ran successfully, 0 failed:  24%|██▍       | 5/21 [00:00<00:00, 476.78it/s]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [00:00<00:00, 567.91it/s]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [00:00<00:00, 602.14it/s]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [00:00<00:00, 683.22it/s]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [00:00<00:00, 667.56it/s]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [00:00<00:00, 737.68it/s]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [00:00<00:00, 757.52it/s]12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [00:00<00:00, 824.74it/s]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [00:00<00:00, 814.59it/s]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [00:00<00:00, 873.31it/s]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [00:00<00:00, 868.35it/s]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [00:00<00:00, 922.40it/s]17 ran successfully, 0 failed:  81%|████████  | 17/21 [00:00<00:00, 888.09it/s]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [00:00<00:00, 937.74it/s]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [00:00<00:00, 939.79it/s]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [00:00<00:00, 984.93it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 858.97it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 854.66it/s]
+All instances run.
+Total instances: 500
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 479
+Instances resolved: 18
+Instances unresolved: 3
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 64
+Report written to coding-agent-memory.grid_val_dense_t0.6_k4_r1.json

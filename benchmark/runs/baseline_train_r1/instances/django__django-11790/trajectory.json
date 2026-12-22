@@ -1,0 +1,168 @@
+[
+  {
+    "role": "user",
+    "content": "[2026-12-21 14:34:29] You are working in a Python repository located at the current working directory.\nResolve the GitHub issue below by editing the repository's source code.\n\nRules:\n- Make the minimal source code change that fixes the issue.\n- Do not modify or delete existing tests.\n- You have no internet access. The project's dependencies may not be installed;\n  if running code or tests fails for environment reasons, rely on reading the code.\n- When you are done, reply with a short summary of the change and stop calling tools.\n\n<issue>\nAuthenticationForm's username field doesn't set maxlength HTML attribute.\nDescription\n\t\nAuthenticationForm's username field doesn't render with maxlength HTML attribute anymore.\nRegression introduced in #27515 and 5ceaf14686ce626404afb6a5fbd3d8286410bf13.\n​https://groups.google.com/forum/?utm_source=digest&utm_medium=email#!topic/django-developers/qnfSqro0DlA\n​https://forum.djangoproject.com/t/possible-authenticationform-max-length-regression-in-django-2-1/241\n\n</issue>\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me look at the repository. This is Django. The issue is AuthenticationForm's username field doesn't set maxlength HTML attribute. Regression from #27515 and commit 5ceaf14686ce626404afb6a5fbd3d8286410bf13.\n\nLet me find AuthenticationForm and the commit context.",
+    "tool_calls": [
+      {
+        "id": "call_00_YhlMIQb2EsXGBU77QOZw7610",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"class AuthenticationForm\", \"output_mode\": \"files_with_matches\"}"
+      },
+      {
+        "id": "call_01_y7gxYcy5rKkNk5cAg3aU8576",
+        "name": "Bash",
+        "arguments": "{\"command\": \"cd /Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790 && git log --oneline -5 && git status\", \"description\": \"Show git log and status\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_YhlMIQb2EsXGBU77QOZw7610",
+    "content": "{\"pattern\": \"class AuthenticationForm\", \"output\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/tests/auth_tests/test_forms.py\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/docs/topics/auth/default.txt\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"matches\": 3, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 1, \"timestamp\": \"2026-12-21 14:34:34\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_y7gxYcy5rKkNk5cAg3aU8576",
+    "content": "{\"output\": \"286ea52 base\\nOn branch main\\nnothing to commit, working tree clean\", \"exit_code\": 0, \"shell_id\": \"default\", \"working_directory\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790\", \"_metadata\": {\"tool\": \"Bash\", \"call_number\": 1, \"timestamp\": \"2026-12-21 14:34:34\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_00_ET_8VDmaCM06NgWNMy32syo4638",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"offset\": 170, \"limit\": 100}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_ET_8VDmaCM06NgWNMy32syo4638",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"total_lines\": 435, \"showing_lines\": \"171-270\", \"content\": \"   171|        strip=False,\\n   172|        widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}),\\n   173|    )\\n   174|\\n   175|    error_messages = {\\n   176|        'invalid_login': _(\\n   177|            \\\"Please enter a correct %(username)s and password. Note that both \\\"\\n   178|            \\\"fields may be case-sensitive.\\\"\\n   179|        ),\\n   180|        'inactive': _(\\\"This account is inactive.\\\"),\\n   181|    }\\n   182|\\n   183|    def __init__(self, request=None, *args, **kwargs):\\n   184|        \\\"\\\"\\\"\\n   185|        The 'request' parameter is set for custom auth use by subclasses.\\n   186|        The form data comes in via the standard 'data' kwarg.\\n   187|        \\\"\\\"\\\"\\n   188|        self.request = request\\n   189|        self.user_cache = None\\n   190|        super().__init__(*args, **kwargs)\\n   191|\\n   192|        # Set the max length and label for the \\\"username\\\" field.\\n   193|        self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)\\n   194|        self.fields['username'].max_length = self.username_field.max_length or 254\\n   195|        if self.fields['username'].label is None:\\n   196|            self.fields['username'].label = capfirst(self.username_field.verbose_name)\\n   197|\\n   198|    def clean(self):\\n   199|        username = self.cleaned_data.get('username')\\n   200|        password = self.cleaned_data.get('password')\\n   201|\\n   202|        if username is not None and password:\\n   203|            self.user_cache = authenticate(self.request, username=username, password=password)\\n   204|            if self.user_cache is None:\\n   205|                raise self.get_invalid_login_error()\\n   206|            else:\\n   207|                self.confirm_login_allowed(self.user_cache)\\n   208|\\n   209|        return self.cleaned_data\\n   210|\\n   211|    def confirm_login_allowed(self, user):\\n   212|        \\\"\\\"\\\"\\n   213|        Controls whether the given User may log in. This is a policy setting,\\n   214|        independent of end-user authentication. This default behavior is to\\n   215|        allow login by active users, and reject login by inactive users.\\n   216|\\n   217|        If the given user cannot log in, this method should raise a\\n   218|        ``forms.ValidationError``.\\n   219|\\n   220|        If the given user may log in, this method should return None.\\n   221|        \\\"\\\"\\\"\\n   222|        if not user.is_active:\\n   223|            raise forms.ValidationError(\\n   224|                self.error_messages['inactive'],\\n   225|                code='inactive',\\n   226|            )\\n   227|\\n   228|    def get_user(self):\\n   229|        return self.user_cache\\n   230|\\n   231|    def get_invalid_login_error(self):\\n   232|        return forms.ValidationError(\\n   233|            self.error_messages['invalid_login'],\\n   234|            code='invalid_login',\\n   235|            params={'username': self.username_field.verbose_name},\\n   236|        )\\n   237|\\n   238|\\n   239|class PasswordResetForm(forms.Form):\\n   240|    email = forms.EmailField(\\n   241|        label=_(\\\"Email\\\"),\\n   242|        max_length=254,\\n   243|        widget=forms.EmailInput(attrs={'autocomplete': 'email'})\\n   244|    )\\n   245|\\n   246|    def send_mail(self, subject_template_name, email_template_name,\\n   247|                  context, from_email, to_email, html_email_template_name=None):\\n   248|        \\\"\\\"\\\"\\n   249|        Send a django.core.mail.EmailMultiAlternatives to `to_email`.\\n   250|        \\\"\\\"\\\"\\n   251|        subject = loader.render_to_string(subject_template_name, context)\\n   252|        # Email subject *must not* contain newlines\\n   253|        subject = ''.join(subject.splitlines())\\n   254|        body = loader.render_to_string(email_template_name, context)\\n   255|\\n   256|        email_message = EmailMultiAlternatives(subject, body, from_email, [to_email])\\n   257|        if html_email_template_name is not None:\\n   258|            html_email = loader.render_to_string(html_email_template_name, context)\\n   259|            email_message.attach_alternative(html_email, 'text/html')\\n   260|\\n   261|        email_message.send()\\n   262|\\n   263|    def get_users(self, email):\\n   264|        \\\"\\\"\\\"Given an email, return matching user(s) who should receive a reset.\\n   265|\\n   266|        This allows subclasses to more easily customize the default policies\\n   267|        that prevent inactive users and users with unusable passwords from\\n   268|        resetting their password.\\n   269|        \\\"\\\"\\\"\\n   270|        active_users = UserModel._default_manager.filter(**{\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 1, \"timestamp\": \"2026-12-21 14:34:39\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The issue: setting self.fields['username'].max_length after widget construction doesn't update widget.attrs['maxlength']. In Django, the maxlength HTML attribute is set in field widget via widget_attrs during form field init. Setting max_length afterward won't update it.\n\nLet's look at how the username field is defined and what the fix should be. The upstream Django fix for #30513 (or similar) is:\n\n```python\nself.fields['username'].max_length = self.username_field.max_length or 254\nself.fields['username'].widget.attrs['maxlength'] = self.fields['username'].max_length\n```\n\nLet me check the form definition lines 150-175.",
+    "tool_calls": [
+      {
+        "id": "call_00_GpRVWUoS3ejdeWv1LhIu9200",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"offset\": 155, \"limit\": 25}"
+      },
+      {
+        "id": "call_01_L4L8CT6tlnYhc9PZTVky8173",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"maxlength\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/tests/auth_tests/test_forms.py\", \"output_mode\": \"content\", \"-n\": true}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_GpRVWUoS3ejdeWv1LhIu9200",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"total_lines\": 435, \"showing_lines\": \"156-180\", \"content\": \"   156|    def clean_password(self):\\n   157|        # Regardless of what the user provides, return the initial value.\\n   158|        # This is done here, rather than on the field, because the\\n   159|        # field does not have access to the initial value\\n   160|        return self.initial.get('password')\\n   161|\\n   162|\\n   163|class AuthenticationForm(forms.Form):\\n   164|    \\\"\\\"\\\"\\n   165|    Base class for authenticating users. Extend this to get a form that accepts\\n   166|    username/password logins.\\n   167|    \\\"\\\"\\\"\\n   168|    username = UsernameField(widget=forms.TextInput(attrs={'autofocus': True}))\\n   169|    password = forms.CharField(\\n   170|        label=_(\\\"Password\\\"),\\n   171|        strip=False,\\n   172|        widget=forms.PasswordInput(attrs={'autocomplete': 'current-password'}),\\n   173|    )\\n   174|\\n   175|    error_messages = {\\n   176|        'invalid_login': _(\\n   177|            \\\"Please enter a correct %(username)s and password. Note that both \\\"\\n   178|            \\\"fields may be case-sensitive.\\\"\\n   179|        ),\\n   180|        'inactive': _(\\\"This account is inactive.\\\"),\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 2, \"timestamp\": \"2026-12-21 14:34:44\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_L4L8CT6tlnYhc9PZTVky8173",
+    "content": "{\"pattern\": \"maxlength\", \"output\": \"No matches found.\", \"matches\": 0, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 2, \"timestamp\": \"2026-12-21 14:34:44\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me check UsernameField definition and how max_length affects widget attrs. Also check #27515 commit - probably changed max_length to set on field after init, and UsernameField. Let's see top of forms.py.",
+    "tool_calls": [
+      {
+        "id": "call_00_aSvrqGX21wq67gDMBX5K7995",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"offset\": 1, \"limit\": 30}"
+      },
+      {
+        "id": "call_01_6fFMyZOCV4DNvz8qbyEj9572",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"class UsernameField\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django\", \"output_mode\": \"content\", \"-A\": 10, \"-n\": true}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_aSvrqGX21wq67gDMBX5K7995",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"total_lines\": 435, \"showing_lines\": \"2-31\", \"content\": \"     2|\\n     3|from django import forms\\n     4|from django.contrib.auth import (\\n     5|    authenticate, get_user_model, password_validation,\\n     6|)\\n     7|from django.contrib.auth.hashers import (\\n     8|    UNUSABLE_PASSWORD_PREFIX, identify_hasher,\\n     9|)\\n    10|from django.contrib.auth.models import User\\n    11|from django.contrib.auth.tokens import default_token_generator\\n    12|from django.contrib.sites.shortcuts import get_current_site\\n    13|from django.core.mail import EmailMultiAlternatives\\n    14|from django.template import loader\\n    15|from django.utils.encoding import force_bytes\\n    16|from django.utils.http import urlsafe_base64_encode\\n    17|from django.utils.text import capfirst\\n    18|from django.utils.translation import gettext, gettext_lazy as _\\n    19|\\n    20|UserModel = get_user_model()\\n    21|\\n    22|\\n    23|class ReadOnlyPasswordHashWidget(forms.Widget):\\n    24|    template_name = 'auth/widgets/read_only_password_hash.html'\\n    25|    read_only = True\\n    26|\\n    27|    def get_context(self, name, value, attrs):\\n    28|        context = super().get_context(name, value, attrs)\\n    29|        summary = []\\n    30|        if not value or value.startswith(UNUSABLE_PASSWORD_PREFIX):\\n    31|            summary.append({'label': gettext(\\\"No password set.\\\")})\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 3, \"timestamp\": \"2026-12-21 14:34:48\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_6fFMyZOCV4DNvz8qbyEj9572",
+    "content": "{\"pattern\": \"class UsernameField\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\\n--\\n60::class UsernameField(forms.CharField):\\n61:-    def to_python(self, value):\\n62:-        return unicodedata.normalize('NFKC', super().to_python(value))\\n63:-\\n64:-    def widget_attrs(self, widget):\\n65:-        return {\\n66:-            **super().widget_attrs(widget),\\n67:-            'autocapitalize': 'none',\\n68:-            'autocomplete': 'username',\\n69:-        }\\n70:-\", \"matches\": 1, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 3, \"timestamp\": \"2026-12-21 14:34:48\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The fix: after setting max_length, update widget attrs maxlength. Let's see how upstream fixed it. Django commit for ticket #30513 \"Fixed #30513 -- Made AuthenticationForm's username field render maxlength attribute.\" Likely:\n\n```python\nself.fields['username'].max_length = self.username_field.max_length or 254\nif self.fields['username'].label is None:\n    self.fields['username'].label = capfirst(self.username_field.verbose_name)\n```\n\nMaybe they removed setting max_length in __init__ and instead made UsernameField subclass use widget_attrs? Let's think. The regression #27515 changed User model username field max_length from 254 to 150. AuthenticationForm sets max_length dynamically based on UserModel. In older code, maybe they did:\n\n```python\nself.fields['username'].widget.attrs['maxlength'] = ...\n```\n\nLet me look at git history? Only base commit. Let me inspect UsernameField and form field init to understand. In forms.CharField, max_length used in widget_attrs? Let's check.",
+    "tool_calls": [
+      {
+        "id": "call_00_CmdDIKciFZa2PbvKQqvx9565",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"def widget_attrs\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms/fields.py\", \"output_mode\": \"content\", \"-A\": 12, \"-n\": true}"
+      },
+      {
+        "id": "call_01_YZowoMfv0ZWSR2U9nafP6537",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"maxlength\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms\", \"output_mode\": \"content\", \"-n\": true}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_CmdDIKciFZa2PbvKQqvx9565",
+    "content": "{\"pattern\": \"def widget_attrs\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms/fields.py\\n--\\n166::    def widget_attrs(self, widget):\\n167:-        \\\"\\\"\\\"\\n168:-        Given a Widget instance (*not* a Widget class), return a dictionary of\\n169:-        any HTML attributes that should be added to the Widget, based on this\\n170:-        Field.\\n171:-        \\\"\\\"\\\"\\n172:-        return {}\\n173:-\\n174:-    def has_changed(self, initial, data):\\n175:-        \\\"\\\"\\\"Return True if data differs from initial.\\\"\\\"\\\"\\n176:-        # Always return False if the field is disabled since self.bound_data\\n177:-        # always uses the initial value in this case.\\n178:-        if self.disabled:\\n--\\n231::    def widget_attrs(self, widget):\\n232:-        attrs = super().widget_attrs(widget)\\n233:-        if self.max_length is not None and not widget.is_hidden:\\n234:-            # The HTML attribute is maxlength, not max_length.\\n235:-            attrs['maxlength'] = str(self.max_length)\\n236:-        if self.min_length is not None and not widget.is_hidden:\\n237:-            # The HTML attribute is minlength, not min_length.\\n238:-            attrs['minlength'] = str(self.min_length)\\n239:-        return attrs\\n240:-\\n241:-\\n242:-class IntegerField(Field):\\n243:-    widget = NumberInput\\n--\\n278::    def widget_attrs(self, widget):\\n279:-        attrs = super().widget_attrs(widget)\\n280:-        if isinstance(widget, NumberInput):\\n281:-            if self.min_value is not None:\\n282:-                attrs['min'] = self.min_value\\n283:-            if self.max_value is not None:\\n284:-                attrs['max'] = self.max_value\\n285:-        return attrs\\n286:-\\n287:-\\n288:-class FloatField(IntegerField):\\n289:-    default_error_messages = {\\n290:-        'invalid': _('Enter a number.'),\\n--\\n316::    def widget_attrs(self, widget):\\n317:-        attrs = super().widget_attrs(widget)\\n318:-        if isinstance(widget, NumberInput) and 'step' not in widget.attrs:\\n319:-            attrs.setdefault('step', 'any')\\n320:-        return attrs\\n321:-\\n322:-\\n323:-class DecimalField(IntegerField):\\n324:-    default_error_messages = {\\n325:-        'invalid': _('Enter a number.'),\\n326:-    }\\n327:-\\n328:-    def __init__(self, *, max_value=None, min_value=None, max_digits=None, decimal_places=None, **kwargs):\\n--\\n358::    def widget_attrs(self, widget):\\n359:-        attrs = super().widget_attrs(widget)\\n360:-        if isinstance(widget, NumberInput) and 'step' not in widget.attrs:\\n361:-            if self.decimal_places is not None:\\n362:-                # Use exponential notation for small values since they might\\n363:-                # be parsed as 0 otherwise. ref #20765\\n364:-                step = str(Decimal(1).scaleb(-self.decimal_places)).lower()\\n365:-            else:\\n366:-                step = 'any'\\n367:-            attrs.setdefault('step', step)\\n368:-        return attrs\\n369:-\\n370:-\\n--\\n648::    def widget_attrs(self, widget):\\n649:-        attrs = super().widget_attrs(widget)\\n650:-        if isinstance(widget, FileInput) and 'accept' not in widget.attrs:\\n651:-            attrs.setdefault('accept', 'image/*')\\n652:-        return attrs\\n653:-\\n654:-\\n655:-class URLField(CharField):\\n656:-    widget = URLInput\\n657:-    default_error_messages = {\\n658:-        'invalid': _('Enter a valid URL.'),\\n659:-    }\\n660:-    default_validators = [validators.URLValidator()]\", \"matches\": 6, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 4, \"timestamp\": \"2026-12-21 14:34:52\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_YZowoMfv0ZWSR2U9nafP6537",
+    "content": "{\"pattern\": \"maxlength\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms/fields.py\\n--\\n234::            # The HTML attribute is maxlength, not max_length.\\n235::            attrs['maxlength'] = str(self.max_length)\", \"matches\": 2, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 5, \"timestamp\": \"2026-12-21 14:34:52\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The widget_attrs is computed at field.bind time? Let's inspect Field.__init__ and BoundField/build_widget. Widget attrs from field are computed in field.__init__ via widget.attrs.update(self.widget_attrs(widget)) perhaps. Let's check.",
+    "tool_calls": [
+      {
+        "id": "call_00_l3cWvfmxeIQPcW6DORrl3861",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms/fields.py\", \"offset\": 80, \"limit\": 70}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_l3cWvfmxeIQPcW6DORrl3861",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/forms/fields.py\", \"total_lines\": 1202, \"showing_lines\": \"81-150\", \"content\": \"    81|        # label_suffix -- Suffix to be added to the label. Overrides\\n    82|        #                 form's label_suffix.\\n    83|        self.required, self.label, self.initial = required, label, initial\\n    84|        self.show_hidden_initial = show_hidden_initial\\n    85|        self.help_text = help_text\\n    86|        self.disabled = disabled\\n    87|        self.label_suffix = label_suffix\\n    88|        widget = widget or self.widget\\n    89|        if isinstance(widget, type):\\n    90|            widget = widget()\\n    91|        else:\\n    92|            widget = copy.deepcopy(widget)\\n    93|\\n    94|        # Trigger the localization machinery if needed.\\n    95|        self.localize = localize\\n    96|        if self.localize:\\n    97|            widget.is_localized = True\\n    98|\\n    99|        # Let the widget know whether it should display as required.\\n   100|        widget.is_required = self.required\\n   101|\\n   102|        # Hook into self.widget_attrs() for any Field-specific HTML attributes.\\n   103|        extra_attrs = self.widget_attrs(widget)\\n   104|        if extra_attrs:\\n   105|            widget.attrs.update(extra_attrs)\\n   106|\\n   107|        self.widget = widget\\n   108|\\n   109|        messages = {}\\n   110|        for c in reversed(self.__class__.__mro__):\\n   111|            messages.update(getattr(c, 'default_error_messages', {}))\\n   112|        messages.update(error_messages or {})\\n   113|        self.error_messages = messages\\n   114|\\n   115|        self.validators = [*self.default_validators, *validators]\\n   116|\\n   117|        super().__init__()\\n   118|\\n   119|    def prepare_value(self, value):\\n   120|        return value\\n   121|\\n   122|    def to_python(self, value):\\n   123|        return value\\n   124|\\n   125|    def validate(self, value):\\n   126|        if value in self.empty_values and self.required:\\n   127|            raise ValidationError(self.error_messages['required'], code='required')\\n   128|\\n   129|    def run_validators(self, value):\\n   130|        if value in self.empty_values:\\n   131|            return\\n   132|        errors = []\\n   133|        for v in self.validators:\\n   134|            try:\\n   135|                v(value)\\n   136|            except ValidationError as e:\\n   137|                if hasattr(e, 'code') and e.code in self.error_messages:\\n   138|                    e.message = self.error_messages[e.code]\\n   139|                errors.extend(e.error_list)\\n   140|        if errors:\\n   141|            raise ValidationError(errors)\\n   142|\\n   143|    def clean(self, value):\\n   144|        \\\"\\\"\\\"\\n   145|        Validate the given value and return its \\\"cleaned\\\" value as an\\n   146|        appropriate Python object. Raise ValidationError for any errors.\\n   147|        \\\"\\\"\\\"\\n   148|        value = self.to_python(value)\\n   149|        self.validate(value)\\n   150|        self.run_validators(value)\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 4, \"timestamp\": \"2026-12-21 14:34:56\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The username field is declared without max_length. So at init, no maxlength attr. Then in AuthenticationForm.__init__, max_length is set after widget attrs computed. Need to update widget attrs too.\n\nWhat's the canonical upstream fix? Let me recall Django ticket #30513. Patch likely:\n\n```python\nclass AuthenticationForm(forms.Form):\n    ...\n    def __init__(self, request=None, *args, **kwargs):\n        ...\n        # Set the max length and label for the \"username\" field.\n        self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)\n        username_max_length = self.username_field.max_length or 254\n        self.fields['username'].max_length = username_max_length\n        if self.fields['username'].label is None:\n            self.fields['username'].label = capfirst(self.username_field.verbose_name)\n```\n\nMaybe fix was to add `self.fields['username'].widget.attrs['maxlength'] = username_max_length`. Let me check actual Django source current: In modern Django contrib/auth/forms.py AuthenticationForm.__init__:\n\n```python\n        # Set the max length and label for the \"username\" field.\n        self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)\n        username_max_length = self.username_field.max_length or 254\n        self.fields[\"username\"].max_length = username_max_length\n        self.fields[\"username\"].widget.attrs[\"maxlength\"] = username_max_length\n        if self.fields[\"username\"].label is None:\n            self.fields[\"username\"].label = capfirst(self.username_field.verbose_name)\n```\n\nYes that's the modern code. Apply that. Note maxlength value maybe should be str? Modern Django uses username_max_length directly (int), widget attrs render fine. Actually I recall `self.fields['username'].widget.attrs['maxlength'] = username_max_length`. Let me implement.",
+    "tool_calls": [
+      {
+        "id": "call_00_pTRleOuPGfdkjZ3F7AVB6022",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"old_string\": \"        self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)\\n        self.fields['username'].max_length = self.username_field.max_length or 254\\n        if self.fields['username'].label is None:\", \"new_string\": \"        self.username_field = UserModel._meta.get_field(UserModel.USERNAME_FIELD)\\n        username_max_length = self.username_field.max_length or 254\\n        self.fields['username'].max_length = username_max_length\\n        self.fields['username'].widget.attrs['maxlength'] = username_max_length\\n        if self.fields['username'].label is None:\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_pTRleOuPGfdkjZ3F7AVB6022",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/baseline_train_r1/django__django-11790/django/contrib/auth/forms.py\", \"replacements\": 1, \"old_length\": 15633, \"new_length\": 15763, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 1, \"timestamp\": \"2026-12-21 14:35:02\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "Fixed `AuthenticationForm.__init__` in `django/contrib/auth/forms.py:193` to sync the username field's `max_length` to the widget's `maxlength` HTML attribute."
+  }
+]

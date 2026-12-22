@@ -1,0 +1,68 @@
+{
+  "query": {
+    "problem": "RenameIndex crashes when an unnamed auto-generated index for unique_together is renamed backward and then re-applied forward.",
+    "context": [
+      "django.db.migrations",
+      "RenameIndex",
+      "unique_together",
+      "database_backwards",
+      "database_forwards"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14999#0",
+      "score": 0.6,
+      "bm25": 6.4229,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12708#0",
+      "score": 0.5875,
+      "bm25": 18.7468,
+      "source_instance": "django__django-12708",
+      "source_created_at": "2020-04-12T22:20:59Z",
+      "payload": {
+        "problem": "Deleting a composed index raises 'Found wrong number of constraints' when another constraint (e.g. a unique_together) exists on the exact same fields, because constraint lookup matches both.",
+        "solution": "In BaseDatabaseSchemaEditor._delete_composed_index() callers, narrow the constraint_type filter to exclude the other constraint kind — e.g. pass {'index': True, 'unique': False} (or symmetrically {'unique': True, 'index': False}) so only the intended index/constraint is selected.",
+        "context": [
+          "django/db/backends/base/schema.py",
+          "BaseDatabaseSchemaEditor._delete_composed_index",
+          "index_together",
+          "unique_together",
+          "migrations"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12754#0",
+      "score": 0.5693,
+      "bm25": 3.1048,
+      "source_instance": "django__django-12754",
+      "source_created_at": "2020-04-19T10:59:30Z",
+      "payload": {
+        "problem": "Makemigrations generates operations in an order that fails at migrate time with a FieldError when a new model subclass (inheriting from a base model in another app) reuses a field name that is being simultaneously removed from that base model.",
+        "solution": "In MigrationAutodetector._detect_changes / dependency collection (where model dependencies on cross-app base models are added), also add a dependency on the removed field(s) of the old base model: when the new model's bases reference an external app model whose name is unchanged, diff the old vs new base model state fields and append (base_app_label, base_name, field_name, False) dependencies for fields present in both the new model and the removed set.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector",
+          "cross-app model inheritance",
+          "operation ordering dependencies"
+        ]
+      }
+    }
+  ]
+}

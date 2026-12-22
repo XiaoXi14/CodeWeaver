@@ -1,0 +1,28 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index d69c244..de94dc6 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1666,11 +1666,22 @@ class Query(BaseExpression):
+             filter_expr = (filter_lhs, OuterRef(filter_rhs.name))
+         # Generate the inner query.
+         query = Query(self.model)
++        # The subquery must know about the filtered relations used by the
++        # filter expression in order to apply their join conditions.
++        query._filtered_relations = self._filtered_relations
+         query.add_filter(filter_expr)
+         query.clear_ordering(True)
+         # Try to have as simple as possible subquery -> trim leading joins from
+         # the subquery.
+-        trimmed_prefix, contains_louter = query.trim_start(names_with_path)
++        if filter_lhs.split(LOOKUP_SEP, 1)[0] in self._filtered_relations:
++            # Keep the filtered relation join in the subquery; trimming the
++            # leading join would discard its condition.
++            pk = self.model._meta.pk
++            query.set_select([pk.get_col(query.get_initial_alias())])
++            trimmed_prefix = pk.name
++            contains_louter = False
++        else:
++            trimmed_prefix, contains_louter = query.trim_start(names_with_path)
+ 
+         # Add extra check to make sure the selected field will not be null
+         # since we are adding an IN <subquery> clause. This prevents the

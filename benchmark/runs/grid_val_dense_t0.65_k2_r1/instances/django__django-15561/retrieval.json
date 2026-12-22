@@ -1,0 +1,31 @@
+{
+  "query": {
+    "problem": "AlterField migrations generate unnecessary table-rebuild SQL on SQLite for db-transparent changes like adding or modifying field choices, whereas other backends emit no SQL.",
+    "context": [
+      "django.db.migrations.operations.fields.AlterField",
+      "SQLite schema editor",
+      "field choices"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14999#0",
+      "score": 0.6879,
+      "bm25": 14.8836,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    }
+  ]
+}

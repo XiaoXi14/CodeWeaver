@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Migration optimizer leaves redundant remove-then-add pairs of AlterUniqueTogether/AlterIndexTogether operations on the same model instead of reducing them to a single operation.",
+    "context": [
+      "django.db.migrations.optimizer",
+      "AlterUniqueTogether",
+      "AlterIndexTogether",
+      "migration optimization"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

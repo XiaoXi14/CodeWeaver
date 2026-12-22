@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "A model field's hash value changes after the field is assigned to a model class, breaking dictionary membership for fields used as keys before model attachment.",
+    "context": [
+      "django.db.models.Field",
+      "Field.__hash__",
+      "model field immutability",
+      "dict keys"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13401#0",
+      "score": 0.6579,
+      "bm25": 8.5645,
+      "source_instance": "django__django-13401",
+      "source_created_at": "2020-09-09T11:19:00Z",
+      "payload": {
+        "problem": "Copies of the same field (e.g., inherited from an abstract base model) compare equal and hash identically across different concrete models, causing deduplication in sets/dicts.",
+        "solution": "In django/db/models/fields/__init__.py, make Field.__eq__ compare both creation_counter and the owning model (using getattr(self, 'model', None) since unbound fields have no model), and update Field.__hash__ to hash the same tuple so equal fields have equal hashes.",
+        "context": [
+          "django.db.models.fields",
+          "Field.__eq__",
+          "Field.__hash__",
+          "abstract models",
+          "creation_counter"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14672#0",
+      "score": 0.6096,
+      "bm25": 1.752,
+      "source_instance": "django__django-14672",
+      "source_created_at": "2021-07-20T10:47:34Z",
+      "payload": {
+        "problem": "A model metadata object defines an identity/hash tuple containing a field that can be a list or other unhashable container, causing TypeError: unhashable type: 'list' when hashing the object during model checks.",
+        "solution": "In the model relation/field class (e.g., django/db/models/fields/reverse_related.py), wrap any potentially unhashable attribute included in the identity tuple with make_hashable() before adding it, matching existing patterns like limit_choices_to.",
+        "context": [
+          "reverse_related.py",
+          "ManyToManyRel",
+          "ForeignObjectRel.identity",
+          "make_hashable",
+          "model checks"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14915#0",
+      "score": 0.6067,
+      "bm25": 3.3701,
+      "source_instance": "django__django-14915",
+      "source_created_at": "2021-09-29T22:00:15Z",
+      "payload": {
+        "problem": "A wrapper object defined with an equality method (__eq__) is used as a dict key or set member but lacks __hash__, causing 'unhashable type' errors even though it compares equal to underlying primitive values.",
+        "solution": "Add a __hash__ method that delegates to the wrapped value's hash (and ensure it stays consistent with __eq__, which already unwraps other's .value), in django/forms/models.py's ModelChoiceIteratorValue.",
+        "context": [
+          "django/forms/models.py",
+          "ModelChoiceIteratorValue",
+          "ModelChoiceIterator",
+          "select widget value equality/hashing"
+        ]
+      }
+    }
+  ]
+}

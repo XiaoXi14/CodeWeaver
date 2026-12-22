@@ -1,0 +1,78 @@
+[
+  {
+    "role": "user",
+    "content": "[2026-12-21 12:12:18] You are working in a Python repository located at the current working directory.\nResolve the GitHub issue below by editing the repository's source code.\n\nRules:\n- Make the minimal source code change that fixes the issue.\n- Do not modify or delete existing tests.\n- You have no internet access. The project's dependencies may not be installed;\n  if running code or tests fails for environment reasons, rely on reading the code.\n- When you are done, reply with a short summary of the change and stop calling tools.\n\n<issue>\ndjango.utils.http.parse_http_date two digit year check is incorrect\nDescription\n\t \n\t\t(last modified by Ad Timmering)\n\t \nRFC 850 does not mention this, but in RFC 7231 (and there's something similar in RFC 2822), there's the following quote:\nRecipients of a timestamp value in rfc850-date format, which uses a\ntwo-digit year, MUST interpret a timestamp that appears to be more\nthan 50 years in the future as representing the most recent year in\nthe past that had the same last two digits.\nCurrent logic is hard coded to consider 0-69 to be in 2000-2069, and 70-99 to be 1970-1999, instead of comparing versus the current year.\n\n</issue>\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me find the function.",
+    "tool_calls": [
+      {
+        "id": "call_00_fd22IlDdxh7qgXoFooyt7565",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"def parse_http_date\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848\", \"output_mode\": \"content\", \"-A\": 40}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_fd22IlDdxh7qgXoFooyt7565",
+    "content": "{\"pattern\": \"def parse_http_date\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/django/utils/http.py\\n--\\n:def parse_http_date(date):\\n-    \\\"\\\"\\\"\\n-    Parse a date format as specified by HTTP RFC7231 section 7.1.1.1.\\n-\\n-    The three formats allowed by the RFC are accepted, even if only the first\\n-    one is still in widespread use.\\n-\\n-    Return an integer expressed in seconds since the epoch, in UTC.\\n-    \\\"\\\"\\\"\\n-    # email.utils.parsedate() does the job for RFC1123 dates; unfortunately\\n-    # RFC7231 makes it mandatory to support RFC850 dates too. So we roll\\n-    # our own RFC-compliant parsing.\\n-    for regex in RFC1123_DATE, RFC850_DATE, ASCTIME_DATE:\\n-        m = regex.match(date)\\n-        if m is not None:\\n-            break\\n-    else:\\n-        raise ValueError(\\\"%r is not in a valid HTTP date format\\\" % date)\\n-    try:\\n-        year = int(m.group('year'))\\n-        if year < 100:\\n-            if year < 70:\\n-                year += 2000\\n-            else:\\n-                year += 1900\\n-        month = MONTHS.index(m.group('mon').lower()) + 1\\n-        day = int(m.group('day'))\\n-        hour = int(m.group('hour'))\\n-        min = int(m.group('min'))\\n-        sec = int(m.group('sec'))\\n-        result = datetime.datetime(year, month, day, hour, min, sec)\\n-        return calendar.timegm(result.utctimetuple())\\n-    except Exception as exc:\\n-        raise ValueError(\\\"%r is not a valid date\\\" % date) from exc\\n-\\n-\\n:def parse_http_date_safe(date):\\n-    \\\"\\\"\\\"\\n-    Same as parse_http_date, but return None if the input is invalid.\\n-    \\\"\\\"\\\"\\n-    try:\\n-        return parse_http_date(date)\\n-    except Exception:\\n-        pass\\n-\\n-\\n-# Base 36 functions: useful for generating compact URLs\\n-\\n-def base36_to_int(s):\\n-    \\\"\\\"\\\"\\n-    Convert a base 36 string to an int. Raise ValueError if the input won't fit\\n-    into an int.\\n-    \\\"\\\"\\\"\\n-    # To prevent overconsumption of server resources, reject any\\n-    # base36 string that is longer than 13 base36 digits (13 digits\\n-    # is sufficient to base36-encode any 64-bit integer)\\n-    if len(s) > 13:\\n-        raise ValueError(\\\"Base36 input too large\\\")\\n-    return int(s, 36)\\n-\\n-\\n-def int_to_base36(i):\\n-    \\\"\\\"\\\"Convert an integer to a base36 string.\\\"\\\"\\\"\\n-    char_set = '0123456789abcdefghijklmnopqrstuvwxyz'\\n-    if i < 0:\\n-        raise ValueError(\\\"Negative base36 conversion input.\\\")\\n-    if i < 36:\\n-        return char_set[i]\\n-    b36 = ''\\n-    while i != 0:\\n-        i, n = divmod(i, 36)\\n-        b36 = char_set[n] + b36\\n-    return b36\\n-\\n-\\n-def urlsafe_base64_encode(s):\\n-    \\\"\\\"\\\"\", \"matches\": 2, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:12:19\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me look at the top of the file for imports.",
+    "tool_calls": [
+      {
+        "id": "call_00_LmyF3lYdbrD96g7TCvsT9223",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/django/utils/http.py\", \"limit\": 20}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_LmyF3lYdbrD96g7TCvsT9223",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/django/utils/http.py\", \"total_lines\": 474, \"showing_lines\": \"1-20\", \"content\": \"     1|import base64\\n     2|import calendar\\n     3|import datetime\\n     4|import re\\n     5|import unicodedata\\n     6|import warnings\\n     7|from binascii import Error as BinasciiError\\n     8|from email.utils import formatdate\\n     9|from urllib.parse import (\\n    10|    ParseResult, SplitResult, _coerce_args, _splitnetloc, _splitparams, quote,\\n    11|    quote_plus, scheme_chars, unquote, unquote_plus,\\n    12|    urlencode as original_urlencode, uses_params,\\n    13|)\\n    14|\\n    15|from django.core.exceptions import TooManyFieldsSent\\n    16|from django.utils.datastructures import MultiValueDict\\n    17|from django.utils.deprecation import RemovedInDjango40Warning\\n    18|from django.utils.functional import keep_lazy_text\\n    19|\\n    20|# based on RFC 7232, Appendix C\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:12:20\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Implement RFC rule: two-digit year appears more than 50 years in future -> most recent year in past with same last two digits.\n\nThe Django actual fix uses `datetime.datetime.utcnow().year` and `year += 2000`, then if year > current_year + 50: year -= 100. Let me implement.\n\nActually need import timezone? The Django fix uses `datetime.datetime.utcnow().year`. Let's check existing tests to match semantics.",
+    "tool_calls": [
+      {
+        "id": "call_00_tCSeFdKBC4hivTSdjbmt1641",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"parse_http_date\", \"path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/tests\", \"output_mode\": \"content\", \"-C\": 5}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_tCSeFdKBC4hivTSdjbmt1641",
+    "content": "{\"pattern\": \"parse_http_date\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/tests/utils_tests/test_http.py\\n--\\n-from django.test import SimpleTestCase, ignore_warnings\\n-from django.utils.datastructures import MultiValueDict\\n-from django.utils.deprecation import RemovedInDjango40Warning\\n-from django.utils.http import (\\n-    base36_to_int, escape_leading_slashes, http_date, int_to_base36,\\n:    is_safe_url, is_same_domain, parse_etags, parse_http_date, quote_etag,\\n-    url_has_allowed_host_and_scheme, urlencode, urlquote, urlquote_plus,\\n-    urlsafe_base64_decode, urlsafe_base64_encode, urlunquote, urlunquote_plus,\\n-)\\n-\\n-\\n--\\n-    def test_http_date(self):\\n-        t = 1167616461.0\\n-        self.assertEqual(http_date(t), 'Mon, 01 Jan 2007 01:54:21 GMT')\\n-\\n-    def test_parsing_rfc1123(self):\\n:        parsed = parse_http_date('Sun, 06 Nov 1994 08:49:37 GMT')\\n-        self.assertEqual(datetime.utcfromtimestamp(parsed), datetime(1994, 11, 6, 8, 49, 37))\\n-\\n-    def test_parsing_rfc850(self):\\n:        parsed = parse_http_date('Sunday, 06-Nov-94 08:49:37 GMT')\\n-        self.assertEqual(datetime.utcfromtimestamp(parsed), datetime(1994, 11, 6, 8, 49, 37))\\n-\\n-    def test_parsing_asctime(self):\\n:        parsed = parse_http_date('Sun Nov  6 08:49:37 1994')\\n-        self.assertEqual(datetime.utcfromtimestamp(parsed), datetime(1994, 11, 6, 8, 49, 37))\\n-\\n-    def test_parsing_year_less_than_70(self):\\n:        parsed = parse_http_date('Sun Nov  6 08:49:37 0037')\\n-        self.assertEqual(datetime.utcfromtimestamp(parsed), datetime(2037, 11, 6, 8, 49, 37))\\n-\\n-\\n-class EscapeLeadingSlashesTests(unittest.TestCase):\\n-    def test(self):\", \"matches\": 5, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 2, \"timestamp\": \"2026-12-21 12:12:21\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "The test test_parsing_rfc850 uses '94 -> 1994. Current year 2026. Two-digit 94 -> 2094, which is > 2026+50=2076, so subtract 100 -> 1994. Good.\n\ntest_parsing_year_less_than_70 uses '0037' (4-digit year 37). year<100, year+=2000 = 2037. 2037 <= 2076, stays 2037. Good.\n\nApply fix.",
+    "tool_calls": [
+      {
+        "id": "call_00_hVeQpZHi6E4vnBSPp5tR3571",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/django/utils/http.py\", \"old_string\": \"        if year < 100:\\n            if year < 70:\\n                year += 2000\\n            else:\\n                year += 1900\", \"new_string\": \"        if year < 100:\\n            year += 2000\\n            if year > datetime.datetime.utcnow().year + 50:\\n                year -= 100\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_hVeQpZHi6E4vnBSPp5tR3571",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-11848/django/utils/http.py\", \"replacements\": 1, \"old_length\": 16527, \"new_length\": 16538, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:12:22\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "Changed `parse_http_date` in `django/utils/http.py:64` to interpret two-digit years per RFC 7231: add 2000, then subtract 100 if the resulting year is more than 50 years in the future relative to the current year."
+  }
+]

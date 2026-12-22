@@ -1,0 +1,98 @@
+diff --git a/django/db/models/sql/datastructures.py b/django/db/models/sql/datastructures.py
+index 1edf040..61f5524 100644
+--- a/django/db/models/sql/datastructures.py
++++ b/django/db/models/sql/datastructures.py
+@@ -162,8 +162,11 @@ class Join:
+         return hash(self.identity)
+ 
+     def equals(self, other):
+-        # Ignore filtered_relation in equality check.
+-        return self.identity[:-1] == other.identity[:-1]
++        # Ignore filtered_relation in equality check if either is None, so
++        # that a FilteredRelation's condition can reuse its own join.
++        if self.filtered_relation is None or other.filtered_relation is None:
++            return self.identity[:-1] == other.identity[:-1]
++        return self.identity == other.identity
+ 
+     def demote(self):
+         new = self.relabeled_clone({})
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 54f3258..7771113 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -805,7 +805,13 @@ class Query(BaseExpression):
+ 
+         # Create a new alias for this table.
+         if alias_list:
+-            alias = "%s%d" % (self.alias_prefix, len(self.alias_map) + 1)
++            if (
++                filtered_relation is not None
++                and filtered_relation.alias not in self.alias_map
++            ):
++                alias = filtered_relation.alias
++            else:
++                alias = "%s%d" % (self.alias_prefix, len(self.alias_map) + 1)
+             alias_list.append(alias)
+         else:
+             # The first occurrence of a table uses the table name directly.
+@@ -1549,24 +1555,29 @@ class Query(BaseExpression):
+         current_negated ^= q_object.negated
+         branch_negated = branch_negated or q_object.negated
+         target_clause = WhereNode(connector=connector, negated=q_object.negated)
+-        for child in q_object.children:
+-            if isinstance(child, Node):
+-                child_clause = self.build_filtered_relation_q(
+-                    child,
+-                    reuse=reuse,
+-                    branch_negated=branch_negated,
+-                    current_negated=current_negated,
+-                )
+-            else:
+-                child_clause, _ = self.build_filter(
+-                    child,
+-                    can_reuse=reuse,
+-                    branch_negated=branch_negated,
+-                    current_negated=current_negated,
+-                    allow_joins=True,
+-                    split_subq=False,
+-                )
+-            target_clause.add(child_clause, connector)
++        previous_reuse = getattr(self, "_filtered_relation_reuse", None)
++        self._filtered_relation_reuse = reuse
++        try:
++            for child in q_object.children:
++                if isinstance(child, Node):
++                    child_clause = self.build_filtered_relation_q(
++                        child,
++                        reuse=reuse,
++                        branch_negated=branch_negated,
++                        current_negated=current_negated,
++                    )
++                else:
++                    child_clause, _ = self.build_filter(
++                        child,
++                        can_reuse=reuse,
++                        branch_negated=branch_negated,
++                        current_negated=current_negated,
++                        allow_joins=True,
++                        split_subq=False,
++                    )
++                target_clause.add(child_clause, connector)
++        finally:
++            self._filtered_relation_reuse = previous_reuse
+         return target_clause
+ 
+     def add_filtered_relation(self, filtered_relation, alias):
+@@ -1818,7 +1829,11 @@ class Query(BaseExpression):
+                 nullable,
+                 filtered_relation=filtered_relation,
+             )
+-            reuse = can_reuse if join.m2m else None
++            reuse = (
++                can_reuse
++                if join.m2m or getattr(self, "_filtered_relation_reuse", None)
++                else None
++            )
+             alias = self.join(connection, reuse=reuse)
+             joins.append(alias)
+             if filtered_relation:

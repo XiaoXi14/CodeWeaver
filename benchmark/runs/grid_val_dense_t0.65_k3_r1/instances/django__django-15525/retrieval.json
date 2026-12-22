@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "Loading fixtures with loaddata into a non-default database fails when model natural keys reference foreign keys, because natural key serialization queries the default database instead of the target database.",
+    "context": [
+      "django.core.serializers.base.build_instance",
+      "django.core.serializers.python.Deserializer",
+      "natural_key",
+      "loaddata --database",
+      "ForeignKey related descriptors"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

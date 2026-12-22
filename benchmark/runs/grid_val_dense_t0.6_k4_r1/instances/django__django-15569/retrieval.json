@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "Unregistering a lookup does not clear the lookup cache, so stale cached lookups remain after unregistration.",
+    "context": [
+      "django/db/models/query_utils.py",
+      "RegisterLookupMixin",
+      "register_lookup",
+      "_unregister_lookup",
+      "schema.tests.SchemaTests.test_func_unique_constraint_lookups"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

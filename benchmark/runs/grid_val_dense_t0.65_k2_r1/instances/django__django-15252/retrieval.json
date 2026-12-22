@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "The MigrationRecorder creates and uses its migration tracking table on databases where the database router disallows migrations, ignoring allow_migrate rules during test database setup or migration execution.",
+    "context": [
+      "django.db.migrations.recorder.MigrationRecorder",
+      "django.db.utils.ConnectionRouter.allow_migrate",
+      "django.db.backends.creation.create_test_db",
+      "django.test.runner.setup_databases",
+      "django.db.migrations.executor.MigrationExecutor"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

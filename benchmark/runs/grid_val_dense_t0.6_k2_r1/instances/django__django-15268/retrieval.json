@@ -1,0 +1,49 @@
+{
+  "query": {
+    "problem": "Migration optimizer leaves redundant remove-then-add pairs of AlterUniqueTogether/AlterIndexTogether operations on the same model instead of reducing them to a single operation.",
+    "context": [
+      "django.db.migrations.optimizer",
+      "AlterUniqueTogether",
+      "AlterIndexTogether",
+      "migration optimization"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13786#0",
+      "score": 0.6233,
+      "bm25": 8.3244,
+      "source_instance": "django__django-13786",
+      "source_created_at": "2020-12-17T21:10:10Z",
+      "payload": {
+        "problem": "When a migration optimizer merges an operation that empties/removes keys of a dict option into an earlier operation, naive dict merging retains stale keys that should have been cleared.",
+        "solution": "In the reduce/optimize method, after merging options, iterate over the keys that the later operation is responsible for (e.g. AlterModelOptions.ALTER_OPTION_KEYS) and pop any that are absent from the operation's options, mirroring the semantics of state_forwards().",
+        "context": [
+          "django.db.migrations.operations.models",
+          "CreateModel.reduce",
+          "AlterModelOptions",
+          "ALTER_OPTION_KEYS"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12708#0",
+      "score": 0.608,
+      "bm25": 16.1893,
+      "source_instance": "django__django-12708",
+      "source_created_at": "2020-04-12T22:20:59Z",
+      "payload": {
+        "problem": "Deleting a composed index raises 'Found wrong number of constraints' when another constraint (e.g. a unique_together) exists on the exact same fields, because constraint lookup matches both.",
+        "solution": "In BaseDatabaseSchemaEditor._delete_composed_index() callers, narrow the constraint_type filter to exclude the other constraint kind — e.g. pass {'index': True, 'unique': False} (or symmetrically {'unique': True, 'index': False}) so only the intended index/constraint is selected.",
+        "context": [
+          "django/db/backends/base/schema.py",
+          "BaseDatabaseSchemaEditor._delete_composed_index",
+          "index_together",
+          "unique_together",
+          "migrations"
+        ]
+      }
+    }
+  ]
+}

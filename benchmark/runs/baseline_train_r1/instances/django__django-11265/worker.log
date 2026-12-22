@@ -1,0 +1,100 @@
+[iter 1]
+  tool: Bash
+[iter 2]
+  tool: Read
+[iter 3]
+  tool: Bash
+[iter 4]
+  tool: Read
+[iter 5]
+  tool: Bash
+[iter 6]
+  tool: Read
+[iter 7]
+  tool: Read
+[iter 8]
+  tool: Bash
+[iter 9]
+  tool: Read
+[iter 10]
+  tool: Read
+[iter 11]
+  tool: Bash
+[iter 12]
+  tool: Read
+[iter 13]
+  tool: Read
+[iter 14]
+  tool: Bash
+[iter 15]
+  tool: Read
+[iter 16]
+  tool: Read
+[iter 17]
+  tool: Bash
+[iter 18]
+  tool: Read
+[iter 19]
+  tool: Bash
+[iter 20]
+  tool: Edit
+[iter 21]
+  tool: Bash
+[iter 22]
+  tool: Bash
+[iter 23]
+  tool: Bash
+[iter 24]
+  tool: Bash
+[iter 25]
+  tool: Bash
+[iter 26]
+  tool: Bash
+[iter 27]
+  tool: Bash
+[iter 28]
+  tool: Bash
+[iter 29]
+  tool: Bash
+[iter 30]
+  tool: Bash
+[iter 31]
+  tool: Bash
+[iter 32]
+  tool: Bash
+[iter 33]
+  tool: Bash
+[iter 34]
+  tool: Bash
+[iter 35]
+  tool: Bash
+[iter 36]
+  tool: Bash
+[iter 37]
+  tool: Bash
+[iter 38]
+  tool: Bash
+[iter 39]
+  tool: Read
+[iter 40]
+  tool: Bash
+[iter 41]
+  tool: Bash
+[iter 42]
+  tool: Bash
+[iter 43]
+  tool: Bash
+[iter 44]
+  tool: Bash
+[iter 45]
+  tool: Bash
+[iter 46]
+  tool: Read
+[iter 47]
+  tool: Edit
+[iter 48]
+  tool: Bash
+[iter 49]
+  tool: Bash
+[iter 50]
+  tool: Bash

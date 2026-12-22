@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "Adding a nullable OneToOneField in a migration fails on SQLite because SQLite cannot add a UNIQUE column via ALTER TABLE.",
+    "context": [
+      "django.db.backends.sqlite3",
+      "migrations.AddField",
+      "OneToOneField",
+      "SQLite schema editor",
+      "ALTER TABLE ADD COLUMN UNIQUE"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

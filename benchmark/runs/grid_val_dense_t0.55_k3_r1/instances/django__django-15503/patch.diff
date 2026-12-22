@@ -1,0 +1,32 @@
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index fdca700..11722d9 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -193,18 +193,20 @@ class HasKeyLookup(PostgresOperatorLookup):
+                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
+             else:
+                 rhs_key_transforms = [key]
+-            rhs_params.append(
+-                "%s%s"
+-                % (
+-                    lhs_json_path,
+-                    compile_json_path(rhs_key_transforms, include_root=False),
+-                )
+-            )
++            *rhs_key_transforms, final_key = rhs_key_transforms
++            rhs_json_path = compile_json_path(rhs_key_transforms, include_root=False)
++            rhs_json_path += self.compile_json_path_final_key(final_key)
++            rhs_params.append(lhs_json_path + rhs_json_path)
+         # Add condition for each key.
+         if self.logical_operator:
+             sql = "(%s)" % self.logical_operator.join([sql] * len(rhs_params))
+         return sql, tuple(lhs_params) + tuple(rhs_params)
+ 
++    def compile_json_path_final_key(self, key_transform):
++        # Quote the final key to distinguish between integer keys and array
++        # indexes.
++        return ".%s" % json.dumps(str(key_transform))
++
+     def as_mysql(self, compiler, connection):
+         return self.as_sql(
+             compiler, connection, template="JSON_CONTAINS_PATH(%s, 'one', %%s)"

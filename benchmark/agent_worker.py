@@ -39,6 +39,21 @@ Rules:
 """
 
 
+def format_memories(memories):
+    """memories 按相似度从高到低传入。这里倒序排列：相似度最高的一条放在最后，
+    紧挨着 prompt 结尾，模型对离结尾越近的内容关注越多。"""
+    lines = ["<relevant_experience>",
+             "Notes distilled from previously resolved issues in this repository, ordered from "
+             "least to most similar to this issue (the last note is the most similar). They may or "
+             "may not apply; verify against the actual code before relying on them."]
+    for n, m in enumerate(reversed(memories), 1):
+        lines += [f"{n}. Problem: {m['problem']}",
+                  f"   Solution: {m['solution']}",
+                  f"   Context: {', '.join(m['context'])}"]
+    lines.append("</relevant_experience>")
+    return "\n".join(lines) + "\n"
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", required=True)
@@ -103,6 +118,13 @@ def main():
     }
     start = time.time()
     prompt = PROMPT_TEMPLATE.format(problem_statement=instance["problem_statement"])
+    # 记忆注入：放在第一条 user 消息里，而不是 system prompt。
+    # system prompt 在所有题目间保持不变，跨题仍能命中前缀缓存；
+    # 记忆只在本题开头出现一次，整题内也是稳定前缀。
+    memories = instance.get("memories") or []
+    if memories:
+        prompt += "\n" + format_memories(memories)
+    stats["memory_count"] = len(memories)
 
     for event in agent.run(prompt, max_iterations=args.max_iterations):
         etype = event["type"]

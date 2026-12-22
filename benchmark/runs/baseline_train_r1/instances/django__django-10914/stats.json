@@ -1,0 +1,16 @@
+{
+  "instance_id": "django__django-10914",
+  "model": "deepseek-flash",
+  "thinking": "enabled",
+  "max_iterations": 50,
+  "iterations": 5,
+  "tool_calls": 10,
+  "finish": "done",
+  "error": null,
+  "memory_count": 0,
+  "seconds": 32.6,
+  "prompt_tokens": 87971,
+  "completion_tokens": 2239,
+  "cache_hit_tokens": 66816,
+  "cache_miss_tokens": 21155
+}

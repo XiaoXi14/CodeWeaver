@@ -1,0 +1,17 @@
+[iter 1]
+  tool: Grep
+[iter 2]
+  tool: Glob
+[iter 3]
+  tool: Read
+[iter 4]
+  tool: Grep
+[iter 5]
+  tool: Read
+[iter 6]
+  tool: Read
+[iter 7]
+  tool: Grep
+[iter 8]
+  tool: Edit
+[iter 9]

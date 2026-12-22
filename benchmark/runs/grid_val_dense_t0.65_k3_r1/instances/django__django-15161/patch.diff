@@ -1,0 +1,41 @@
+diff --git a/django/utils/deconstruct.py b/django/utils/deconstruct.py
+index 9d07390..4fc095c 100644
+--- a/django/utils/deconstruct.py
++++ b/django/utils/deconstruct.py
+@@ -25,9 +25,25 @@ def deconstructible(*args, path=None):
+             # Fallback version
+             if path and type(obj) is klass:
+                 module_name, _, name = path.rpartition('.')
++                object_path = path
+             else:
+                 module_name = obj.__module__
+                 name = obj.__class__.__name__
++                object_path = f'{module_name}.{name}'
++                # Use the shortest import path for Django model objects that
++                # are re-exported from a parent module.
++                if module_name.startswith('django.db.models.'):
++                    parent = module_name
++                    while '.' in parent:
++                        parent = parent.rpartition('.')[0]
++                        try:
++                            parent_module = import_module(parent)
++                        except ImportError:
++                            break
++                        if getattr(parent_module, name, None) is obj.__class__:
++                            object_path = f'{parent}.{name}'
++                            module_name = parent
++                            break
+             # Make sure it's actually there and not an inner class
+             module = import_module(module_name)
+             if not hasattr(module, name):
+@@ -40,9 +56,7 @@ def deconstructible(*args, path=None):
+                     "https://docs.djangoproject.com/en/%s/topics/migrations/#serializing-values"
+                     % (name, module_name, get_docs_version()))
+             return (
+-                path
+-                if path and type(obj) is klass
+-                else f'{obj.__class__.__module__}.{name}',
++                object_path,
+                 obj._constructor_args[0],
+                 obj._constructor_args[1],
+             )

@@ -1,0 +1,70 @@
+[
+  {
+    "role": "user",
+    "content": "[2026-12-21 12:27:56] You are working in a Python repository located at the current working directory.\nResolve the GitHub issue below by editing the repository's source code.\n\nRules:\n- Make the minimal source code change that fixes the issue.\n- Do not modify or delete existing tests.\n- You have no internet access. The project's dependencies may not be installed;\n  if running code or tests fails for environment reasons, rely on reading the code.\n- When you are done, reply with a short summary of the change and stop calling tools.\n\n<issue>\nEnumeration Types are not usable in templates.\nDescription\n\t \n\t\t(last modified by Mariusz Felisiak)\n\t \nThe new ​enumeration types are great but can't be used in Django templates due to their being callable. For example this doesn't work:\n{% if student.year_in_school == YearInSchool.FRESHMAN %}\nThis is because YearInSchool, being a class, is callable, and Django Templates always call callables with no arguments. The call fails because the required value argument is missing.\nThe easy solution would be to declare do_not_call_in_templates = True on the various Choices classes.\n\n</issue>\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me look at the repository and find the Choices classes.",
+    "tool_calls": [
+      {
+        "id": "call_00_398IjdEllJdd8KmP4pCR1721",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"class Choices\", \"output_mode\": \"content\", \"-n\": true}"
+      },
+      {
+        "id": "call_01_xm9HIaOfO6LbYdUyV1ki5531",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"do_not_call_in_templates\", \"output_mode\": \"content\", \"-n\": true}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_398IjdEllJdd8KmP4pCR1721",
+    "content": "{\"pattern\": \"class Choices\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/forms_tests/tests/test_forms.py\\n--\\n2920::        class ChoicesField(MultiValueField):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/model_enums/tests.py\\n--\\n43::class ChoicesTests(SimpleTestCase):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/model_fields/test_charfield.py\\n--\\n49::    class Choices(models.TextChoices):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/model_fields/test_integerfield.py\\n--\\n192::    class Choices(models.IntegerChoices):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/model_fields/tests.py\\n--\\n106::class ChoicesTests(SimpleTestCase):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/contrib/admin/filters.py\\n--\\n267::class ChoicesFieldListFilter(FieldListFilter):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/migrations/serializer.py\\n--\\n49::class ChoicesSerializer(BaseSerializer):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/enums.py\\n--\\n8::class ChoicesMeta(enum.EnumMeta):\\n--\\n61::class Choices(enum.Enum, metaclass=ChoicesMeta):\", \"matches\": 9, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:27:57\"}}"
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_01_xm9HIaOfO6LbYdUyV1ki5531",
+    "content": "{\"pattern\": \"do_not_call_in_templates\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/tests/template_tests/test_callables.py\\n--\\n72::            do_not_call_in_templates = True\\n--\\n85::        # Since ``my_doodad.do_not_call_in_templates`` is True, the template\\n--\\n99::        # If we combine ``alters_data`` and ``do_not_call_in_templates``, the\\n--\\n104::            do_not_call_in_templates = True\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/docs/ref/templates/api.txt\\n--\\n341::  what.  To do so, set a ``do_not_call_in_templates`` attribute on the\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/template/base.py\\n--\\n852::                    if getattr(current, 'do_not_call_in_templates', False):\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/contrib/contenttypes/fields.py\\n--\\n540::        do_not_call_in_templates = True\\n\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/fields/related_descriptors.py\\n--\\n573::        do_not_call_in_templates = True\\n--\\n862::        do_not_call_in_templates = True\", \"matches\": 9, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 2, \"timestamp\": \"2026-12-21 12:27:57\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_00_ET_O38xJZ4raLSXnFZTejwO2447",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/enums.py\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_ET_O38xJZ4raLSXnFZTejwO2447",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/enums.py\", \"total_lines\": 81, \"showing_lines\": \"1-81\", \"content\": \"     1|import enum\\n     2|\\n     3|from django.utils.functional import Promise\\n     4|\\n     5|__all__ = ['Choices', 'IntegerChoices', 'TextChoices']\\n     6|\\n     7|\\n     8|class ChoicesMeta(enum.EnumMeta):\\n     9|    \\\"\\\"\\\"A metaclass for creating a enum choices.\\\"\\\"\\\"\\n    10|\\n    11|    def __new__(metacls, classname, bases, classdict):\\n    12|        labels = []\\n    13|        for key in classdict._member_names:\\n    14|            value = classdict[key]\\n    15|            if (\\n    16|                isinstance(value, (list, tuple)) and\\n    17|                len(value) > 1 and\\n    18|                isinstance(value[-1], (Promise, str))\\n    19|            ):\\n    20|                *value, label = value\\n    21|                value = tuple(value)\\n    22|            else:\\n    23|                label = key.replace('_', ' ').title()\\n    24|            labels.append(label)\\n    25|            # Use dict.__setitem__() to suppress defenses against double\\n    26|            # assignment in enum's classdict.\\n    27|            dict.__setitem__(classdict, key, value)\\n    28|        cls = super().__new__(metacls, classname, bases, classdict)\\n    29|        cls._value2label_map_ = dict(zip(cls._value2member_map_, labels))\\n    30|        # Add a label property to instances of enum which uses the enum member\\n    31|        # that is passed in as \\\"self\\\" as the value to use when looking up the\\n    32|        # label in the choices.\\n    33|        cls.label = property(lambda self: cls._value2label_map_.get(self.value))\\n    34|        return enum.unique(cls)\\n    35|\\n    36|    def __contains__(cls, member):\\n    37|        if not isinstance(member, enum.Enum):\\n    38|            # Allow non-enums to match against member values.\\n    39|            return any(x.value == member for x in cls)\\n    40|        return super().__contains__(member)\\n    41|\\n    42|    @property\\n    43|    def names(cls):\\n    44|        empty = ['__empty__'] if hasattr(cls, '__empty__') else []\\n    45|        return empty + [member.name for member in cls]\\n    46|\\n    47|    @property\\n    48|    def choices(cls):\\n    49|        empty = [(None, cls.__empty__)] if hasattr(cls, '__empty__') else []\\n    50|        return empty + [(member.value, member.label) for member in cls]\\n    51|\\n    52|    @property\\n    53|    def labels(cls):\\n    54|        return [label for _, label in cls.choices]\\n    55|\\n    56|    @property\\n    57|    def values(cls):\\n    58|        return [value for value, _ in cls.choices]\\n    59|\\n    60|\\n    61|class Choices(enum.Enum, metaclass=ChoicesMeta):\\n    62|    \\\"\\\"\\\"Class for creating enumerated choices.\\\"\\\"\\\"\\n    63|\\n    64|    def __str__(self):\\n    65|        \\\"\\\"\\\"\\n    66|        Use value when cast to str, so that Choices set as model instance\\n    67|        attributes are rendered as expected in templates and similar contexts.\\n    68|        \\\"\\\"\\\"\\n    69|        return str(self.value)\\n    70|\\n    71|\\n    72|class IntegerChoices(int, Choices):\\n    73|    \\\"\\\"\\\"Class for creating enumerated integer choices.\\\"\\\"\\\"\\n    74|    pass\\n    75|\\n    76|\\n    77|class TextChoices(str, Choices):\\n    78|    \\\"\\\"\\\"Class for creating enumerated string choices.\\\"\\\"\\\"\\n    79|\\n    80|    def _generate_next_value_(name, start, count, last_values):\\n    81|        return name\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:27:59\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Add do_not_call_in_templates = True to Choices. The issue says various Choices classes; adding to base Choices inherits to all. Actual Django fix adds it to Choices class. Let me add.",
+    "tool_calls": [
+      {
+        "id": "call_00_b8602OWplicZD0Kr9GN05976",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/enums.py\", \"old_string\": \"class Choices(enum.Enum, metaclass=ChoicesMeta):\\n    \\\"\\\"\\\"Class for creating enumerated choices.\\\"\\\"\\\"\\n\", \"new_string\": \"class Choices(enum.Enum, metaclass=ChoicesMeta):\\n    \\\"\\\"\\\"Class for creating enumerated choices.\\\"\\\"\\\"\\n    do_not_call_in_templates = True\\n\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_b8602OWplicZD0Kr9GN05976",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12304/django/db/models/enums.py\", \"replacements\": 1, \"old_length\": 2696, \"new_length\": 2732, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:28:00\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "Added `do_not_call_in_templates = True` to the base `Choices` class in `django/db/models/enums.py`, inherited by `IntegerChoices` and `TextChoices`."
+  }
+]

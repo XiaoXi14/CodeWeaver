@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Expressions deconstruct to full module paths instead of simplified paths, making generated migrations unnecessarily verbose when the same classes are importable from a shorter module.",
+    "context": [
+      "django.db.models.expressions",
+      "deconstruct()",
+      "migrations",
+      "django.db.models"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

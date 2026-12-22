@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "A migration optimizer does not combine adjacent CreateModel and AlterModelManagers operations into a single CreateModel with managers preserved.",
+    "context": [
+      "django.db.migrations.optimizer",
+      "CreateModel",
+      "AlterModelManagers",
+      "migration optimization"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

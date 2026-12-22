@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "RenameIndex crashes when an unnamed auto-generated index for unique_together is renamed backward and then re-applied forward.",
+    "context": [
+      "django.db.migrations",
+      "RenameIndex",
+      "unique_together",
+      "database_backwards",
+      "database_forwards"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

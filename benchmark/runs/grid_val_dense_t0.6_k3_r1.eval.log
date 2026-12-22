@@ -1,0 +1,38 @@
+21 题待判，本地已有 21 个镜像，需要拉取 0 个
+拉取完成：成功 0，失败 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]  5%|▍         | 1/21 [00:27<09:04, 27.24s/it]1 ran successfully, 0 failed:   5%|▍         | 1/21 [00:27<09:04, 27.24s/it]1 ran successfully, 0 failed:  10%|▉         | 2/21 [00:34<05:24, 17.10s/it]2 ran successfully, 0 failed:  10%|▉         | 2/21 [00:34<05:24, 17.10s/it]2 ran successfully, 0 failed:  14%|█▍        | 3/21 [16:45<1:40:33, 335.20s/it]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [16:45<1:40:33, 335.20s/it]3 ran successfully, 0 failed:  19%|█▉        | 4/21 [16:51<1:11:40, 252.95s/it]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [16:51<1:11:40, 252.95s/it]4 ran successfully, 0 failed:  24%|██▍       | 5/21 [17:14<55:10, 206.94s/it]  5 ran successfully, 0 failed:  24%|██▍       | 5/21 [17:14<55:10, 206.94s/it]5 ran successfully, 0 failed:  29%|██▊       | 6/21 [17:17<43:14, 172.98s/it]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [17:17<43:14, 172.98s/it]6 ran successfully, 0 failed:  33%|███▎      | 7/21 [26:50<53:40, 230.03s/it]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [26:50<53:40, 230.03s/it]7 ran successfully, 0 failed:  38%|███▊      | 8/21 [26:52<43:40, 201.59s/it]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [26:52<43:40, 201.59s/it]8 ran successfully, 0 failed:  43%|████▎     | 9/21 [27:15<36:21, 181.75s/it]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [27:15<36:21, 181.75s/it]9 ran successfully, 0 failed:  48%|████▊     | 10/21 [27:20<30:04, 164.09s/it]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [27:20<30:04, 164.09s/it]10 ran successfully, 0 failed:  52%|█████▏    | 11/21 [27:45<25:13, 151.38s/it]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [27:45<25:13, 151.38s/it]11 ran successfully, 0 failed:  57%|█████▋    | 12/21 [27:47<20:50, 138.97s/it]12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [27:47<20:50, 138.97s/it]12 ran successfully, 0 failed:  62%|██████▏   | 13/21 [44:21<27:17, 204.69s/it]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [44:21<27:17, 204.69s/it]13 ran successfully, 0 failed:  67%|██████▋   | 14/21 [44:21<22:10, 190.13s/it]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [44:21<22:10, 190.13s/it]14 ran successfully, 0 failed:  71%|███████▏  | 15/21 [44:55<17:58, 179.71s/it]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [44:55<17:58, 179.71s/it]15 ran successfully, 0 failed:  76%|███████▌  | 16/21 [45:13<14:08, 169.61s/it]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [45:13<14:08, 169.61s/it]16 ran successfully, 0 failed:  81%|████████  | 17/21 [1:01:40<14:30, 217.65s/it]17 ran successfully, 0 failed:  81%|████████  | 17/21 [1:01:40<14:30, 217.65s/it]17 ran successfully, 0 failed:  86%|████████▌ | 18/21 [1:01:58<10:19, 206.59s/it]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [1:01:58<10:19, 206.59s/it]18 ran successfully, 0 failed:  90%|█████████ | 19/21 [1:02:08<06:32, 196.24s/it]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [1:02:08<06:32, 196.24s/it]19 ran successfully, 0 failed:  95%|█████████▌| 20/21 [1:02:28<03:07, 187.41s/it]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [1:02:28<03:07, 187.41s/it]20 ran successfully, 0 failed: 100%|██████████| 21/21 [1:18:08<00:00, 223.25s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [1:18:08<00:00, 223.25s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [1:18:08<00:00, 223.25s/it]
+All instances run.
+Total instances: 21
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 0
+Instances resolved: 18
+Instances unresolved: 3
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 21
+Report written to coding-agent-memory.grid_val_dense_t0.6_k3_r1.json
+
+仍没有判分结果：0 题
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]1 ran successfully, 0 failed:   5%|▍         | 1/21 [00:00<00:00, 273.44it/s]2 ran successfully, 0 failed:  10%|▉         | 2/21 [00:00<00:00, 504.64it/s]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [00:00<00:00, 306.74it/s]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [00:00<00:00, 405.10it/s]5 ran successfully, 0 failed:  24%|██▍       | 5/21 [00:00<00:00, 425.60it/s]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [00:00<00:00, 507.77it/s]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [00:00<00:00, 533.98it/s]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [00:00<00:00, 606.32it/s]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [00:00<00:00, 589.70it/s]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [00:00<00:00, 650.32it/s]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [00:00<00:00, 672.28it/s]12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [00:00<00:00, 729.57it/s]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [00:00<00:00, 712.40it/s]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [00:00<00:00, 764.78it/s]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [00:00<00:00, 760.42it/s]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [00:00<00:00, 807.67it/s]17 ran successfully, 0 failed:  81%|████████  | 17/21 [00:00<00:00, 781.67it/s]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [00:00<00:00, 824.17it/s]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [00:00<00:00, 828.13it/s]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [00:00<00:00, 870.02it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 764.83it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 762.88it/s]
+All instances run.
+Total instances: 500
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 479
+Instances resolved: 18
+Instances unresolved: 3
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 64
+Report written to coding-agent-memory.grid_val_dense_t0.6_k3_r1.json

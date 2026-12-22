@@ -1,0 +1,28 @@
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index fdca700..0c4c992 100644
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -191,15 +191,15 @@ class HasKeyLookup(PostgresOperatorLookup):
+         for key in rhs:
+             if isinstance(key, KeyTransform):
+                 *_, rhs_key_transforms = key.preprocess_lhs(compiler, connection)
+-            else:
+-                rhs_key_transforms = [key]
+-            rhs_params.append(
+-                "%s%s"
+-                % (
+-                    lhs_json_path,
+-                    compile_json_path(rhs_key_transforms, include_root=False),
++                rhs_json_path = compile_json_path(
++                    rhs_key_transforms[:-1], include_root=False
+                 )
+-            )
++                rhs_json_path += ".%s" % json.dumps(rhs_key_transforms[-1])
++            else:
++                # Keys checked by has_key lookups are always object keys,
++                # even when they look like integers.
++                rhs_json_path = ".%s" % json.dumps(str(key))
++            rhs_params.append("%s%s" % (lhs_json_path, rhs_json_path))
+         # Add condition for each key.
+         if self.logical_operator:
+             sql = "(%s)" % self.logical_operator.join([sql] * len(rhs_params))

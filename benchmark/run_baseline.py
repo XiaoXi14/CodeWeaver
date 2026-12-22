@@ -75,9 +75,10 @@ def ensure_repo(repo):
     return dest
 
 
-def make_workspace(repo_dir, base_commit, instance_id):
-    """把 base_commit 的代码导出到全新目录，并只保留一个初始提交。"""
-    ws = WORKSPACES / instance_id
+def make_workspace(repo_dir, base_commit, instance_id, run_id):
+    """把 base_commit 的代码导出到全新目录，并只保留一个初始提交。
+    目录按 run_id 区分：网格搜索并行跑多组参数时，同一道题不会抢同一个目录。"""
+    ws = WORKSPACES / run_id / instance_id
     if ws.exists():
         shutil.rmtree(ws)
     ws.mkdir(parents=True)
@@ -111,11 +112,44 @@ def main():
     parser.add_argument("--max-iterations", type=int, default=50)
     parser.add_argument("--timeout", type=int, default=1800, help="每题最长秒数")
     parser.add_argument("--keep-workspace", action="store_true", help="跑完保留工作区，便于排查")
+    # —— 记忆组参数：不传 --memory-bank 就是无记忆 baseline ——
+    parser.add_argument("--memory-bank", help="记忆库目录，例如 memory/bank/baseline_train_r1")
+    parser.add_argument("--tau", type=float, default=0.5, help="余弦相似度阈值")
+    parser.add_argument("--k", type=int, default=3, help="Top-K")
+    parser.add_argument("--query-mode", choices=["rewrite", "raw"], default="rewrite",
+                        help="rewrite：先把 issue 改写成 problem+context 再检索；raw：直接用 issue 前 2000 字")
+    parser.add_argument("--retrieval", choices=["dense", "hybrid"], default="dense",
+                        help="dense：problem+context 一个向量；hybrid：problem 向量召回 + context BM25 重排")
     args = parser.parse_args()
 
     instances = load_instances(args.subset, args.repo, args.instance_ids, args.limit, args.split)
     if not instances:
         sys.exit("没有匹配的题目")
+
+    # 记忆库和改写用的 LLM 客户端只加载一次，检索在主进程里完成，结果写进题目文件交给 worker
+    retriever = None
+    if args.memory_bank:
+        sys.path.insert(0, str(BENCH_DIR.parent))
+        from config import Config
+        from memory.extract import make_client
+        from memory.query_cache import get_query, load_cache
+        from memory.store import MemoryStore
+        store = MemoryStore.load(args.memory_bank)
+        resolved_cfg = Config.resolve()
+        llm = make_client(resolved_cfg["api_key"], resolved_cfg["base_url"])
+        query_cache = load_cache()
+
+        def retriever(inst):
+            if args.query_mode == "rewrite":
+                query = get_query(llm, "deepseek-flash", inst, query_cache)   # 每题只改写一次
+            else:   # raw：不改写，issue 前 2000 字当 problem，没有 context
+                query = {"problem": inst["problem_statement"][:2000], "context": []}
+            hits = store.search(query, args.tau, args.k, mode=args.retrieval)
+            # 防穿越兜底：只用比当前题目更早的题目产生的记忆
+            hits = [h for h in hits if (h["source_created_at"] or "") < inst["created_at"]]
+            return {"query": query, "retrieval": args.retrieval, "hits": hits}
+        print(f"记忆库 {args.memory_bank}：{len(store.memories)} 条，tau={args.tau} k={args.k} "
+              f"query_mode={args.query_mode} retrieval={args.retrieval}")
 
     run_dir = RUNS_DIR / args.run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -133,11 +167,19 @@ def main():
         inst_dir = run_dir / "instances" / iid
         inst_dir.mkdir(parents=True, exist_ok=True)
 
-        ws = make_workspace(ensure_repo(inst["repo"]), inst["base_commit"], iid)
+        ws = make_workspace(ensure_repo(inst["repo"]), inst["base_commit"], iid, args.run_id)
 
         # 只把 Agent 需要的字段写给 worker，答案和判分测试不出现在 worker 进程里
+        retrieval = retriever(inst) if retriever else None
+        if retrieval is not None:
+            (inst_dir / "retrieval.json").write_text(
+                json.dumps(retrieval, ensure_ascii=False, indent=2), encoding="utf-8")
+            print(f"检索命中 {len(retrieval['hits'])} 条："
+                  f"{[(h['id'], h['score']) for h in retrieval['hits']]}", flush=True)
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as f:
-            json.dump({"instance_id": iid, "problem_statement": inst["problem_statement"]}, f)
+            json.dump({"instance_id": iid, "problem_statement": inst["problem_statement"],
+                       # 只把 Memory Payload 交给 worker，不带分数和来源题号
+                       "memories": [h["payload"] for h in retrieval["hits"]] if retrieval else []}, f)
             instance_file = f.name
 
         cmd = [sys.executable, str(BENCH_DIR / "agent_worker.py"),
@@ -149,7 +191,7 @@ def main():
                       if k.lower() not in ("https_proxy", "http_proxy", "all_proxy")}
         with (inst_dir / "worker.log").open("w", encoding="utf-8") as log:
             try:
-                proc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT,
+                proc = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,
                                       timeout=args.timeout, env=worker_env)
                 exit_code = proc.returncode
             except subprocess.TimeoutExpired:
@@ -164,6 +206,12 @@ def main():
             "instance_id": iid, "finish": "worker_failed"}
         stats.update({"worker_exit": exit_code, "patch_lines": patch.count("\n"),
                       "empty_patch": not patch.strip()})
+        if retrieval is not None:
+            stats.update({"tau": args.tau, "k": args.k, "query_mode": args.query_mode,
+                          "retrieval": args.retrieval,
+                          "memory_hits": len(retrieval["hits"]),
+                          "memory_ids": [h["id"] for h in retrieval["hits"]],
+                          "memory_scores": [h["score"] for h in retrieval["hits"]]})
 
         # API 报错 / worker 崩溃属于基础设施故障，不是 Agent 能力问题：
         # 不写入结果，下次用同一个 run_id 重跑时会自动补做这道题

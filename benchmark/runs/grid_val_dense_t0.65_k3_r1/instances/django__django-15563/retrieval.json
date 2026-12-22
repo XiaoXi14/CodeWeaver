@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "QuerySet.update() on a model with multiple inheritance updates rows in the wrong parent table, using primary keys from a different parent model and leaving the child instances unchanged.",
+    "context": [
+      "QuerySet.update()",
+      "models.Model multiple inheritance",
+      "multi-table inheritance parent links",
+      "QuerySet SQL compiler"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

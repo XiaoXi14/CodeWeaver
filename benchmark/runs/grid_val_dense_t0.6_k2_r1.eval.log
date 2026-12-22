@@ -1,0 +1,92 @@
+21 题待判，本地已有 0 个镜像，需要拉取 21 个
+pull swebench/sweb.eval.x86_64.django_1776_django-15128:latest（第 1 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15161:latest（第 1 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15252:latest（第 1 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15268:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15161:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15278:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15268:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15280:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15278:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15315:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15128:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15375:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15280:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15380:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15252:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15382:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15375:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15467:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15315:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15499:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15382:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15503:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15380:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15525:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15467:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15554:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15499:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15561:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15525:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15563:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15503:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15569:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15561:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15572:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15554:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15629:latest（第 1 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15563:latest
+pull swebench/sweb.eval.x86_64.django_1776_django-15695:latest（第 1 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15695:latest（第 2 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15572:latest（第 2 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15629:latest（第 2 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15569:latest（第 2 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15572:latest（第 3 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15695:latest（第 3 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15569:latest（第 3 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15629:latest（第 3 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15569:latest（第 4 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15572:latest（第 4 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15629:latest（第 4 次）
+pull swebench/sweb.eval.x86_64.django_1776_django-15695:latest（第 4 次）
+  done swebench/sweb.eval.x86_64.django_1776_django-15569:latest
+  done swebench/sweb.eval.x86_64.django_1776_django-15629:latest
+  done swebench/sweb.eval.x86_64.django_1776_django-15572:latest
+  done swebench/sweb.eval.x86_64.django_1776_django-15695:latest
+拉取完成：成功 21，失败 0
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]  5%|▍         | 1/21 [16:30<5:30:13, 990.67s/it]1 ran successfully, 0 failed:   5%|▍         | 1/21 [16:30<5:30:13, 990.67s/it]1 ran successfully, 0 failed:  10%|▉         | 2/21 [16:33<2:37:16, 496.68s/it]2 ran successfully, 0 failed:  10%|▉         | 2/21 [16:33<2:37:16, 496.68s/it]2 ran successfully, 0 failed:  14%|█▍        | 3/21 [17:00<1:42:04, 340.23s/it]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [17:00<1:42:04, 340.23s/it]3 ran successfully, 0 failed:  19%|█▉        | 4/21 [17:02<1:12:27, 255.73s/it]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [17:02<1:12:27, 255.73s/it]4 ran successfully, 0 failed:  24%|██▍       | 5/21 [17:26<55:48, 209.26s/it]  5 ran successfully, 0 failed:  24%|██▍       | 5/21 [17:26<55:48, 209.26s/it]5 ran successfully, 0 failed:  29%|██▊       | 6/21 [17:31<43:48, 175.21s/it]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [17:31<43:48, 175.21s/it]6 ran successfully, 0 failed:  33%|███▎      | 7/21 [17:52<35:45, 153.27s/it]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [17:52<35:45, 153.27s/it]7 ran successfully, 0 failed:  38%|███▊      | 8/21 [17:56<29:09, 134.58s/it]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [17:56<29:09, 134.58s/it]8 ran successfully, 0 failed:  43%|████▎     | 9/21 [18:20<24:27, 122.26s/it]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [18:20<24:27, 122.26s/it]9 ran successfully, 0 failed:  48%|████▊     | 10/21 [18:24<20:15, 110.48s/it]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [18:24<20:15, 110.48s/it]10 ran successfully, 0 failed:  52%|█████▏    | 11/21 [18:48<17:05, 102.59s/it]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [18:48<17:05, 102.59s/it]11 ran successfully, 0 failed:  57%|█████▋    | 12/21 [18:52<14:09, 94.41s/it] 12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [18:52<14:09, 94.41s/it]12 ran successfully, 0 failed:  62%|██████▏   | 13/21 [19:16<11:51, 88.97s/it]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [19:16<11:51, 88.97s/it]13 ran successfully, 0 failed:  67%|██████▋   | 14/21 [35:07<17:33, 150.52s/it]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [35:07<17:33, 150.52s/it]14 ran successfully, 0 failed:  71%|███████▏  | 15/21 [35:21<14:08, 141.45s/it]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [35:21<14:08, 141.45s/it]15 ran successfully, 0 failed:  76%|███████▌  | 16/21 [35:33<11:06, 133.35s/it]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [35:33<11:06, 133.35s/it]16 ran successfully, 0 failed:  81%|████████  | 17/21 [35:50<08:25, 126.49s/it]17 ran successfully, 0 failed:  81%|████████  | 17/21 [35:50<08:25, 126.49s/it]17 ran successfully, 0 failed:  86%|████████▌ | 18/21 [36:00<06:00, 120.04s/it]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [36:00<06:00, 120.04s/it]18 ran successfully, 0 failed:  90%|█████████ | 19/21 [36:18<03:49, 114.66s/it]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [36:18<03:49, 114.66s/it]19 ran successfully, 0 failed:  95%|█████████▌| 20/21 [36:27<01:49, 109.37s/it]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [36:27<01:49, 109.37s/it]20 ran successfully, 0 failed: 100%|██████████| 21/21 [36:51<00:00, 105.32s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [36:51<00:00, 105.32s/it]21 ran successfully, 0 failed: 100%|██████████| 21/21 [36:51<00:00, 105.32s/it]
+All instances run.
+Total instances: 21
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 0
+Instances resolved: 17
+Instances unresolved: 4
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 21
+Report written to coding-agent-memory.grid_val_dense_t0.6_k2_r1.json
+
+仍没有判分结果：0 题
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Running 21 instances...
+  0%|          | 0/21 [00:00<?, ?it/s]1 ran successfully, 0 failed:   5%|▍         | 1/21 [00:00<00:00, 271.74it/s]2 ran successfully, 0 failed:  10%|▉         | 2/21 [00:00<00:00, 502.10it/s]3 ran successfully, 0 failed:  14%|█▍        | 3/21 [00:00<00:00, 302.02it/s]4 ran successfully, 0 failed:  19%|█▉        | 4/21 [00:00<00:00, 401.27it/s]5 ran successfully, 0 failed:  24%|██▍       | 5/21 [00:00<00:00, 423.50it/s]6 ran successfully, 0 failed:  29%|██▊       | 6/21 [00:00<00:00, 504.49it/s]7 ran successfully, 0 failed:  33%|███▎      | 7/21 [00:00<00:00, 534.84it/s]8 ran successfully, 0 failed:  38%|███▊      | 8/21 [00:00<00:00, 606.46it/s]9 ran successfully, 0 failed:  43%|████▎     | 9/21 [00:00<00:00, 584.26it/s]10 ran successfully, 0 failed:  48%|████▊     | 10/21 [00:00<00:00, 648.08it/s]11 ran successfully, 0 failed:  52%|█████▏    | 11/21 [00:00<00:00, 665.73it/s]12 ran successfully, 0 failed:  57%|█████▋    | 12/21 [00:00<00:00, 724.68it/s]13 ran successfully, 0 failed:  62%|██████▏   | 13/21 [00:00<00:00, 714.86it/s]14 ran successfully, 0 failed:  67%|██████▋   | 14/21 [00:00<00:00, 766.27it/s]15 ran successfully, 0 failed:  71%|███████▏  | 15/21 [00:00<00:00, 690.95it/s]16 ran successfully, 0 failed:  76%|███████▌  | 16/21 [00:00<00:00, 734.04it/s]17 ran successfully, 0 failed:  81%|████████  | 17/21 [00:00<00:00, 716.05it/s]18 ran successfully, 0 failed:  86%|████████▌ | 18/21 [00:00<00:00, 756.23it/s]19 ran successfully, 0 failed:  90%|█████████ | 19/21 [00:00<00:00, 763.97it/s]20 ran successfully, 0 failed:  95%|█████████▌| 20/21 [00:00<00:00, 802.53it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 717.73it/s]21 ran successfully, 0 failed: 100%|██████████| 21/21 [00:00<00:00, 715.84it/s]
+All instances run.
+Total instances: 500
+Instances submitted: 21
+Instances completed: 21
+Instances incomplete: 479
+Instances resolved: 17
+Instances unresolved: 4
+Instances with likely infrastructure failures: 0
+Instances with ambiguous failures: 0
+Instances with empty patches: 0
+Instances with errors: 0
+Unstopped containers: 0
+Unremoved images: 64
+Report written to coding-agent-memory.grid_val_dense_t0.6_k2_r1.json

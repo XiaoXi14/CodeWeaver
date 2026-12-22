@@ -1,0 +1,48 @@
+{
+  "query": {
+    "problem": "AlterField migrations generate unnecessary table-rebuild SQL on SQLite for db-transparent changes like adding or modifying field choices, whereas other backends emit no SQL.",
+    "context": [
+      "django.db.migrations.operations.fields.AlterField",
+      "SQLite schema editor",
+      "field choices"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14999#0",
+      "score": 0.6879,
+      "bm25": 14.8836,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11740#0",
+      "score": 0.6021,
+      "bm25": 9.9161,
+      "source_instance": "django__django-11740",
+      "source_created_at": "2019-09-03T10:44:38Z",
+      "payload": {
+        "problem": "Converting a non-relational field (e.g. UUIDField/IntegerField) into a ForeignKey/relational field produces an AlterField migration without a dependency on the referenced model's app, causing 'Related model ... cannot be resolved'.",
+        "solution": "In MigrationAutodetector._generate_altered_fields, compute dependencies via self._get_dependencies_for_foreign_key(new_field) for fields with a remote_field.model and pass them to the AlterField operation's dependencies argument.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector._generate_altered_fields",
+          "_get_dependencies_for_foreign_key",
+          "AlterField"
+        ]
+      }
+    }
+  ]
+}

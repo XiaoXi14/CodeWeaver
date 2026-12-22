@@ -1,0 +1,66 @@
+diff --git a/django/core/servers/basehttp.py b/django/core/servers/basehttp.py
+index 14dab51..e96bd35 100644
+--- a/django/core/servers/basehttp.py
++++ b/django/core/servers/basehttp.py
+@@ -16,6 +16,7 @@ from wsgiref import simple_server
+ from django.core.exceptions import ImproperlyConfigured
+ from django.core.handlers.wsgi import LimitedStream
+ from django.core.wsgi import get_wsgi_application
++from django.db import connections
+ from django.utils.module_loading import import_string
+ 
+ __all__ = ('WSGIServer', 'WSGIRequestHandler')
+@@ -79,8 +80,24 @@ class WSGIServer(simple_server.WSGIServer):
+ 
+ class ThreadedWSGIServer(socketserver.ThreadingMixIn, WSGIServer):
+     """A threaded version of the WSGIServer"""
++
+     daemon_threads = True
+ 
++    def __init__(self, *args, connections_override=None, **kwargs):
++        super().__init__(*args, **kwargs)
++        self.connections_override = connections_override
++
++    # socketserver.ThreadingMixIn.process_request() passes this method as
++    # the target to a new Thread object.
++    def process_request_thread(self, request, client_address):
++        if self.connections_override:
++            # Override this thread's database connections with the ones
++            # provided by the main thread.
++            for alias, conn in self.connections_override.items():
++                connections[alias] = conn
++        super().process_request_thread(request, client_address)
++        connections.close_all()
++
+ 
+ class ServerHandler(simple_server.ServerHandler):
+     http_version = '1.1'
+diff --git a/django/test/testcases.py b/django/test/testcases.py
+index 92f566b..0928c2e 100644
+--- a/django/test/testcases.py
++++ b/django/test/testcases.py
+@@ -1500,7 +1500,9 @@ class LiveServerThread(threading.Thread):
+         try:
+             # Create the handler for serving static and media files
+             handler = self.static_handler(_MediaFilesHandler(WSGIHandler()))
+-            self.httpd = self._create_server()
++            self.httpd = self._create_server(
++                connections_override=self.connections_override,
++            )
+             # If binding to port zero, assign the port allocated by the OS.
+             if self.port == 0:
+                 self.port = self.httpd.server_address[1]
+@@ -1513,11 +1515,12 @@ class LiveServerThread(threading.Thread):
+         finally:
+             connections.close_all()
+ 
+-    def _create_server(self):
++    def _create_server(self, connections_override=None):
+         return self.server_class(
+             (self.host, self.port),
+             QuietWSGIRequestHandler,
+             allow_reuse_address=False,
++            connections_override=connections_override,
+         )
+ 
+     def terminate(self):

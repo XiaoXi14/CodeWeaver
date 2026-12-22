@@ -1,0 +1,60 @@
+[
+  {
+    "role": "user",
+    "content": "[2026-12-21 12:15:00] You are working in a Python repository located at the current working directory.\nResolve the GitHub issue below by editing the repository's source code.\n\nRules:\n- Make the minimal source code change that fixes the issue.\n- Do not modify or delete existing tests.\n- You have no internet access. The project's dependencies may not be installed;\n  if running code or tests fails for environment reasons, rely on reading the code.\n- When you are done, reply with a short summary of the change and stop calling tools.\n\n<issue>\nQuery.resolve_lookup_value coerces value of type list to tuple\nDescription\n\t\nChanges introduced in #30687 cause an input value list to be coerced to tuple breaking exact value queries. This affects ORM field types that are dependent on matching input types such as PickledField.\nThe expected iterable return type should match input iterable type.\n\n</issue>\n"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Let me look at the issue. Query.resolve_lookup_value in Django. Let's find it.",
+    "tool_calls": [
+      {
+        "id": "call_00_jQycCMwYsgNJgx2645gN0610",
+        "name": "Grep",
+        "arguments": "{\"pattern\": \"def resolve_lookup_value\", \"output_mode\": \"content\", \"-n\": true}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_jQycCMwYsgNJgx2645gN0610",
+    "content": "{\"pattern\": \"def resolve_lookup_value\", \"output\": \"\\n/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12050/django/db/models/sql/query.py\\n--\\n1053::    def resolve_lookup_value(self, value, can_reuse, allow_joins, simple_col):\", \"matches\": 1, \"_metadata\": {\"tool\": \"Grep\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:15:04\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+      {
+        "id": "call_00_ET_7f9vpCdlv8SC2Oh8g42v6348",
+        "name": "Read",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12050/django/db/models/sql/query.py\", \"offset\": 1040, \"limit\": 50}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_ET_7f9vpCdlv8SC2Oh8g42v6348",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12050/django/db/models/sql/query.py\", \"total_lines\": 2362, \"showing_lines\": \"1041-1090\", \"content\": \"  1041|            ) or (\\n  1042|                isinstance(table, BaseTable) and table.table_name != table.table_alias\\n  1043|            )\\n  1044|        )\\n  1045|        return clone\\n  1046|\\n  1047|    def as_sql(self, compiler, connection):\\n  1048|        sql, params = self.get_compiler(connection=connection).as_sql()\\n  1049|        if self.subquery:\\n  1050|            sql = '(%s)' % sql\\n  1051|        return sql, params\\n  1052|\\n  1053|    def resolve_lookup_value(self, value, can_reuse, allow_joins, simple_col):\\n  1054|        if hasattr(value, 'resolve_expression'):\\n  1055|            kwargs = {'reuse': can_reuse, 'allow_joins': allow_joins}\\n  1056|            if isinstance(value, F):\\n  1057|                kwargs['simple_col'] = simple_col\\n  1058|            value = value.resolve_expression(self, **kwargs)\\n  1059|        elif isinstance(value, (list, tuple)):\\n  1060|            # The items of the iterable may be expressions and therefore need\\n  1061|            # to be resolved independently.\\n  1062|            resolved_values = []\\n  1063|            for sub_value in value:\\n  1064|                if hasattr(sub_value, 'resolve_expression'):\\n  1065|                    if isinstance(sub_value, F):\\n  1066|                        resolved_values.append(sub_value.resolve_expression(\\n  1067|                            self, reuse=can_reuse, allow_joins=allow_joins,\\n  1068|                            simple_col=simple_col,\\n  1069|                        ))\\n  1070|                    else:\\n  1071|                        resolved_values.append(sub_value.resolve_expression(\\n  1072|                            self, reuse=can_reuse, allow_joins=allow_joins,\\n  1073|                        ))\\n  1074|                else:\\n  1075|                    resolved_values.append(sub_value)\\n  1076|            value = tuple(resolved_values)\\n  1077|        return value\\n  1078|\\n  1079|    def solve_lookup_type(self, lookup):\\n  1080|        \\\"\\\"\\\"\\n  1081|        Solve the lookup type from the lookup (e.g.: 'foobar__id__icontains').\\n  1082|        \\\"\\\"\\\"\\n  1083|        lookup_splitted = lookup.split(LOOKUP_SEP)\\n  1084|        if self.annotations:\\n  1085|            expression, expression_lookups = refs_expression(lookup_splitted, self.annotations)\\n  1086|            if expression:\\n  1087|                return expression_lookups, (), expression\\n  1088|        _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())\\n  1089|        field_parts = lookup_splitted[0:len(lookup_splitted) - len(lookup_parts)]\\n  1090|        if len(lookup_parts) > 1 and not field_parts:\", \"_metadata\": {\"tool\": \"Read\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:15:07\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "",
+    "reasoning_content": "Fix: preserve type. If list -> list, tuple -> tuple. Change value = tuple(resolved_values) to value = type(value)(resolved_values)? But for subclasses maybe? Minimal: `value = [resolved_values]` conditional. Django fix actual commit: \n\n```python\nelif isinstance(value, (list, tuple)):\n    # The items of the iterable may be expressions and therefore need\n    # to be resolved independently.\n    resolved_values = get_iterable(value)\n    ...\n    value = type(value)(resolved_values)\n```\n\nWait actual Django commit likely `value = tuple(resolved_values)` replaced with:\n```python\nvalue = type(value)(resolved_values)\n```\nBut list subclass constructor may not take iterable? Simpler:\n```python\nif isinstance(value, list):\n    value = resolved_values\nelse:\n    value = tuple(resolved_values)\n```\nLet me apply.",
+    "tool_calls": [
+      {
+        "id": "call_00_W2cDbYaMAGLQjqlwMEYP5372",
+        "name": "Edit",
+        "arguments": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12050/django/db/models/sql/query.py\", \"old_string\": \"            value = tuple(resolved_values)\", \"new_string\": \"            value = resolved_values if isinstance(value, list) else tuple(resolved_values)\"}"
+      }
+    ]
+  },
+  {
+    "role": "tool",
+    "tool_call_id": "call_00_W2cDbYaMAGLQjqlwMEYP5372",
+    "content": "{\"file_path\": \"/Users/hb35353/workForFun/coding-agent/benchmark/workspaces/django__django-12050/django/db/models/sql/query.py\", \"replacements\": 1, \"old_length\": 105572, \"new_length\": 105620, \"lint_check\": {\"language\": \"python\", \"has_errors\": false, \"message\": \"No syntax errors detected\"}, \"_metadata\": {\"tool\": \"Edit\", \"call_number\": 1, \"timestamp\": \"2026-12-21 12:15:09\"}}"
+  },
+  {
+    "role": "assistant",
+    "content": "Fixed `Query.resolve_lookup_value` in `django/db/models/sql/query.py:1076` to preserve the input iterable type, returning a list when given a list and a tuple when given a tuple."
+  }
+]

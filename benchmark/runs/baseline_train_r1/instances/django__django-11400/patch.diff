@@ -1,0 +1,34 @@
+diff --git a/django/contrib/admin/filters.py b/django/contrib/admin/filters.py
+index d65e01d..141bd9b 100644
+--- a/django/contrib/admin/filters.py
++++ b/django/contrib/admin/filters.py
+@@ -194,11 +194,20 @@ class RelatedFieldListFilter(FieldListFilter):
+         return [self.lookup_kwarg, self.lookup_kwarg_isnull]
+ 
+     def field_choices(self, field, request, model_admin):
+-        ordering = ()
++        ordering = self.field_admin_ordering(field, request, model_admin)
++        return field.get_choices(include_blank=False, ordering=ordering)
++
++    def field_admin_ordering(self, field, request, model_admin):
++        """
++        Return the `ordering` argument of `Field.get_choices()` used to
++        populate the choices of the related field.
++        """
+         related_admin = model_admin.admin_site._registry.get(field.remote_field.model)
+         if related_admin is not None:
+             ordering = related_admin.get_ordering(request)
+-        return field.get_choices(include_blank=False, ordering=ordering)
++            if ordering:
++                return ordering
++        return field.remote_field.model._meta.ordering
+ 
+     def choices(self, changelist):
+         yield {
+@@ -419,4 +428,5 @@ FieldListFilter.register(lambda f: True, AllValuesFieldListFilter)
+ class RelatedOnlyFieldListFilter(RelatedFieldListFilter):
+     def field_choices(self, field, request, model_admin):
+         pk_qs = model_admin.get_queryset(request).distinct().values_list('%s__pk' % self.field_path, flat=True)
+-        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs})
++        ordering = self.field_admin_ordering(field, request, model_admin)
++        return field.get_choices(include_blank=False, limit_choices_to={'pk__in': pk_qs}, ordering=ordering)

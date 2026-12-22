@@ -1,0 +1,23 @@
+diff --git a/django/db/models/fields/related.py b/django/db/models/fields/related.py
+index fad5560..0f9944a 100644
+--- a/django/db/models/fields/related.py
++++ b/django/db/models/fields/related.py
+@@ -1180,7 +1180,17 @@ class ForeignKey(ForeignObject):
+         return self.target_field.rel_db_type(connection=connection)
+ 
+     def db_parameters(self, connection):
+-        return {"type": self.db_type(connection), "check": self.db_check(connection)}
++        db_params = super().db_parameters(connection)
++        # Some backends (MySQL, PostgreSQL) require the referenced column to
++        # have the same collation as the referencing column.
++        field = self
++        while field:
++            if isinstance(field, ForeignKey):
++                field = field.target_field
++            else:
++                db_params["collation"] = getattr(field, "db_collation", None)
++                break
++        return db_params
+ 
+     def convert_empty_strings(self, value, expression, connection):
+         if (not value) and isinstance(value, str):

@@ -1,0 +1,66 @@
+{
+  "query": {
+    "problem": "A migration optimizer does not combine adjacent CreateModel and AlterModelManagers operations into a single CreateModel with managers preserved.",
+    "context": [
+      "django.db.migrations.optimizer",
+      "CreateModel",
+      "AlterModelManagers",
+      "migration optimization"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12754#0",
+      "score": 0.6268,
+      "bm25": 8.2999,
+      "source_instance": "django__django-12754",
+      "source_created_at": "2020-04-19T10:59:30Z",
+      "payload": {
+        "problem": "Makemigrations generates operations in an order that fails at migrate time with a FieldError when a new model subclass (inheriting from a base model in another app) reuses a field name that is being simultaneously removed from that base model.",
+        "solution": "In MigrationAutodetector._detect_changes / dependency collection (where model dependencies on cross-app base models are added), also add a dependency on the removed field(s) of the old base model: when the new model's bases reference an external app model whose name is unchanged, diff the old vs new base model state fields and append (base_app_label, base_name, field_name, False) dependencies for fields present in both the new model and the removed set.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector",
+          "cross-app model inheritance",
+          "operation ordering dependencies"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13786#0",
+      "score": 0.5778,
+      "bm25": 13.8172,
+      "source_instance": "django__django-13786",
+      "source_created_at": "2020-12-17T21:10:10Z",
+      "payload": {
+        "problem": "When a migration optimizer merges an operation that empties/removes keys of a dict option into an earlier operation, naive dict merging retains stale keys that should have been cleared.",
+        "solution": "In the reduce/optimize method, after merging options, iterate over the keys that the later operation is responsible for (e.g. AlterModelOptions.ALTER_OPTION_KEYS) and pop any that are absent from the operation's options, mirroring the semantics of state_forwards().",
+        "context": [
+          "django.db.migrations.operations.models",
+          "CreateModel.reduce",
+          "AlterModelOptions",
+          "ALTER_OPTION_KEYS"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14999#0",
+      "score": 0.5656,
+      "bm25": 8.3909,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    }
+  ]
+}

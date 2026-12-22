@@ -1,0 +1,69 @@
+{
+  "query": {
+    "problem": "Autoreload misses code changes because an empty or invalid template directory entry is normalized to the project root, causing template_changed() to always report True.",
+    "context": [
+      "django/template/autoreload.py",
+      "template_changed",
+      "TEMPLATES DIRS normalization",
+      "pathlib.Path",
+      "autoreload"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14771#0",
+      "score": 0.6472,
+      "bm25": 5.4778,
+      "source_instance": "django__django-14771",
+      "source_created_at": "2021-08-15T07:26:17Z",
+      "payload": {
+        "problem": "The autoreloader spawns a child Python process using only a subset of interpreter options, dropping CPython-specific options such as -X (sys._xoptions) so reloaded processes behave differently from the parent.",
+        "solution": "In django/utils/autoreload.py's get_child_arguments(), append the parent's sys._xoptions back into the child args when sys.implementation.name == 'cpython', formatting each entry as '-Xkey=value' or '-Xkey' when the value is True (mirroring the existing sys.warnoptions handling).",
+        "context": [
+          "django.utils.autoreload",
+          "get_child_arguments()",
+          "sys._xoptions",
+          "sys.implementation.name",
+          "runserver autoreload"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13837#0",
+      "score": 0.5935,
+      "bm25": 5.7923,
+      "source_instance": "django__django-13837",
+      "source_created_at": "2021-01-04T17:44:23Z",
+      "payload": {
+        "problem": "Autoreload fails to correctly reconstruct the child command when the parent process was launched via `python -m pkg` for a package other than `django`, because detection relies on comparing `sys.argv[0]` with `django/__main__.py` (a `__file__`-based heuristic).",
+        "solution": "In `django.utils.autoreload.get_child_arguments()`, inspect `__main__.__spec__`: if it is not None and `spec.parent` is non-empty, the interpreter was started with `-m pkg`, so rebuild the child args as `['-m', spec.parent] + sys.argv[1:]` before falling back to the existing `django.__main__` path comparison.",
+        "context": [
+          "django.utils.autoreload",
+          "get_child_arguments",
+          "__main__.__spec__",
+          "runserver autoreload",
+          "python -m"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14311#0",
+      "score": 0.5838,
+      "bm25": 5.7923,
+      "source_instance": "django__django-14311",
+      "source_created_at": "2021-04-25T02:54:34Z",
+      "payload": {
+        "problem": "Autoreloader reconstructs child process arguments incorrectly for modules started with `python -m`, truncating dotted module names to their package parent instead of preserving the full module name.",
+        "solution": "In django/utils/autoreload.py's get_child_arguments(), inspect __main__.__spec__: use spec.parent only when spec.name is '__main__' or ends with '.__main__', otherwise use spec.name to preserve the full dotted module path.",
+        "context": [
+          "django/utils/autoreload.py",
+          "get_child_arguments",
+          "__main__.__spec__",
+          "python -m",
+          "runserver autoreload"
+        ]
+      }
+    }
+  ]
+}

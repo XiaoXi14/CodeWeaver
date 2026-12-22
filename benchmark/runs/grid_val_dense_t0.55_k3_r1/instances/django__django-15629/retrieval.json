@@ -1,0 +1,68 @@
+{
+  "query": {
+    "problem": "Changing a primary key's db_collation is not propagated to referencing ForeignKey/OneToOneField columns, causing foreign key constraint creation failures due to mismatched collations.",
+    "context": [
+      "django.db.models",
+      "db_collation",
+      "ForeignKey",
+      "MySQL schema migration",
+      "sqlmigrate"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11740#0",
+      "score": 0.6744,
+      "bm25": 8.3362,
+      "source_instance": "django__django-11740",
+      "source_created_at": "2019-09-03T10:44:38Z",
+      "payload": {
+        "problem": "Converting a non-relational field (e.g. UUIDField/IntegerField) into a ForeignKey/relational field produces an AlterField migration without a dependency on the referenced model's app, causing 'Related model ... cannot be resolved'.",
+        "solution": "In MigrationAutodetector._generate_altered_fields, compute dependencies via self._get_dependencies_for_foreign_key(new_field) for fields with a remote_field.model and pass them to the AlterField operation's dependencies argument.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector._generate_altered_fields",
+          "_get_dependencies_for_foreign_key",
+          "AlterField"
+        ]
+      }
+    },
+    {
+      "id": "django__django-15037#0",
+      "score": 0.5914,
+      "bm25": 4.7934,
+      "source_instance": "django__django-15037",
+      "source_created_at": "2021-10-30T15:21:38Z",
+      "payload": {
+        "problem": "Code that introspects a database schema to generate model fields (inspectdb) ignores that a foreign key may reference a non-primary-key unique column, so generated ForeignKey/OneToOneField lacks a to_field argument.",
+        "solution": "In inspectdb's command, when handling a relation, use the referenced column returned by introspection.get_relations and compare it against the referenced table's primary key column (via introspection.get_primary_key_column, cached per table). If they differ, add extra_params['to_field'] = ref_db_column; guard against NotImplementedError/no PK by defaulting to 'id'.",
+        "context": [
+          "django/core/management/commands/inspectdb.py",
+          "inspectdb Command.handle_inspection",
+          "connection.introspection.get_relations",
+          "get_primary_key_column",
+          "ForeignKey to_field"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14999#0",
+      "score": 0.5889,
+      "bm25": 5.0255,
+      "source_instance": "django__django-14999",
+      "source_created_at": "2021-10-16T09:31:21Z",
+      "payload": {
+        "problem": "A migration model-rename operation performs unnecessary schema alterations (dropping/recreating tables or foreign key constraints) even when the underlying database table name does not actually change because an explicit db_table is set.",
+        "solution": "In the migration operation's database_forwards(), compare the old and new model's _meta.db_table first and skip alter_db_table when they match. When the table name is unchanged, also skip non-M2M related-object field alterations (foreign key constraints still point to the same table), while keeping M2M handling as needed.",
+        "context": [
+          "django.db.migrations.operations.models.RenameModel",
+          "ModelOperation",
+          "schema_editor.alter_db_table",
+          "_meta.db_table",
+          "related_objects"
+        ]
+      }
+    }
+  ]
+}

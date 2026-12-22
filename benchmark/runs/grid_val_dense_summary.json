@@ -1,0 +1,66 @@
+[
+  {
+    "configs": [
+      [
+        0.6,
+        2
+      ]
+    ],
+    "runs": [
+      "grid_val_dense_t0.6_k2_r1"
+    ],
+    "resolved_mean": 0.8095,
+    "resolved_min": 0.8095,
+    "resolved_max": 0.8095,
+    "iterations_mean": 13.62,
+    "prompt_tokens_mean": 500132
+  },
+  {
+    "configs": [
+      [
+        0.6,
+        3
+      ]
+    ],
+    "runs": [
+      "grid_val_dense_t0.6_k3_r1"
+    ],
+    "resolved_mean": 0.8571,
+    "resolved_min": 0.8571,
+    "resolved_max": 0.8571,
+    "iterations_mean": 13.38,
+    "prompt_tokens_mean": 645026
+  },
+  {
+    "configs": [
+      [
+        0.65,
+        2
+      ]
+    ],
+    "runs": [
+      "grid_val_dense_t0.65_k2_r1"
+    ],
+    "resolved_mean": 0.8095,
+    "resolved_min": 0.8095,
+    "resolved_max": 0.8095,
+    "iterations_mean": 14.19,
+    "prompt_tokens_mean": 574415
+  },
+  {
+    "configs": [
+      [
+        0.65,
+        3
+      ]
+    ],
+    "runs": [
+      "grid_val_dense_t0.65_k3_r1"
+    ],
+    "resolved_mean": 0.7143,
+    "resolved_min": 0.7143,
+    "resolved_max": 0.7143,
+    "iterations_mean": 13.14,
+    "prompt_tokens_mean": 525276
+  }
+]

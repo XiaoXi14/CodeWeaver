@@ -1,0 +1,15 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 8ea6c05..dacd18c 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -204,7 +204,9 @@ class ModelBase(type):
+             for field in base._meta.local_fields:
+                 if isinstance(field, OneToOneField):
+                     related = resolve_relation(new_class, field.remote_field.model)
+-                    parent_links[make_model_tuple(related)] = field
++                    related = make_model_tuple(related)
++                    if related not in parent_links or field.remote_field.parent_link:
++                        parent_links[related] = field
+ 
+         # Track fields inherited from base models.
+         inherited_attributes = set()

@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "When following prefetch_related chains back to an object whose outer queryset used only()/defer(), the prefetched instance incorrectly inherits deferred field state from the outer queryset, causing extra queries on attribute access.",
+    "context": [
+      "django.db.models.query",
+      "prefetch_related",
+      "Prefetch",
+      "only",
+      "defer"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

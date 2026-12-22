@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "Combining querysets with QuerySet.__or__ raises an AssertionError in Query.change_aliases because newly generated table aliases for the right-hand query collide with existing aliases, making change_map keys overlap its values.",
+    "context": [
+      "django.db.models.sql.query.Query.change_aliases",
+      "django.db.models.sql.query.Query.combine",
+      "django.db.models.query.QuerySet.__or__",
+      "django.db.models.sql.query.Query.table_alias",
+      "django.db.models.sql.query.Query.join"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

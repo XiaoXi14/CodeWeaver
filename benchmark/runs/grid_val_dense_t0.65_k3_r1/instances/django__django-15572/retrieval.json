@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "Autoreload misses code changes because an empty or invalid template directory entry is normalized to the project root, causing template_changed() to always report True.",
+    "context": [
+      "django/template/autoreload.py",
+      "template_changed",
+      "TEMPLATES DIRS normalization",
+      "pathlib.Path",
+      "autoreload"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

@@ -1,0 +1,50 @@
+{
+  "query": {
+    "problem": "Adding a nullable OneToOneField in a migration fails on SQLite because SQLite cannot add a UNIQUE column via ALTER TABLE.",
+    "context": [
+      "django.db.backends.sqlite3",
+      "migrations.AddField",
+      "OneToOneField",
+      "SQLite schema editor",
+      "ALTER TABLE ADD COLUMN UNIQUE"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11740#0",
+      "score": 0.6011,
+      "bm25": 7.9433,
+      "source_instance": "django__django-11740",
+      "source_created_at": "2019-09-03T10:44:38Z",
+      "payload": {
+        "problem": "Converting a non-relational field (e.g. UUIDField/IntegerField) into a ForeignKey/relational field produces an AlterField migration without a dependency on the referenced model's app, causing 'Related model ... cannot be resolved'.",
+        "solution": "In MigrationAutodetector._generate_altered_fields, compute dependencies via self._get_dependencies_for_foreign_key(new_field) for fields with a remote_field.model and pass them to the AlterField operation's dependencies argument.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector._generate_altered_fields",
+          "_get_dependencies_for_foreign_key",
+          "AlterField"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14434#0",
+      "score": 0.5524,
+      "bm25": 15.0876,
+      "source_instance": "django__django-14434",
+      "source_created_at": "2021-05-23T12:27:14Z",
+      "payload": {
+        "problem": "A SQL statement builder passes the wrong type for a table argument (e.g., a Table expression instead of a table-name string), causing downstream checks like references_column to silently always return false.",
+        "solution": "In BaseDatabaseSchemaEditor helper methods (such as _create_unique_sql or _create_index_sql), pass model._meta.db_table or the string table name to _index_columns/Columns rather than the Table object; ensure the columns helper receives the same string type that other call sites expect.",
+        "context": [
+          "django/db/backends/base/schema.py",
+          "BaseDatabaseSchemaEditor",
+          "_create_unique_sql",
+          "_index_columns",
+          "Columns"
+        ]
+      }
+    }
+  ]
+}

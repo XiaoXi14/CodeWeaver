@@ -1,0 +1,41 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index d913658..e028c1c 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -442,6 +442,36 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
+     def set_source_expressions(self, exprs):
+         self.lhs, self.rhs = exprs
+ 
++    def _resolve_output_field(self):
++        if isinstance(self.connector, str):
++            lhs_type = self.lhs._output_field_or_none
++            rhs_type = self.rhs._output_field_or_none
++            if lhs_type and rhs_type:
++                lhs_internal = lhs_type.get_internal_type()
++                rhs_internal = rhs_type.get_internal_type()
++                datetime_fields = {'DateField', 'DateTimeField', 'TimeField'}
++                if (
++                    self.connector == self.SUB and
++                    lhs_internal in datetime_fields and
++                    lhs_internal == rhs_internal
++                ):
++                    return fields.DurationField()
++                if lhs_internal == rhs_internal == 'DurationField':
++                    return fields.DurationField()
++                if (
++                    self.connector in {self.ADD, self.SUB} and
++                    lhs_internal in datetime_fields and
++                    rhs_internal == 'DurationField'
++                ):
++                    return lhs_type
++                if (
++                    self.connector == self.ADD and
++                    lhs_internal == 'DurationField' and
++                    rhs_internal in datetime_fields
++                ):
++                    return rhs_type
++        return super()._resolve_output_field()
++
+     def as_sql(self, compiler, connection):
+         try:
+             lhs_type = self.lhs.output_field.get_internal_type()

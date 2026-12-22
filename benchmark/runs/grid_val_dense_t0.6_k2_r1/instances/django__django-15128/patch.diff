@@ -1,0 +1,105 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index aaf35ee..d326662 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -599,12 +599,17 @@ class Query(BaseExpression):
+         # Now, add the joins from rhs query into the new query (skipping base
+         # table).
+         rhs_tables = list(rhs.alias_map)[1:]
++        rhs_aliases = set(rhs.alias_map)
+         for alias in rhs_tables:
+             join = rhs.alias_map[alias]
+             # If the left side of the join was already relabeled, use the
+             # updated alias.
+             join = join.relabeled_clone(change_map)
+-            new_alias = self.join(join, reuse=reuse)
++            # Don't reuse or create aliases that are still used as keys in
++            # change_map, otherwise the alias relabeling could be ambiguous.
++            new_alias = self.join(
++                join, reuse=reuse, avoid_aliases=rhs_aliases - {alias},
++            )
+             if join.join_type == INNER:
+                 rhs_votes.add(new_alias)
+             # We can't reuse the same join again in the query. If we have two
+@@ -745,7 +750,7 @@ class Query(BaseExpression):
+             for model, values in seen.items():
+                 callback(target, model, values)
+ 
+-    def table_alias(self, table_name, create=False, filtered_relation=None):
++    def table_alias(self, table_name, create=False, filtered_relation=None, avoid_aliases=None):
+         """
+         Return a table alias for the given table_name and whether this is a
+         new alias or not.
+@@ -759,13 +764,29 @@ class Query(BaseExpression):
+             self.alias_refcount[alias] += 1
+             return alias, False
+ 
++        def new_alias():
++            num = len(self.alias_map) + 1
++            while True:
++                candidate = '%s%d' % (self.alias_prefix, num)
++                if (
++                    candidate not in self.alias_map and
++                    (avoid_aliases is None or candidate not in avoid_aliases)
++                ):
++                    return candidate
++                num += 1
++
+         # Create a new alias for this table.
+         if alias_list:
+-            alias = '%s%d' % (self.alias_prefix, len(self.alias_map) + 1)
++            alias = new_alias()
+             alias_list.append(alias)
+         else:
+             # The first occurrence of a table uses the table name directly.
+             alias = filtered_relation.alias if filtered_relation is not None else table_name
++            if (
++                alias in self.alias_map or
++                (avoid_aliases is not None and alias in avoid_aliases)
++            ):
++                alias = new_alias()
+             self.table_map[table_name] = [alias]
+         self.alias_refcount[alias] = 1
+         return alias, True
+@@ -948,7 +969,7 @@ class Query(BaseExpression):
+         """
+         return len([1 for count in self.alias_refcount.values() if count])
+ 
+-    def join(self, join, reuse=None):
++    def join(self, join, reuse=None, avoid_aliases=None):
+         """
+         Return an alias for the 'join', either reusing an existing alias for
+         that join or creating a new one. 'join' is either a base_table_class or
+@@ -957,13 +978,17 @@ class Query(BaseExpression):
+         The 'reuse' parameter can be either None which means all joins are
+         reusable, or it can be a set containing the aliases that can be reused.
+ 
++        The 'avoid_aliases' parameter can be a set of aliases that must not be
++        used when reusing or creating an alias.
++
+         A join is always created as LOUTER if the lhs alias is LOUTER to make
+         sure chains like t1 LOUTER t2 INNER t3 aren't generated. All new
+         joins are created as LOUTER if the join is nullable.
+         """
+         reuse_aliases = [
+             a for a, j in self.alias_map.items()
+-            if (reuse is None or a in reuse) and j.equals(join)
++            if (reuse is None or a in reuse) and j.equals(join) and
++            (avoid_aliases is None or a not in avoid_aliases)
+         ]
+         if reuse_aliases:
+             if join.table_alias in reuse_aliases:
+@@ -976,7 +1001,12 @@ class Query(BaseExpression):
+             return reuse_alias
+ 
+         # No reuse is possible, so we need a new alias.
+-        alias, _ = self.table_alias(join.table_name, create=True, filtered_relation=join.filtered_relation)
++        alias, _ = self.table_alias(
++            join.table_name,
++            create=True,
++            filtered_relation=join.filtered_relation,
++            avoid_aliases=avoid_aliases,
++        )
+         if join.join_type:
+             if self.alias_map[join.parent_alias].join_type == LOUTER or join.nullable:
+                 join_type = LOUTER

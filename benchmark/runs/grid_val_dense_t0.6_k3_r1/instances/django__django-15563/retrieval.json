@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "QuerySet.update() on a model with multiple inheritance updates rows in the wrong parent table, using primary keys from a different parent model and leaving the child instances unchanged.",
+    "context": [
+      "QuerySet.update()",
+      "models.Model multiple inheritance",
+      "multi-table inheritance parent links",
+      "QuerySet SQL compiler"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12273#0",
+      "score": 0.6399,
+      "bm25": 13.0239,
+      "source_instance": "django__django-12273",
+      "source_created_at": "2020-01-03T18:47:56Z",
+      "payload": {
+        "problem": "In multi-table inheritance, resetting the primary key of a child model instance to None does not force an insert; the save still updates the existing parent rows because the parent/child link primary keys are not synchronized or reset.",
+        "solution": "In Model._save_parents in django/db/models/base.py, when iterating meta.parents, distinguish between adding (self._state.adding) and existing objects: sync parent pk from the parent link field when adding, and when not adding, if either the parent pk or link field is None, set both to None so a new parent and child row are created on save.",
+        "context": [
+          "django.db.models.base",
+          "Model._save_parents",
+          "multi-table inheritance",
+          "meta.parents",
+          "primary key reset"
+        ]
+      }
+    }
+  ]
+}
