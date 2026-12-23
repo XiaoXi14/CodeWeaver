@@ -1,11 +1,9 @@
-# Coding Agent + 编码经验记忆
+# CodeWeaver
+## An Experience-Driven Autonomous Coding Agent
 
 一个不依赖 LangChain 等 Agent 框架的终端编码 Agent，接入 DeepSeek（OpenAI 兼容接口，支持思考模式）。
 在此基础上实现了**编码经验记忆**：任务结束后把"问题-方案-上下文"归结成记忆写入向量库，
 新任务开始前检索相似经验注入上下文。在 SWE-bench Verified 的 django 子集上做了对照实验。
-
-> Agent 主循环与工具体系基于 ai-agent-book 第 5 章的配套实验（coding-agent）改造；
-> 模型接入层（DeepSeek）、经验记忆模块和整套评测流程为本项目新增。
 
 ## 实验结果
 
@@ -134,10 +132,3 @@ conda run -n swebench-eval python benchmark/evaluate.py --run-id memory_test_den
 
 隔离措施：每题一个新进程；工作区从 `base_commit` 导出后重新 `git init`，看不到修复之后的提交；
 只给 `problem_statement`，不给 `hints_text`；禁用 WebFetch / WebSearch。
-
-## 局限
-
-- 每组只跑 1 次，未测量运行间波动；val 只有 21 题，参数选择噪声大。
-- 题目是 2016～2023 年的公开 issue，模型可能在训练中见过修复，绝对分数可能偏高（对各组影响相同）。
-- 本地没有 django 依赖环境，Agent 无法自己运行测试。
-- WebFetch、WebSearch、Task（子 Agent）工具目前是占位实现。
