@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "A form widget converts user-supplied date components into a date without handling OverflowError, so extremely large integer input crashes form validation with a server error.",
+    "context": [
+      "django.forms.widgets",
+      "SelectDateWidget.value_from_datadict",
+      "datetime.date",
+      "OverflowError",
+      "forms validation"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

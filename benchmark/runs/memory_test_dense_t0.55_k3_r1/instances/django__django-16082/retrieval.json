@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "Combining numeric expressions of differing types with the MOD operator does not resolve output_field to the expected numeric type, unlike other mathematical operators.",
+    "context": [
+      "django.db.models.expressions",
+      "CombinedExpression",
+      "output_field resolution",
+      "Mod operator",
+      "Decimal and Integer fields"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13128#0",
+      "score": 0.72,
+      "bm25": 18.2535,
+      "source_instance": "django__django-13128",
+      "source_created_at": "2020-06-30T18:06:56Z",
+      "payload": {
+        "problem": "Combining date/time/duration fields with F() arithmetic raises FieldError about mixed types because CombinedExpression cannot infer an output_field from mismatched temporal field types.",
+        "solution": "Override _resolve_output_field() on CombinedExpression (in django/db/models/expressions.py) to return DurationField for date/time - date/time and duration - duration, and the datetime field's type for temporal +/- duration, before falling back to the base implementation. Only apply this when the connector is a string operator (ADD/SUB).",
+        "context": [
+          "django/db/models/expressions.py",
+          "CombinedExpression._resolve_output_field",
+          "F() arithmetic",
+          "DurationField"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13449#1",
+      "score": 0.6538,
+      "bm25": 5.5979,
+      "source_instance": "django__django-13449",
+      "source_created_at": "2020-09-22T13:04:03Z",
+      "payload": {
+        "problem": "Backend-specific numeric coercion for expression types can be generated in an invalid position (inside a window/OVER clause) on SQLite, causing operational errors.",
+        "solution": "Follow the existing pattern used by aggregates in SQLiteNumericMixin: implement a backend-specific as_sqlite override that relocates the cast outside the syntactic construct rather than relying on the default as_sql implementation.",
+        "context": [
+          "django/db/models/expressions.py",
+          "django/db/models/aggregates.py",
+          "SQLiteNumericMixin",
+          "window functions"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13449#0",
+      "score": 0.6512,
+      "bm25": 10.854,
+      "source_instance": "django__django-13449",
+      "source_created_at": "2020-09-22T13:04:03Z",
+      "payload": {
+        "problem": "Window expressions wrapping a DecimalField crash on SQLite with a syntax error because SQLite numeric casting is applied inline inside the window function call, producing invalid SQL.",
+        "solution": "Make the Window expression inherit SQLiteNumericMixin and override as_sqlite() so that for DecimalField output_field the numeric cast happens outside the window expression: copy the expression, set its source expression's output_field to FloatField, then delegate to super().as_sqlite().",
+        "context": [
+          "django/db/models/expressions.py",
+          "Window class",
+          "SQLiteNumericMixin",
+          "as_sqlite",
+          "DecimalField"
+        ]
+      }
+    }
+  ]
+}

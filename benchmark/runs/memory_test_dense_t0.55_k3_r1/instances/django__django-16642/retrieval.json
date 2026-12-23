@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "FileResponse guesses content type as text/html for filenames with non-final compound extensions like .html.Z or .html.br instead of using the final extension or octet-stream.",
+    "context": [
+      "FileResponse",
+      "mimetypes",
+      "content_type",
+      "staticfiles"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

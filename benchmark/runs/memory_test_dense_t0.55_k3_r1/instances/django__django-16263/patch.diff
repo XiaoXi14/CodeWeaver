@@ -1,0 +1,125 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 9735ce1..ac034bc 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -545,11 +545,120 @@ class Query(BaseExpression):
+ 
+         return dict(zip(outer_query.annotation_select, result))
+ 
++    def _get_referenced_annotations(self):
++        """
++        Return the set of annotation aliases referenced by filters, ordering,
++        grouping, distinct fields, or other annotations.
++        """
++        annotations = self.annotations
++        if not annotations:
++            return set()
++        id_to_aliases = {}
++        for alias, annotation in annotations.items():
++            id_to_aliases.setdefault(id(annotation), set()).add(alias)
++
++        def collect(expr, refs, seen):
++            if expr is None:
++                return
++            if isinstance(expr, str):
++                refs.add(expr.split(LOOKUP_SEP)[0])
++                return
++            if isinstance(expr, (list, tuple, set, frozenset)):
++                for item in expr:
++                    collect(item, refs, seen)
++                return
++            expr_id = id(expr)
++            if expr_id in seen:
++                return
++            seen.add(expr_id)
++            if aliases := id_to_aliases.get(expr_id):
++                refs.update(aliases)
++            if isinstance(expr, Ref):
++                refs.add(expr.refs)
++            elif isinstance(expr, F):
++                refs.add(expr.name)
++            get_sources = getattr(expr, "get_source_expressions", None)
++            if get_sources is not None:
++                for source in get_sources():
++                    collect(source, refs, seen)
++
++        refs = set()
++        seen = set()
++        collect(self.where, refs, seen)
++        for ordering in (*self.order_by, *self.extra_order_by):
++            if isinstance(ordering, str):
++                refs.add(ordering.lstrip("-").split(LOOKUP_SEP)[0])
++            else:
++                collect(ordering, refs, seen)
++        if self.group_by and self.group_by is not True:
++            collect(self.group_by, refs, seen)
++        for field_name in self.distinct_fields:
++            if isinstance(field_name, str):
++                refs.add(field_name.split(LOOKUP_SEP)[0])
++            else:
++                collect(field_name, refs, seen)
++
++        referenced = set()
++        while refs:
++            alias = refs.pop()
++            if alias in referenced or alias not in annotations:
++                continue
++            referenced.add(alias)
++            collect(annotations[alias], refs, set())
++        return referenced
++
+     def get_count(self, using):
+         """
+         Perform a COUNT() query using the current filter constraints.
+         """
+         obj = self.clone()
++        if obj.annotations:
++            referenced = obj._get_referenced_annotations()
++            unused_aliases = set(obj.annotations) - referenced
++            if unused_aliases:
++                annotation_ids = {id(a) for a in obj.annotations.values()}
++
++                def unref_expression(expr, seen, root=False):
++                    if expr is None:
++                        return
++                    if not root and id(expr) in annotation_ids:
++                        return
++                    if isinstance(expr, Col):
++                        alias = expr.alias
++                        while alias in obj.alias_map:
++                            if obj.alias_refcount[alias] > 0:
++                                obj.unref_alias(alias)
++                            alias = getattr(
++                                obj.alias_map[alias], "parent_alias", None
++                            )
++                        return
++                    if isinstance(expr, (list, tuple, set, frozenset)):
++                        for item in expr:
++                            unref_expression(item, seen)
++                        return
++                    expr_id = id(expr)
++                    if expr_id in seen:
++                        return
++                    seen.add(expr_id)
++                    if isinstance(expr, Ref):
++                        # References to annotations don't add joins.
++                        return
++                    get_sources = getattr(expr, "get_source_expressions", None)
++                    if get_sources is not None:
++                        for source in get_sources():
++                            unref_expression(source, seen)
++
++                for alias in unused_aliases:
++                    unref_expression(obj.annotations[alias], set(), root=True)
++                    del obj.annotations[alias]
++                if obj.annotation_select_mask is not None:
++                    obj.annotation_select_mask.difference_update(unused_aliases)
++                obj._annotation_select_cache = None
++                if obj.group_by is True and not any(
++                    annotation.contains_aggregate
++                    for annotation in obj.annotations.values()
++                ):
++                    obj.group_by = None
+         obj.add_annotation(Count("*"), alias="__count", is_summary=True)
+         return obj.get_aggregation(using, ["__count"])["__count"]
+ 

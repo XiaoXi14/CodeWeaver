@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Duplicate fixture directories are not detected when FIXTURE_DIRS contains Path objects instead of strings.",
+    "context": [
+      "django.core.management.commands.loaddata",
+      "FIXTURE_DIRS",
+      "pathlib.Path",
+      "duplicate detection"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

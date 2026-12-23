@@ -1,0 +1,69 @@
+{
+  "query": {
+    "problem": "ModelAdmin.lookup_allowed() incorrectly rejects a lookup traversing a foreign key that is also a primary key, mistaking it for concrete model inheritance and shortcutting the lookup path.",
+    "context": [
+      "django.contrib.admin",
+      "ModelAdmin.lookup_allowed",
+      "modeladmin",
+      "OneToOneField primary_key",
+      "list_filter"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-15037#0",
+      "score": 0.6442,
+      "bm25": 6.7739,
+      "source_instance": "django__django-15037",
+      "source_created_at": "2021-10-30T15:21:38Z",
+      "payload": {
+        "problem": "Code that introspects a database schema to generate model fields (inspectdb) ignores that a foreign key may reference a non-primary-key unique column, so generated ForeignKey/OneToOneField lacks a to_field argument.",
+        "solution": "In inspectdb's command, when handling a relation, use the referenced column returned by introspection.get_relations and compare it against the referenced table's primary key column (via introspection.get_primary_key_column, cached per table). If they differ, add extra_params['to_field'] = ref_db_column; guard against NotImplementedError/no PK by defaulting to 'id'.",
+        "context": [
+          "django/core/management/commands/inspectdb.py",
+          "inspectdb Command.handle_inspection",
+          "connection.introspection.get_relations",
+          "get_primary_key_column",
+          "ForeignKey to_field"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13925#0",
+      "score": 0.6185,
+      "bm25": 9.2611,
+      "source_instance": "django__django-13925",
+      "source_created_at": "2021-01-21T08:08:55Z",
+      "payload": {
+        "problem": "A model system check (e.g. models.W042) fires incorrectly for concrete models whose primary key is inherited via multi-table inheritance (parent link), because the auto-created OneToOneField pk is mistaken for an auto-generated pk.",
+        "solution": "In the check method on Model (django/db/models/base.py, _check_default_pk), exclude pks that are OneToOneField with remote_field.parent_link, and skip abstract models, so only models truly lacking a user-defined pk trigger the warning.",
+        "context": [
+          "django/db/models/base.py",
+          "Model._check_default_pk",
+          "OneToOneField",
+          "models.W042",
+          "multi-table inheritance"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13109#1",
+      "score": 0.594,
+      "bm25": 4.5103,
+      "source_instance": "django__django-13109",
+      "source_created_at": "2020-06-25T08:36:45Z",
+      "payload": {
+        "problem": "Validation logic is coupled to a model's default manager, causing inconsistent behavior when users override querysets or define custom filtering managers, leading to confusing 'instance with id X does not exist' errors.",
+        "solution": "Prefer the model's _base_manager for internal referential-integrity/existence checks in field validation; reserve _default_manager for user-facing query APIs. Check other field/validation code paths in fields/related.py for the same pattern.",
+        "context": [
+          "fields/related.py",
+          "_base_manager",
+          "_default_manager",
+          "ForeignKey",
+          "model validation"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "Serializing a many-to-many relation fails with FieldError when the related model's manager applies select_related, because the serializer restricts fields with only(), conflicting with manager-added select_related traversal.",
+    "context": [
+      "django.core.serializers",
+      "many-to-many relations",
+      "custom Manager.get_queryset",
+      "QuerySet.only",
+      "select_related"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13109#0",
+      "score": 0.6371,
+      "bm25": 6.5003,
+      "source_instance": "django__django-13109",
+      "source_created_at": "2020-06-25T08:36:45Z",
+      "payload": {
+        "problem": "A relational field's validation (e.g. ForeignKey/OneToOne validate) filters the related model through its default manager, so objects excluded by a custom manager's get_queryset (archived, soft-deleted, etc.) are wrongly reported as nonexistent even when the form's queryset was deliberately set to a base manager.",
+        "solution": "In the field's validate() method (django/db/models/fields/related.py), build the existence-check queryset from self.remote_field.model._base_manager (or _base_manager.using(using)) instead of _default_manager, keeping existing filtering/complex_filter logic unchanged.",
+        "context": [
+          "django/db/models/fields/related.py",
+          "ForeignKey.validate",
+          "self.remote_field.model._base_manager",
+          "ModelForms"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13109#1",
+      "score": 0.6095,
+      "bm25": 9.365,
+      "source_instance": "django__django-13109",
+      "source_created_at": "2020-06-25T08:36:45Z",
+      "payload": {
+        "problem": "Validation logic is coupled to a model's default manager, causing inconsistent behavior when users override querysets or define custom filtering managers, leading to confusing 'instance with id X does not exist' errors.",
+        "solution": "Prefer the model's _base_manager for internal referential-integrity/existence checks in field validation; reserve _default_manager for user-facing query APIs. Check other field/validation code paths in fields/related.py for the same pattern.",
+        "context": [
+          "fields/related.py",
+          "_base_manager",
+          "_default_manager",
+          "ForeignKey",
+          "model validation"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12125#0",
+      "score": 0.5838,
+      "bm25": 0.0,
+      "source_instance": "django__django-12125",
+      "source_created_at": "2019-11-22T12:55:45Z",
+      "payload": {
+        "problem": "Migration serializer emits a reference to a nested/inner class (or function/type) using only its __name__, producing a lazy reference like module.Inner that points to the wrong location instead of module.Outer.Inner.",
+        "solution": "In django/db/migrations/serializer.py, TypeSerializer.serialize (and any serializer building dotted references to a class/function), use __qualname__ instead of __name__ when formatting the reference string, so nested qualifiers are preserved.",
+        "context": [
+          "migrations",
+          "django/db/migrations/serializer.py",
+          "TypeSerializer",
+          "__qualname__"
+        ]
+      }
+    }
+  ]
+}

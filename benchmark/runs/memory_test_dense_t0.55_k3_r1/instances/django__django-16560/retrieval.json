@@ -1,0 +1,50 @@
+{
+  "query": {
+    "problem": "Constraint validation errors cannot have a customizable error code; users must subclass the constraint and rewrite validate() to catch and re-raise the ValidationError with a code, unlike the configurable violation_error_message.",
+    "context": [
+      "django.db.models.constraints",
+      "BaseConstraint.validate",
+      "ValidationError",
+      "violation_error_message",
+      "constraint error code customization"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13933#0",
+      "score": 0.6169,
+      "bm25": 8.8553,
+      "source_instance": "django__django-13933",
+      "source_created_at": "2021-01-26T03:58:23Z",
+      "payload": {
+        "problem": "A form field raises a generic ValidationError for an invalid choice without including the offending user-supplied value, unlike sibling fields that interpolate the value into the error message.",
+        "solution": "Update the field's default_error_messages entry to include a %(value)s placeholder, then pass params={'value': value} to the ValidationError raised in the cleanup/validation path (e.g., ModelChoiceField.to_python).",
+        "context": [
+          "django/forms/models.py",
+          "ModelChoiceField",
+          "ValidationError params",
+          "default_error_messages",
+          "invalid_choice"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13568#0",
+      "score": 0.5535,
+      "bm25": 7.7337,
+      "source_instance": "django__django-13568",
+      "source_created_at": "2020-10-19T15:20:08Z",
+      "payload": {
+        "problem": "A system check for a model field requires the field to be unique, but falsely errors when uniqueness is enforced via a Meta UniqueConstraint rather than field.unique=True.",
+        "solution": "In the check (e.g., django/contrib/auth/checks.py check_user_model), extend the uniqueness condition to also accept Model._meta.total_unique_constraints entries whose fields tuple equals (field_name,), in addition to the field's unique flag.",
+        "context": [
+          "system checks",
+          "django/contrib/auth/checks.py",
+          "UniqueConstraint",
+          "Model._meta.total_unique_constraints"
+        ]
+      }
+    }
+  ]
+}

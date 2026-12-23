@@ -1,0 +1,40 @@
+diff --git a/django/core/serializers/python.py b/django/core/serializers/python.py
+index 3604860..1c2388d 100644
+--- a/django/core/serializers/python.py
++++ b/django/core/serializers/python.py
+@@ -79,7 +79,14 @@ class Serializer(base.Serializer):
+                     return self._value_from_field(value, value._meta.pk)
+ 
+                 def queryset_iterator(obj, field):
+-                    return getattr(obj, field.name).only("pk").iterator()
++                    queryset = getattr(obj, field.name).all()
++                    # select_related() and only() are incompatible when the
++                    # selected relation is deferred. The serializer only needs
++                    # primary keys, so drop any select_related() optimizations
++                    # added by a custom manager.
++                    if queryset.query.select_related:
++                        queryset = queryset.select_related(None)
++                    return queryset.only("pk").iterator()
+ 
+             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
+                 field.name,
+diff --git a/django/core/serializers/xml_serializer.py b/django/core/serializers/xml_serializer.py
+index 1d3269c..60b7a39 100644
+--- a/django/core/serializers/xml_serializer.py
++++ b/django/core/serializers/xml_serializer.py
+@@ -155,7 +155,14 @@ class Serializer(base.Serializer):
+                     self.xml.addQuickElement("object", attrs={"pk": str(value.pk)})
+ 
+                 def queryset_iterator(obj, field):
+-                    return getattr(obj, field.name).only("pk").iterator()
++                    queryset = getattr(obj, field.name).all()
++                    # select_related() and only() are incompatible when the
++                    # selected relation is deferred. The serializer only needs
++                    # primary keys, so drop any select_related() optimizations
++                    # added by a custom manager.
++                    if queryset.query.select_related:
++                        queryset = queryset.select_related(None)
++                    return queryset.only("pk").iterator()
+ 
+             m2m_iter = getattr(obj, "_prefetched_objects_cache", {}).get(
+                 field.name,

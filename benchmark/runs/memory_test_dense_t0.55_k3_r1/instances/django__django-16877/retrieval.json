@@ -1,0 +1,49 @@
+{
+  "query": {
+    "problem": "A template filter is needed to escape each item in a sequence before applying operations like join, mirroring the existing safeseq filter's behavior.",
+    "context": [
+      "django.template.defaultfilters",
+      "escapeseq filter",
+      "safeseq",
+      "autoescape",
+      "template filters"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-15022#1",
+      "score": 0.5864,
+      "bm25": 4.5083,
+      "source_instance": "django__django-15022",
+      "source_created_at": "2021-10-24T17:48:28Z",
+      "payload": {
+        "problem": "Chained queryset.filter() calls with lookups traversing foreign keys can introduce redundant joins for each filter call instead of reusing one join.",
+        "solution": "Accumulate conditions into a single Q object (using & / |=) and issue one filter() call, which lets the ORM reuse joins across conditions.",
+        "context": [
+          "django.db.models.query",
+          "QuerySet.filter",
+          "Q",
+          "ORM joins"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11265#1",
+      "score": 0.5632,
+      "bm25": 0.0,
+      "source_instance": "django__django-11265",
+      "source_created_at": "2019-04-21T12:57:28Z",
+      "payload": {
+        "problem": "Negated lookups on filtered relations produce incorrect results or lose the FilteredRelation join condition because trim_start strips the leading join from the subquery.",
+        "solution": "When the left-hand filter expression root is in self._filtered_relations, skip trim_start and instead select the model's pk column, setting trimmed_prefix to pk.name and contains_louter to False so the join remains in the subquery.",
+        "context": [
+          "django/db/models/sql/query.py",
+          "Query.trim_start",
+          "Query._filtered_relations",
+          "FilteredRelation"
+        ]
+      }
+    }
+  ]
+}

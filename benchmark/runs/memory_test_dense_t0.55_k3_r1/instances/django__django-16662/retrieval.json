@@ -1,0 +1,66 @@
+{
+  "query": {
+    "problem": "Generated migration files order plain module imports and from-imports incorrectly, failing isort and the Django coding style.",
+    "context": [
+      "django.db.migrations",
+      "migration autodetector",
+      "migration writer",
+      "import sorting",
+      "django coding style"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14580#0",
+      "score": 0.6094,
+      "bm25": 11.585,
+      "source_instance": "django__django-14580",
+      "source_created_at": "2021-07-01T07:38:03Z",
+      "payload": {
+        "problem": "Generated migration files reference symbols like models.Model (or other serialized special-case types) without adding the required import statement, causing NameError at migration import time.",
+        "solution": "In django/db/migrations/serializer.py, special-case serializers (e.g. TypeSerializer.serialize) must return the needed import along with the string representation; add the missing import tuple entry for the affected special case.",
+        "context": [
+          "django.db.migrations.serializer",
+          "TypeSerializer",
+          "BaseSequenceSerializer",
+          "migration writer imports"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12125#0",
+      "score": 0.5641,
+      "bm25": 4.8257,
+      "source_instance": "django__django-12125",
+      "source_created_at": "2019-11-22T12:55:45Z",
+      "payload": {
+        "problem": "Migration serializer emits a reference to a nested/inner class (or function/type) using only its __name__, producing a lazy reference like module.Inner that points to the wrong location instead of module.Outer.Inner.",
+        "solution": "In django/db/migrations/serializer.py, TypeSerializer.serialize (and any serializer building dotted references to a class/function), use __qualname__ instead of __name__ when formatting the reference string, so nested qualifiers are preserved.",
+        "context": [
+          "migrations",
+          "django/db/migrations/serializer.py",
+          "TypeSerializer",
+          "__qualname__"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12754#0",
+      "score": 0.5582,
+      "bm25": 12.4369,
+      "source_instance": "django__django-12754",
+      "source_created_at": "2020-04-19T10:59:30Z",
+      "payload": {
+        "problem": "Makemigrations generates operations in an order that fails at migrate time with a FieldError when a new model subclass (inheriting from a base model in another app) reuses a field name that is being simultaneously removed from that base model.",
+        "solution": "In MigrationAutodetector._detect_changes / dependency collection (where model dependencies on cross-app base models are added), also add a dependency on the removed field(s) of the old base model: when the new model's bases reference an external app model whose name is unchanged, diff the old vs new base model state fields and append (base_app_label, base_name, field_name, False) dependencies for fields present in both the new model and the removed set.",
+        "context": [
+          "django/db/migrations/autodetector.py",
+          "MigrationAutodetector",
+          "cross-app model inheritance",
+          "operation ordering dependencies"
+        ]
+      }
+    }
+  ]
+}

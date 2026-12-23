@@ -1,0 +1,50 @@
+{
+  "query": {
+    "problem": "A callable storage argument on FileField is omitted from deconstruction when it evaluates to default_storage, because deconstruct compares the resolved storage against default_storage instead of preserving the callable reference.",
+    "context": [
+      "models.FileField",
+      "FileField.deconstruct",
+      "django.core.files.storage.default_storage",
+      "migrations",
+      "makemigrations"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13343#0",
+      "score": 0.7917,
+      "bm25": 21.9532,
+      "source_instance": "django__django-13343",
+      "source_created_at": "2020-08-24T19:29:12Z",
+      "payload": {
+        "problem": "A model field accepts a callable argument that is eagerly evaluated in __init__ (e.g., storage), so deconstruct() serializes the resolved instance instead of preserving the original callable reference.",
+        "solution": "In the field's __init__, save the original callable on an attribute (e.g., self._storage_callable = self.storage) before invoking it; then in deconstruct(), emit getattr(self, '_storage_callable', self.storage) so migrations keep the callable instead of the live object.",
+        "context": [
+          "django/db/models/fields/files.py",
+          "FileField",
+          "Field.deconstruct",
+          "callable storage",
+          "makemigrations"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13343#1",
+      "score": 0.7244,
+      "bm25": 12.6355,
+      "source_instance": "django__django-13343",
+      "source_created_at": "2020-08-24T19:29:12Z",
+      "payload": {
+        "problem": "Deconstructing a field returns an evaluated runtime object rather than a stable, serializable reference, breaking the assumption that the value can vary at runtime across environments.",
+        "solution": "Store the original callable/argument reference at field construction time and use it in deconstruct(), mirroring how callable upload_to is already handled by returning the callable itself.",
+        "context": [
+          "FileField.deconstruct",
+          "upload_to",
+          "callable parameters",
+          "migrations serialization"
+        ]
+      }
+    }
+  ]
+}

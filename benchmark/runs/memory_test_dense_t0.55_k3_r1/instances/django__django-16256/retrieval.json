@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "Async queryset methods like acreate(), aget_or_create(), and aupdate_or_create() are exposed on related managers but delegate to QuerySet instead of the related manager's own create()/get_or_create()/update_or_create(), so related-manager-specific handling (e.g. FK assignment, through_defaults) is bypassed.",
+    "context": [
+      "django/db/models/fields/related_descriptors.py",
+      "django/db/models/query.py",
+      "RelatedManager",
+      "ForwardManyToManyDescriptor",
+      "sync_to_async"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13109#0",
+      "score": 0.619,
+      "bm25": 10.0746,
+      "source_instance": "django__django-13109",
+      "source_created_at": "2020-06-25T08:36:45Z",
+      "payload": {
+        "problem": "A relational field's validation (e.g. ForeignKey/OneToOne validate) filters the related model through its default manager, so objects excluded by a custom manager's get_queryset (archived, soft-deleted, etc.) are wrongly reported as nonexistent even when the form's queryset was deliberately set to a base manager.",
+        "solution": "In the field's validate() method (django/db/models/fields/related.py), build the existence-check queryset from self.remote_field.model._base_manager (or _base_manager.using(using)) instead of _default_manager, keeping existing filtering/complex_filter logic unchanged.",
+        "context": [
+          "django/db/models/fields/related.py",
+          "ForeignKey.validate",
+          "self.remote_field.model._base_manager",
+          "ModelForms"
+        ]
+      }
+    }
+  ]
+}

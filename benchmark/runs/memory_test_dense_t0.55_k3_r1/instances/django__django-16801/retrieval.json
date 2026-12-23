@@ -1,0 +1,14 @@
+{
+  "query": {
+    "problem": "FileField/ImageField always connects a post_init signal handler even when width_field and height_field are unset, causing unnecessary overhead during model initialization.",
+    "context": [
+      "django.db.models.fields.files",
+      "ImageField",
+      "FileField",
+      "post_init signal",
+      "width_field/height_field"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

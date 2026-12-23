@@ -1,10 +1,17 @@
-openai>=1.0.0
-python-dotenv>=1.0.0
-PyPDF2>=3.0.0  # For PDF reading support
-requests>=2.31.0  # For WebFetch tool
-beautifulsoup4>=4.12.0  # For WebFetch HTML parsing
-html2text>=2020.1.16  # For WebFetch markdown conversion
+# 运行 Agent、构建记忆库、生成补丁（conda 环境 code-agent，Python 3.12）
+# 判分用的 swebench 装在另一个环境里，见 requirements-eval.txt
 
-# Testing dependencies
+# Agent 主体
+openai>=3.69          # DeepSeek 走 OpenAI 兼容接口；memory/extract.py 依赖它自带的 httpx2
+python-dotenv>=1.0.0
+
+# 经验记忆模块
+faiss-cpu>=1.8
+sentence-transformers>=3.0   # all-MiniLM-L6-v2 向量化（会一并安装 torch）
+numpy>=1.26
+
+# 数据准备：下载 SWE-bench（data_prep/clean_django.py、benchmark/load_swebench.py）
+datasets>=2.19
+
+# 测试
 pytest>=7.0.0
-pytest-cov>=4.0.0

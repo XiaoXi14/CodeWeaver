@@ -1,0 +1,3 @@
+# 判分环境（conda 环境 swebench-eval，Python 3.11），与 code-agent 环境分开，避免依赖冲突
+# 还需要本地 Docker（Docker Desktop），见 README「判分」一节
+swebench>=5.0

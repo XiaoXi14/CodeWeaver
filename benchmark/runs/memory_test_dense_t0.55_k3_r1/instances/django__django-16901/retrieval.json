@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Chained XOR lookups on databases without native XOR support are combined incorrectly, treating more than two operands as exactly-one instead of parity.",
+    "context": [
+      "django.db.models.Q",
+      "XOR lookup",
+      "database backend fallback",
+      "SQL generation"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

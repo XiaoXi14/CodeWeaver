@@ -1,0 +1,27 @@
+diff --git a/django/forms/models.py b/django/forms/models.py
+index 3fa04b8..326bf84 100644
+--- a/django/forms/models.py
++++ b/django/forms/models.py
+@@ -1178,7 +1178,7 @@ class BaseInlineFormSet(BaseModelFormSet):
+             else:
+                 to_field = self.instance._meta.pk
+             if to_field.has_default():
+-                setattr(self.instance, to_field.attname, None)
++                kwargs["initial"] = None
+ 
+         form.fields[name] = InlineForeignKeyField(self.instance, **kwargs)
+ 
+@@ -1352,9 +1352,11 @@ class InlineForeignKeyField(Field):
+         self.to_field = to_field
+         if self.parent_instance is not None:
+             if self.to_field:
+-                kwargs["initial"] = getattr(self.parent_instance, self.to_field)
++                kwargs.setdefault(
++                    "initial", getattr(self.parent_instance, self.to_field)
++                )
+             else:
+-                kwargs["initial"] = self.parent_instance.pk
++                kwargs.setdefault("initial", self.parent_instance.pk)
+         kwargs["required"] = False
+         super().__init__(*args, **kwargs)
+ 

@@ -1,0 +1,49 @@
+{
+  "query": {
+    "problem": "The floatformat template filter converts Decimal values through float, causing loss of precision in the rendered output.",
+    "context": [
+      "django.template.defaultfilters",
+      "floatformat filter",
+      "Decimal",
+      "template rendering"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11206#0",
+      "score": 0.7131,
+      "bm25": 6.6809,
+      "source_instance": "django__django-11206",
+      "source_created_at": "2019-04-13T10:19:38Z",
+      "payload": {
+        "problem": "A number formatting helper falls back to scientific/exponential notation for extremely small Decimal values even though the requested number of decimal places would round them to zero.",
+        "solution": "In django/utils/numberformat.py's format(), before the scientific-notation cutoff logic, when decimal_pos is given compute a Decimal cutoff of 10**-decimal_pos and replace any Decimal with abs(number) below it by Decimal('0').",
+        "context": [
+          "django.utils.numberformat",
+          "format()",
+          "Decimal",
+          "decimal_pos",
+          "scientific notation"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14373#0",
+      "score": 0.6487,
+      "bm25": 0.0,
+      "source_instance": "django__django-14373",
+      "source_created_at": "2021-05-10T14:40:32Z",
+      "payload": {
+        "problem": "A date/time format specifier that is documented as fixed-width zero-padded (e.g. four-digit year) returns an unpadded integer/string, so values below the width render incorrectly.",
+        "solution": "In django/utils/dateformat.py, inspect the DateFormat/TimeFormat specifier methods (like Y, m, d, H) and wrap the returned value with %0Nd-style formatting (e.g. '%04d' % self.data.year) to enforce the documented width.",
+        "context": [
+          "django.utils.dateformat",
+          "DateFormat",
+          "TimeFormat",
+          "date format specifiers"
+        ]
+      }
+    }
+  ]
+}

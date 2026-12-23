@@ -1,0 +1,33 @@
+{
+  "query": {
+    "problem": "inspect.signature() returns incorrect signature information for methods decorated on model managers because the wrapper only copies name and docstring instead of full function metadata.",
+    "context": [
+      "django.db.models.manager",
+      "model managers",
+      "queryset methods",
+      "inspect.signature",
+      "functools.wraps"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14787#0",
+      "score": 0.5618,
+      "bm25": 11.7463,
+      "source_instance": "django__django-14787",
+      "source_created_at": "2021-08-23T12:59:59Z",
+      "payload": {
+        "problem": "A decorator helper passes a functools.partial (bound method) to user decorators, which then fail when accessing interned function attributes like __name__ or __module__ (e.g., via functools.wraps).",
+        "solution": "In django/utils/decorators.py's _multi_decorate, wrap the created partial with functools.wraps(method) before passing it to the decorator chain so metadata is preserved.",
+        "context": [
+          "django/utils/decorators.py",
+          "_multi_decorate",
+          "method_decorator",
+          "functools.wraps",
+          "functools.partial"
+        ]
+      }
+    }
+  ]
+}

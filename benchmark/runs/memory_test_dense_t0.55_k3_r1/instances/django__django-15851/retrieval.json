@@ -1,0 +1,48 @@
+{
+  "query": {
+    "problem": "dbshell extra parameters are appended after the database name, causing psql to ignore them because PostgreSQL expects options before the database name.",
+    "context": [
+      "dbshell",
+      "postgresql",
+      "management command",
+      "psql"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11239#1",
+      "score": 0.6432,
+      "bm25": 7.4201,
+      "source_instance": "django__django-11239",
+      "source_created_at": "2019-04-16T09:44:54Z",
+      "payload": {
+        "problem": "Backend-specific connection parameters from DATABASES OPTIONS are not mapped to the CLI tool's environment variable or argument conventions, causing dbshell to connect with different security settings than the ORM.",
+        "solution": "Extend the per-backend client implementation (e.g., postgresql client.py) to translate each supported OPTIONS key into the corresponding CLI env var or flag, following the existing pattern used for PGPASSWORD and other params.",
+        "context": [
+          "dbshell",
+          "DatabaseClient.settings_to_cmd_args_env",
+          "django/db/backends/postgresql/client.py",
+          "PGSSL* env vars"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11239#0",
+      "score": 0.5642,
+      "bm25": 9.4096,
+      "source_instance": "django__django-11239",
+      "source_created_at": "2019-04-16T09:44:54Z",
+      "payload": {
+        "problem": "The dbshell command ignores database connection OPTIONS that are normally supported by the backend's actual driver, so TLS/client-certificate settings never reach the command-line client.",
+        "solution": "In the backend's DatabaseClient.settings_to_cmd_args_env(), read the relevant OPTIONS keys from conn_params and forward them as environment variables (e.g., PGSSLMODE, PGSSLROOTCERT, PGSSLCERT, PGSSLKEY) when launching the subprocess.",
+        "context": [
+          "django.db.backends.postgresql.client",
+          "DatabaseClient",
+          "dbshell",
+          "OPTIONS"
+        ]
+      }
+    }
+  ]
+}

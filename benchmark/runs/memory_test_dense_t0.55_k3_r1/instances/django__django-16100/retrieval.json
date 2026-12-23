@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "An admin changelist view that modifies data through list_editable processing is not wrapped in a transaction, allowing partial database changes if an error occurs.",
+    "context": [
+      "django.contrib.admin",
+      "changelist_view",
+      "list_editable",
+      "transactions"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

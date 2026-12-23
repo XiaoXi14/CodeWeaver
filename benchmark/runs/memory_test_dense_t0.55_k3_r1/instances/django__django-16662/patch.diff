@@ -1,0 +1,22 @@
+diff --git a/django/db/migrations/writer.py b/django/db/migrations/writer.py
+index a59f0c8..6367819 100644
+--- a/django/db/migrations/writer.py
++++ b/django/db/migrations/writer.py
+@@ -175,7 +175,16 @@ class MigrationWriter:
+ 
+         # Sort imports by the package / module to be imported (the part after
+         # "from" in "from ... import ..." or after "import" in "import ...").
+-        sorted_imports = sorted(imports, key=lambda i: i.split()[1])
++        # First group the "import" statements and second the "from import"
++        # statements.
++        straight_imports = []
++        imported_items = []
++        for import_line in sorted(imports):
++            if import_line.startswith("from "):
++                imported_items.append(import_line)
++            else:
++                straight_imports.append(import_line)
++        sorted_imports = straight_imports + imported_items
+         items["imports"] = "\n".join(sorted_imports) + "\n" if imports else ""
+         if migration_imports:
+             items["imports"] += (

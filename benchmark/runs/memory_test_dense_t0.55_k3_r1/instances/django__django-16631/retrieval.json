@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "After rotating SECRET_KEY and putting the old key in SECRET_KEY_FALLBACKS, existing user sessions are invalidated because session auth hashes are only computed with SECRET_KEY, not fallback keys.",
+    "context": [
+      "contrib.auth",
+      "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash",
+      "django.utils.crypto.salted_hmac",
+      "SECRET_KEY_FALLBACKS",
+      "sessions"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13551#0",
+      "score": 0.585,
+      "bm25": 10.1516,
+      "source_instance": "django__django-13551",
+      "source_created_at": "2020-10-17T17:22:01Z",
+      "payload": {
+        "problem": "A security token (e.g. password reset) stays valid after a relevant field on the user model changes, because the token hash doesn't incorporate that field.",
+        "solution": "Include the field in the token generator's hash computation. In django/contrib/auth/tokens.py PasswordResetTokenGenerator._make_hash_value, append the email (obtained via user.get_email_field_name() with a safe getattr fallback) so changing it invalidates outstanding tokens.",
+        "context": [
+          "django.contrib.auth.tokens",
+          "PasswordResetTokenGenerator",
+          "_make_hash_value",
+          "get_email_field_name"
+        ]
+      }
+    }
+  ]
+}

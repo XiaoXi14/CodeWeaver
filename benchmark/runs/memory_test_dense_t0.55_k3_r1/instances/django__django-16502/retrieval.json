@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "Development server returns a response body for HTTP HEAD requests instead of stripping it, violating HTTP compliance",
+    "context": [
+      "django.core.servers.basehttp",
+      "runserver",
+      "HTTP HEAD",
+      "WSGIHandler",
+      "response body stripping"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11133#0",
+      "score": 0.577,
+      "bm25": 11.2074,
+      "source_instance": "django__django-11133",
+      "source_created_at": "2019-03-27T06:48:09Z",
+      "payload": {
+        "problem": "A response or bytes-coercion helper stringifies buffer-protocol objects like memoryview instead of converting them to raw bytes, yielding repr text like b'<memory at 0x...>'.",
+        "solution": "In HttpResponseBase.make_bytes, add an explicit isinstance(value, memoryview) branch returning bytes(value) before the generic str(value).encode fallback; apply the same treatment to any other bytes-like types (bytearray, array) that reach the fallback.",
+        "context": [
+          "django.http.response",
+          "HttpResponseBase.make_bytes",
+          "memoryview",
+          "bytes coercion"
+        ]
+      }
+    }
+  ]
+}

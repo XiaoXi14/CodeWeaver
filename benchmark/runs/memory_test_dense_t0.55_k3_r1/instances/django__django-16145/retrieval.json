@@ -1,0 +1,12 @@
+{
+  "query": {
+    "problem": "runserver prints an unusable server URL when the host argument is abbreviated (e.g., \"0\"), instead of expanding it to the equivalent address.",
+    "context": [
+      "django.core.management.commands.runserver",
+      "runserver",
+      "management command"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

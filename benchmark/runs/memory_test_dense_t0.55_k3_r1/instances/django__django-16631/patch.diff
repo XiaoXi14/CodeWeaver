@@ -1,0 +1,75 @@
+diff --git a/django/contrib/auth/__init__.py b/django/contrib/auth/__init__.py
+index 155330c..53855f9 100644
+--- a/django/contrib/auth/__init__.py
++++ b/django/contrib/auth/__init__.py
+@@ -60,6 +60,17 @@ def _get_user_session_key(request):
+     return get_user_model()._meta.pk.to_python(request.session[SESSION_KEY])
+ 
+ 
++def _session_auth_hash_matches(user, session_hash):
++    if constant_time_compare(session_hash, user.get_session_auth_hash()):
++        return True
++    if hasattr(user, "get_session_auth_fallback_hash"):
++        return any(
++            constant_time_compare(session_hash, fallback_hash)
++            for fallback_hash in user.get_session_auth_fallback_hash()
++        )
++    return False
++
++
+ @sensitive_variables("credentials")
+ def authenticate(request=None, **credentials):
+     """
+@@ -106,8 +117,8 @@ def login(request, user, backend=None):
+     if SESSION_KEY in request.session:
+         if _get_user_session_key(request) != user.pk or (
+             session_auth_hash
+-            and not constant_time_compare(
+-                request.session.get(HASH_SESSION_KEY, ""), session_auth_hash
++            and not _session_auth_hash_matches(
++                user, request.session.get(HASH_SESSION_KEY, "")
+             )
+         ):
+             # To avoid reusing another user's session, create a new, empty
+@@ -199,8 +210,8 @@ def get_user(request):
+             # Verify the session
+             if hasattr(user, "get_session_auth_hash"):
+                 session_hash = request.session.get(HASH_SESSION_KEY)
+-                session_hash_verified = session_hash and constant_time_compare(
+-                    session_hash, user.get_session_auth_hash()
++                session_hash_verified = session_hash and _session_auth_hash_matches(
++                    user, session_hash
+                 )
+                 if not session_hash_verified:
+                     request.session.flush()
+diff --git a/django/contrib/auth/base_user.py b/django/contrib/auth/base_user.py
+index 5ee30bf..9f40978 100644
+--- a/django/contrib/auth/base_user.py
++++ b/django/contrib/auth/base_user.py
+@@ -5,6 +5,7 @@ not in INSTALLED_APPS.
+ import unicodedata
+ import warnings
+ 
++from django.conf import settings
+ from django.contrib.auth import password_validation
+ from django.contrib.auth.hashers import (
+     check_password,
+@@ -135,10 +136,18 @@ class AbstractBaseUser(models.Model):
+         """
+         Return an HMAC of the password field.
+         """
++        return self._get_session_auth_hash()
++
++    def get_session_auth_fallback_hash(self):
++        for fallback_secret in settings.SECRET_KEY_FALLBACKS:
++            yield self._get_session_auth_hash(fallback_secret)
++
++    def _get_session_auth_hash(self, secret=None):
+         key_salt = "django.contrib.auth.models.AbstractBaseUser.get_session_auth_hash"
+         return salted_hmac(
+             key_salt,
+             self.password,
++            secret=secret,
+             algorithm="sha256",
+         ).hexdigest()
+ 

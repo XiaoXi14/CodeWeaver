@@ -1,0 +1,66 @@
+{
+  "query": {
+    "problem": "get_format() fails with TypeError when passed a lazy translation string as the format parameter, breaking template filters like date.",
+    "context": [
+      "django.utils.formats.get_format",
+      "template filters",
+      "lazy translation strings",
+      "django.utils.functional"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-15103#0",
+      "score": 0.6086,
+      "bm25": 9.2751,
+      "source_instance": "django__django-15103",
+      "source_created_at": "2021-11-19T15:57:54Z",
+      "payload": {
+        "problem": "A Django helper function/filter requires an optional argument whose omission should produce valid output with that attribute/part omitted rather than raising a TypeError.",
+        "solution": "Give the argument a default of None in both the utility function (django/utils/html.py) and the corresponding template filter (django/template/defaultfilters.py), then conditionally build the output using format_html with different template strings depending on whether the argument is provided.",
+        "context": [
+          "django/utils/html.py",
+          "django/template/defaultfilters.py",
+          "json_script",
+          "format_html",
+          "@register.filter"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13670#0",
+      "score": 0.5683,
+      "bm25": 7.5689,
+      "source_instance": "django__django-13670",
+      "source_created_at": "2020-11-12T11:45:51Z",
+      "payload": {
+        "problem": "A date/time formatting specifier slices the stringified value of a numeric component (e.g. str(year)[2:]), which breaks for values with fewer digits than expected and omits leading zeros.",
+        "solution": "Compute the component numerically (e.g. modulo) and format with zero-padding via '%02d' or str.zfill(), rather than slicing the stringified value, so short values are padded consistently with strftime.",
+        "context": [
+          "django.utils.dateformat",
+          "DateFormat",
+          "format specifiers",
+          "zero-padding"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14373#0",
+      "score": 0.5669,
+      "bm25": 8.0848,
+      "source_instance": "django__django-14373",
+      "source_created_at": "2021-05-10T14:40:32Z",
+      "payload": {
+        "problem": "A date/time format specifier that is documented as fixed-width zero-padded (e.g. four-digit year) returns an unpadded integer/string, so values below the width render incorrectly.",
+        "solution": "In django/utils/dateformat.py, inspect the DateFormat/TimeFormat specifier methods (like Y, m, d, H) and wrap the returned value with %0Nd-style formatting (e.g. '%04d' % self.data.year) to enforce the documented width.",
+        "context": [
+          "django.utils.dateformat",
+          "DateFormat",
+          "TimeFormat",
+          "date format specifiers"
+        ]
+      }
+    }
+  ]
+}

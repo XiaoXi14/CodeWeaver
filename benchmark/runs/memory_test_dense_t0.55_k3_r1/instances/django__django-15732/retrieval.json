@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "Cannot remove a unique_together constraint on a single field when the field also has its own unique or primary key constraint, because the migration looks up unique constraints on the column and expects a single matching constraint.",
+    "context": [
+      "django.db.migrations",
+      "schema editor",
+      "unique_together",
+      "PostgreSQL"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12708#0",
+      "score": 0.7152,
+      "bm25": 20.089,
+      "source_instance": "django__django-12708",
+      "source_created_at": "2020-04-12T22:20:59Z",
+      "payload": {
+        "problem": "Deleting a composed index raises 'Found wrong number of constraints' when another constraint (e.g. a unique_together) exists on the exact same fields, because constraint lookup matches both.",
+        "solution": "In BaseDatabaseSchemaEditor._delete_composed_index() callers, narrow the constraint_type filter to exclude the other constraint kind — e.g. pass {'index': True, 'unique': False} (or symmetrically {'unique': True, 'index': False}) so only the intended index/constraint is selected.",
+        "context": [
+          "django/db/backends/base/schema.py",
+          "BaseDatabaseSchemaEditor._delete_composed_index",
+          "index_together",
+          "unique_together",
+          "migrations"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13568#0",
+      "score": 0.632,
+      "bm25": 5.1211,
+      "source_instance": "django__django-13568",
+      "source_created_at": "2020-10-19T15:20:08Z",
+      "payload": {
+        "problem": "A system check for a model field requires the field to be unique, but falsely errors when uniqueness is enforced via a Meta UniqueConstraint rather than field.unique=True.",
+        "solution": "In the check (e.g., django/contrib/auth/checks.py check_user_model), extend the uniqueness condition to also accept Model._meta.total_unique_constraints entries whose fields tuple equals (field_name,), in addition to the field's unique flag.",
+        "context": [
+          "system checks",
+          "django/contrib/auth/checks.py",
+          "UniqueConstraint",
+          "Model._meta.total_unique_constraints"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12774#0",
+      "score": 0.6289,
+      "bm25": 4.4976,
+      "source_instance": "django__django-12774",
+      "source_created_at": "2020-04-22T11:02:30Z",
+      "payload": {
+        "problem": "QuerySet.in_bulk() rejects a field_name as non-unique because it only checks Field.unique, ignoring uniqueness declared via a total (unconditional) single-field UniqueConstraint in Meta.constraints.",
+        "solution": "In QuerySet.in_bulk() (django/db/models/query.py), when the field's unique flag is False, also scan self.model._meta.constraints for a UniqueConstraint whose condition is None and whose fields equal (field.name,), and only raise ValueError if none matches.",
+        "context": [
+          "django/db/models/query.py",
+          "QuerySet.in_bulk",
+          "django/db/models/constraints.py",
+          "UniqueConstraint",
+          "Meta.constraints"
+        ]
+      }
+    }
+  ]
+}

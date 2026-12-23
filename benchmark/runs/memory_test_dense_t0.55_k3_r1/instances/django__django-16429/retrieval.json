@@ -1,0 +1,69 @@
+{
+  "query": {
+    "problem": "Calling timesince() on an aware datetime more than a month in the past with USE_TZ=True raises TypeError when subtracting naive and aware datetimes",
+    "context": [
+      "django.utils.timesince",
+      "timesince()",
+      "USE_TZ",
+      "timezone-aware datetimes",
+      "TypeError"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13363#0",
+      "score": 0.6347,
+      "bm25": 0.0,
+      "source_instance": "django__django-13363",
+      "source_created_at": "2020-08-29T18:59:41Z",
+      "payload": {
+        "problem": "A database function subclass ignores the tzinfo timezone parameter provided via a mixin and instead hardcodes the global current timezone, producing incorrect results for non-default timezones.",
+        "solution": "In django/db/models/functions/datetime.py, replace direct timezone.get_current_timezone_name() calls in TruncDate.as_sql and TruncTime.as_sql with self.get_tzname() from the TimeZone mixin, which respects the passed tzinfo.",
+        "context": [
+          "django.db.models.functions.datetime",
+          "TruncDate",
+          "TruncTime",
+          "TimeZone.get_tzname",
+          "tzinfo"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11138#1",
+      "score": 0.6234,
+      "bm25": 0.0,
+      "source_instance": "django__django-11138",
+      "source_created_at": "2019-03-28T13:11:56Z",
+      "payload": {
+        "problem": "For SQLite, datetime helper functions registered as SQL functions don't receive the connection timezone, so date extract/trunc/cast lookups interpret stored naive datetimes as UTC instead of the database's TIME_ZONE, producing wrong local dates.",
+        "solution": "Add a conn_tzname argument to the SQLite date/time SQL helper functions and their Python callbacks, pass self.connection.timezone_name from the operations SQL generators, and in _sqlite_datetime_parse attach the connection tzinfo before localtime conversion.",
+        "context": [
+          "django.db.backends.sqlite3.base",
+          "django.db.backends.sqlite3.operations",
+          "_sqlite_datetime_parse",
+          "create_function",
+          "datetime_extract_sql"
+        ]
+      }
+    },
+    {
+      "id": "django__django-14792#0",
+      "score": 0.5965,
+      "bm25": 8.5206,
+      "source_instance": "django__django-14792",
+      "source_created_at": "2021-08-24T09:25:15Z",
+      "payload": {
+        "problem": "Timezone name helper returns the raw zone string instead of a DST-aware abbreviation, so backends that invert/parse tz names (e.g. 'Etc/GMT-10' → 'Etc/GMT+10') produce reversed UTC offsets in SQL.",
+        "solution": "In django/utils/timezone.py, make _get_timezone_name() return timezone.tzname(None) (falling back to str(timezone)) rather than str(timezone), so callers like TimezoneMixin.get_tzname() and DatabaseOperations._prepare_tzname_delta() receive the correct signed offset/abbreviation.",
+        "context": [
+          "django.utils.timezone",
+          "_get_timezone_name",
+          "TimezoneMixin.get_tzname",
+          "DatabaseOperations._prepare_tzname_delta",
+          "Trunc/Extract timezone"
+        ]
+      }
+    }
+  ]
+}

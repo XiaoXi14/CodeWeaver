@@ -1,0 +1,32 @@
+{
+  "query": {
+    "problem": "Subparsers created via add_subparsers() in a custom ArgumentParser subclass do not inherit the parser's custom attributes and error formatting, causing missing required subparser arguments to raise exceptions or stack traces instead of displaying usage errors.",
+    "context": [
+      "django.core.management.base.CommandParser",
+      "CommandParser.add_subparsers()",
+      "django.core.management.base.BaseCommand",
+      "management commands"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-11749#0",
+      "score": 0.6028,
+      "bm25": 15.144,
+      "source_instance": "django__django-11749",
+      "source_created_at": "2019-09-05T21:47:44Z",
+      "payload": {
+        "problem": "call_command raises a CommandError when a keyword argument belongs to a required mutually exclusive argument group, because only individually-required parser actions are converted into parse_args arguments.",
+        "solution": "In django/core/management/__init__.py call_command, collect actions from parser._mutually_exclusive_groups whose group.required is True and treat them as required when deciding whether to append '{}={}'.format(...) to parse_args.",
+        "context": [
+          "management",
+          "call_command",
+          "django/core/management/__init__.py",
+          "argparse._mutually_exclusive_groups",
+          "parser_actions"
+        ]
+      }
+    }
+  ]
+}

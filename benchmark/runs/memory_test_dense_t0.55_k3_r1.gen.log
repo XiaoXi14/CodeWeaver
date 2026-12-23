@@ -1,0 +1,184 @@
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 11340.12it/s]
+记忆库 memory/bank/baseline_train_r1：165 条，tau=0.55 k=3 query_mode=rewrite retrieval=dense
+共 43 题，已完成 0 题，run_id=memory_test_dense_t0.55_k3_r1
+
+===== [1/43] django__django-15731 =====
+检索命中 1 条：[('django__django-14787#0', 0.5618)]
+finish=done iters=4 tools=4 patch_lines=23
+
+===== [2/43] django__django-15732 =====
+检索命中 3 条：[('django__django-12708#0', 0.7152), ('django__django-13568#0', 0.632), ('django__django-12774#0', 0.6289)]
+finish=done iters=8 tools=11 patch_lines=16
+
+===== [3/43] django__django-15741 =====
+检索命中 3 条：[('django__django-15103#0', 0.6086), ('django__django-13670#0', 0.5683), ('django__django-14373#0', 0.5669)]
+finish=done iters=8 tools=7 patch_lines=13
+
+===== [4/43] django__django-15814 =====
+检索命中 3 条：[('django__django-13406#0', 0.6119), ('django__django-11265#0', 0.5892), ('django__django-15022#1', 0.5785)]
+finish=done iters=17 tools=19 patch_lines=13
+
+===== [5/43] django__django-15851 =====
+检索命中 2 条：[('django__django-11239#1', 0.6432), ('django__django-11239#0', 0.5642)]
+finish=done iters=3 tools=3 patch_lines=15
+
+===== [6/43] django__django-15863 =====
+检索命中 2 条：[('django__django-11206#0', 0.7131), ('django__django-14373#0', 0.6487)]
+finish=done iters=4 tools=3 patch_lines=13
+
+===== [7/43] django__django-15916 =====
+检索命中 3 条：[('django__django-14725#1', 0.7018), ('django__django-11433#0', 0.6599), ('django__django-12406#1', 0.5854)]
+finish=done iters=13 tools=16 patch_lines=53
+
+===== [8/43] django__django-15930 =====
+检索命中 1 条：[('django__django-14017#0', 0.5758)]
+finish=done iters=12 tools=21 patch_lines=14
+
+===== [9/43] django__django-15957 =====
+检索命中 3 条：[('django__django-13028#0', 0.5785), ('django__django-11211#0', 0.5665), ('django__django-11265#0', 0.5563)]
+finish=done iters=13 tools=21 patch_lines=74
+
+===== [10/43] django__django-15973 =====
+检索命中 3 条：[('django__django-14580#0', 0.6451), ('django__django-11740#0', 0.6362), ('django__django-12754#0', 0.6006)]
+finish=done iters=10 tools=12 patch_lines=13
+
+===== [11/43] django__django-15987 =====
+检索命中 0 条：[]
+finish=done iters=6 tools=5 patch_lines=13
+
+===== [12/43] django__django-16032 =====
+检索命中 3 条：[('django__django-14351#0', 0.6933), ('django__django-12663#0', 0.6911), ('django__django-11490#0', 0.6501)]
+finish=done iters=14 tools=26 patch_lines=14
+
+===== [13/43] django__django-16082 =====
+检索命中 3 条：[('django__django-13128#0', 0.72), ('django__django-13449#1', 0.6538), ('django__django-13449#0', 0.6512)]
+finish=done iters=7 tools=7 patch_lines=12
+
+===== [14/43] django__django-16100 =====
+检索命中 0 条：[]
+finish=done iters=7 tools=8 patch_lines=28
+
+===== [15/43] django__django-16116 =====
+检索命中 2 条：[('django__django-13809#1', 0.6302), ('django__django-13809#0', 0.5671)]
+finish=done iters=5 tools=4 patch_lines=19
+
+===== [16/43] django__django-16136 =====
+检索命中 2 条：[('django__django-13344#0', 0.5736), ('django__django-11133#1', 0.5626)]
+finish=done iters=3 tools=2 patch_lines=21
+
+===== [17/43] django__django-16145 =====
+检索命中 0 条：[]
+finish=done iters=10 tools=14 patch_lines=13
+
+===== [18/43] django__django-16255 =====
+检索命中 0 条：[]
+finish=done iters=4 tools=3 patch_lines=13
+
+===== [19/43] django__django-16256 =====
+检索命中 1 条：[('django__django-13109#0', 0.619)]
+finish=done iters=6 tools=11 patch_lines=91
+
+===== [20/43] django__django-16263 =====
+检索命中 2 条：[('django__django-13417#0', 0.6118), ('django__django-10880#0', 0.5503)]
+finish=done iters=50 tools=70 patch_lines=125
+
+===== [21/43] django__django-16315 =====
+检索命中 1 条：[('django__django-12774#0', 0.7371)]
+finish=done iters=14 tools=20 patch_lines=15
+
+===== [22/43] django__django-16333 =====
+检索命中 2 条：[('django__django-12406#1', 0.6488), ('django__django-11433#0', 0.601)]
+finish=done iters=3 tools=2 patch_lines=12
+
+===== [23/43] django__django-16429 =====
+检索命中 3 条：[('django__django-13363#0', 0.6347), ('django__django-11138#1', 0.6234), ('django__django-14792#0', 0.5965)]
+finish=done iters=3 tools=2 patch_lines=12
+
+===== [24/43] django__django-16454 =====
+检索命中 1 条：[('django__django-11749#0', 0.6028)]
+finish=done iters=5 tools=8 patch_lines=28
+
+===== [25/43] django__django-16485 =====
+检索命中 3 条：[('django__django-11206#0', 0.7429), ('django__django-14373#0', 0.6448), ('django__django-13670#0', 0.5966)]
+finish=done iters=8 tools=10 patch_lines=14
+
+===== [26/43] django__django-16493 =====
+检索命中 2 条：[('django__django-13343#0', 0.7917), ('django__django-13343#1', 0.7244)]
+finish=done iters=4 tools=3 patch_lines=13
+
+===== [27/43] django__django-16502 =====
+检索命中 1 条：[('django__django-11133#0', 0.577)]
+finish=done iters=15 tools=18 patch_lines=55
+
+===== [28/43] django__django-16560 =====
+检索命中 2 条：[('django__django-13933#0', 0.6169), ('django__django-13568#0', 0.5535)]
+finish=done iters=11 tools=14 patch_lines=258
+
+===== [29/43] django__django-16595 =====
+检索命中 3 条：[('django__django-12754#0', 0.6445), ('django__django-11740#0', 0.6295), ('django__django-14999#0', 0.5984)]
+finish=done iters=9 tools=12 patch_lines=17
+
+===== [30/43] django__django-16631 =====
+检索命中 1 条：[('django__django-13551#0', 0.585)]
+finish=done iters=11 tools=30 patch_lines=75
+
+===== [31/43] django__django-16642 =====
+检索命中 0 条：[]
+finish=done iters=8 tools=12 patch_lines=14
+
+===== [32/43] django__django-16661 =====
+检索命中 3 条：[('django__django-15037#0', 0.6442), ('django__django-13925#0', 0.6185), ('django__django-13109#1', 0.594)]
+finish=done iters=11 tools=10 patch_lines=16
+
+===== [33/43] django__django-16662 =====
+检索命中 3 条：[('django__django-14580#0', 0.6094), ('django__django-12125#0', 0.5641), ('django__django-12754#0', 0.5582)]
+finish=done iters=7 tools=7 patch_lines=22
+
+===== [34/43] django__django-16667 =====
+检索命中 0 条：[]
+finish=done iters=4 tools=3 patch_lines=13
+
+===== [35/43] django__django-16801 =====
+检索命中 0 条：[]
+finish=done iters=4 tools=4 patch_lines=14
+
+===== [36/43] django__django-16819 =====
+检索命中 0 条：[]
+finish=done iters=26 tools=43 patch_lines=79
+
+===== [37/43] django__django-16877 =====
+检索命中 2 条：[('django__django-15022#1', 0.5864), ('django__django-11265#1', 0.5632)]
+finish=done iters=4 tools=5 patch_lines=21
+
+===== [38/43] django__django-16899 =====
+检索命中 1 条：[('django__django-12308#1', 0.5881)]
+finish=done iters=7 tools=12 patch_lines=34
+
+===== [39/43] django__django-16901 =====
+检索命中 0 条：[]
+finish=done iters=14 tools=21 patch_lines=28
+
+===== [40/43] django__django-16938 =====
+检索命中 3 条：[('django__django-13109#0', 0.6371), ('django__django-13109#1', 0.6095), ('django__django-12125#0', 0.5838)]
+finish=done iters=14 tools=19 patch_lines=40
+
+===== [41/43] django__django-16950 =====
+检索命中 3 条：[('django__django-12209#0', 0.6184), ('django__django-14631#0', 0.6027), ('django__django-14725#0', 0.5847)]
+finish=done iters=16 tools=24 patch_lines=27
+
+===== [42/43] django__django-17084 =====
+检索命中 3 条：[('django__django-14122#0', 0.6529), ('django__django-10880#0', 0.644), ('django__django-11603#0', 0.6371)]
+finish=done iters=21 tools=38 patch_lines=14
+
+===== [43/43] django__django-17087 =====
+检索命中 2 条：[('django__django-12125#0', 0.6553), ('django__django-13343#1', 0.5587)]
+finish=done iters=3 tools=2 patch_lines=19
+
+完成。判分文件：/Users/hb35353/workForFun/coding-agent/benchmark/runs/memory_test_dense_t0.55_k3_r1/preds.jsonl
+Could not reach the Hub (Cannot reach https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'sentence-transformers/all-MiniLM-L6-v2'.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8343.41it/s]
+记忆库 memory/bank/baseline_train_r1：165 条，tau=0.55 k=3 query_mode=rewrite retrieval=dense
+共 43 题，已完成 43 题，run_id=memory_test_dense_t0.55_k3_r1
+
+完成。判分文件：/Users/hb35353/workForFun/coding-agent/benchmark/runs/memory_test_dense_t0.55_k3_r1/preds.jsonl

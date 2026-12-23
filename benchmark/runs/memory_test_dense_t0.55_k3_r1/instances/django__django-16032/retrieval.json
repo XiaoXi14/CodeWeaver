@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "A subquery used with __in on the RHS returns too many columns when QuerySet.alias() is chained after annotate(), because selected fields aren't cleared for the subquery.",
+    "context": [
+      "QuerySet.alias()",
+      "QuerySet.annotate()",
+      "__in subquery lookup",
+      "django.db.models.sql.query"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-14351#0",
+      "score": 0.6933,
+      "bm25": 9.6975,
+      "source_instance": "django__django-14351",
+      "source_created_at": "2021-05-05T03:50:44Z",
+      "payload": {
+        "problem": "A Query used as a filter value (e.g. `__in` / `__range` lookup inside OR'd Q objects) expands to all of its select columns in a subquery, causing 'subquery must return only one column' errors because `get_group_by_cols()` returns every external column of the query.",
+        "solution": "Implement `Query.get_group_by_cols()` in django/db/models/sql/query.py: when an alias is given return a single `Ref(alias, self)`; otherwise return `[self]` if any external column is `possibly_multivalued`, else return the plain `external_cols` list.",
+        "context": [
+          "django/db/models/sql/query.py",
+          "Query.get_group_by_cols",
+          "Query.get_external_cols",
+          "expressions.Ref",
+          "subquery"
+        ]
+      }
+    },
+    {
+      "id": "django__django-12663#0",
+      "score": 0.6911,
+      "bm25": 14.6119,
+      "source_instance": "django__django-12663",
+      "source_created_at": "2020-04-04T18:58:49Z",
+      "payload": {
+        "problem": "Filtering against an annotated subquery field whose selected column is a ForeignKey or otherwise carries a `target` attribute fails during lookup preparation (e.g., `TypeError: int() argument ... not 'SimpleLazyObject'`) because the query's `output_field` resolves to the raw field rather than the target field.",
+        "solution": "In `django/db/models/sql/query.py`, update the `Query.output_field` property so that when there is a single selected item it returns `getattr(select, 'target', None) or select.field` (falling back appropriately for annotations), ensuring lookups use the target field's `get_prep_value`.",
+        "context": [
+          "django.db.models.sql.query.Query.output_field",
+          "Subquery",
+          "OuterRef",
+          "annotate/filter"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11490#0",
+      "score": 0.6501,
+      "bm25": 8.2754,
+      "source_instance": "django__django-11490",
+      "source_created_at": "2019-06-19T07:47:46Z",
+      "payload": {
+        "problem": "When a composed/combined query (union, intersection, difference) reuses subqueries, applying values()/values_list() to one combined queryset mutates the shared subquery objects, causing subsequent evaluations to retain the previously set columns.",
+        "solution": "In SQLCompiler.get_combinator_sql (as_sql) in django/db/models/sql/compiler.py, clone the compiler's query before calling set_values() on it so the select list is only applied to the combined queryset's private copy, not the underlying shared query.",
+        "context": [
+          "django.db.models.sql.compiler",
+          "SQLCompiler",
+          "get_combinator_sql",
+          "Query.clone/set_values",
+          "values()/values_list()"
+        ]
+      }
+    }
+  ]
+}

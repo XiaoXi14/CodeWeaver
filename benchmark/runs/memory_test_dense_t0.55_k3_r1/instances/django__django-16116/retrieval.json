@@ -1,0 +1,50 @@
+{
+  "query": {
+    "problem": "A management command's --check flag still performs the default write/create operation instead of exiting after checking, inconsistent with other commands that use --check.",
+    "context": [
+      "makemigrations",
+      "migrate",
+      "optimizemigration",
+      "management commands",
+      "--check option"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13809#1",
+      "score": 0.6302,
+      "bm25": 3.3758,
+      "source_instance": "django__django-13809",
+      "source_created_at": "2020-12-24T15:31:35Z",
+      "payload": {
+        "problem": "System checks and migration checks run eagerly at command startup and block or slow down execution even when the user wants to skip them.",
+        "solution": "Wrap the startup check sequence (self.check(display_num_errors=True) and self.check_migrations()) in a conditional keyed on the parsed options so it can be bypassed while preserving normal output ordering.",
+        "context": [
+          "system checks",
+          "check_migrations",
+          "runserver",
+          "options handling"
+        ]
+      }
+    },
+    {
+      "id": "django__django-13809#0",
+      "score": 0.5671,
+      "bm25": 12.5557,
+      "source_instance": "django__django-13809",
+      "source_created_at": "2020-12-24T15:31:35Z",
+      "payload": {
+        "problem": "A management command lacks the standard --skip-checks flag or its system-check behavior can't be disabled, making it inconsistent with other commands that support --skip-checks.",
+        "solution": "In the command's add_arguments(), add a '--skip-checks' argument with action='store_true', then guard the self.check()/self.check_migrations() calls in execute() with `if not options['skip_checks']:` (BaseCommand in django/core/management/base.py already provides the flag for commands that declare it).",
+        "context": [
+          "management commands",
+          "django/core/management/commands/runserver.py",
+          "django/core/management/base.py",
+          "add_arguments",
+          "BaseCommand.check"
+        ]
+      }
+    }
+  ]
+}

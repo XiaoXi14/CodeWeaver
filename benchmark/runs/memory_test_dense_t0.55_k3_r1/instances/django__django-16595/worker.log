@@ -1,0 +1,21 @@
+[iter 1]
+  tool: Grep
+  tool: Grep
+[iter 2]
+  tool: Read
+[iter 3]
+  tool: Grep
+  tool: Grep
+[iter 4]
+  tool: Read
+  tool: Read
+[iter 5]
+  tool: Grep
+  tool: Grep
+[iter 6]
+  tool: Edit
+[iter 7]
+  tool: Bash
+[iter 8]
+  tool: Grep
+[iter 9]

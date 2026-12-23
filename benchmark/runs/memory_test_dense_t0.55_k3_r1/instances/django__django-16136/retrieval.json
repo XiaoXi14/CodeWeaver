@@ -1,0 +1,50 @@
+{
+  "query": {
+    "problem": "An async class-based view raises a TypeError when it returns a synchronous HttpResponse directly instead of via an awaitable, because the response object is used in an 'await' expression.",
+    "context": [
+      "django.views.generic.View",
+      "async view dispatch",
+      "asgiref",
+      "HttpResponse",
+      "ASGI handler"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13344#0",
+      "score": 0.5736,
+      "bm25": 8.0124,
+      "source_instance": "django__django-13344",
+      "source_created_at": "2020-08-24T20:50:35Z",
+      "payload": {
+        "problem": "Under ASGI/async handlers, a sync-only middleware (or subclasses of MiddlewareMixin that override __init__) can receive a coroutine instead of an HttpResponse in process_response, because MiddlewareMixin's async safety check is bypassed when __init__ isn't chained properly.",
+        "solution": "Ensure every MiddlewareMixin subclass (especially built-in middlewares overriding __init__ without calling super().__init__) calls self._async_check() in __init__ (as defined in MiddlewareMixin/__init__), so sync-only middlewares raise ImproperlyConfigured when used with async handlers rather than silently misbehaving.",
+        "context": [
+          "django.utils.deprecation.MiddlewareMixin",
+          "django.middleware.security",
+          "django.middleware.cache",
+          "ASGI",
+          "sync_capable/async_capable"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11133#1",
+      "score": 0.5626,
+      "bm25": 11.5387,
+      "source_instance": "django__django-11133",
+      "source_created_at": "2019-03-27T06:48:09Z",
+      "payload": {
+        "problem": "Assigning a memoryview to HttpResponse.content treats it as an iterable of chunks, so it gets joined element-wise or mis-handled rather than stored as raw bytes.",
+        "solution": "In the HttpResponse.content setter, extend the non-iterable guard to exclude memoryview (i.e. not isinstance(value, (bytes, str, memoryview))) so the value goes through make_bytes directly.",
+        "context": [
+          "django.http.response",
+          "HttpResponse.content setter",
+          "memoryview",
+          "__iter__ check"
+        ]
+      }
+    }
+  ]
+}

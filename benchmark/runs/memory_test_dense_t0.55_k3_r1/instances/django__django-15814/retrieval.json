@@ -1,0 +1,67 @@
+{
+  "query": {
+    "problem": "QuerySet.only() combined with select_related() crashes with ValueError when the related model is a proxy model, because the deferred field list omits the proxy's primary key attribute.",
+    "context": [
+      "django/db/models/query.py",
+      "django/db/models/sql/query.py",
+      "QuerySet.only()",
+      "select_related()",
+      "proxy models"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-13406#0",
+      "score": 0.6119,
+      "bm25": 11.1996,
+      "source_instance": "django__django-13406",
+      "source_created_at": "2020-09-10T12:38:11Z",
+      "payload": {
+        "problem": "A QuerySet whose query object is replaced (e.g. by unpickling a query from a values()/values_list() queryset) loses its iterable class and returns broken model instances instead of dicts/tuples.",
+        "solution": "In QuerySet.query's setter in django/db/models/query.py, derive _iterable_class from the assigned query: if value.values_select is set, set self._iterable_class = ValuesIterable (consider values_list variants via the query's flag/iterable state) before assigning self._query.",
+        "context": [
+          "django/db/models/query.py",
+          "QuerySet.query setter",
+          "ValuesIterable",
+          "values_select",
+          "Query.__getstate__/__setstate__"
+        ]
+      }
+    },
+    {
+      "id": "django__django-11265#0",
+      "score": 0.5892,
+      "bm25": 7.1289,
+      "source_instance": "django__django-11265",
+      "source_created_at": "2019-04-21T12:57:28Z",
+      "payload": {
+        "problem": "Excluding (or negating) a filter that references a FilteredRelation annotation raises FieldError because the relation name isn't known in the subquery built by split_exclude.",
+        "solution": "In Query.split_exclude, copy self._filtered_relations onto the newly created inner Query before add_filter so the subquery can resolve the filtered relation and apply its join condition.",
+        "context": [
+          "django/db/models/sql/query.py",
+          "Query.split_exclude",
+          "Query._filtered_relations",
+          "FilteredRelation"
+        ]
+      }
+    },
+    {
+      "id": "django__django-15022#1",
+      "score": 0.5785,
+      "bm25": 8.3826,
+      "source_instance": "django__django-15022",
+      "source_created_at": "2021-10-24T17:48:28Z",
+      "payload": {
+        "problem": "Chained queryset.filter() calls with lookups traversing foreign keys can introduce redundant joins for each filter call instead of reusing one join.",
+        "solution": "Accumulate conditions into a single Q object (using & / |=) and issue one filter() call, which lets the ORM reuse joins across conditions.",
+        "context": [
+          "django.db.models.query",
+          "QuerySet.filter",
+          "Q",
+          "ORM joins"
+        ]
+      }
+    }
+  ]
+}

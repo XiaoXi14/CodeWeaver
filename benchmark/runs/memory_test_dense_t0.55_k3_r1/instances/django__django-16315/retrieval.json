@@ -1,0 +1,33 @@
+{
+  "query": {
+    "problem": "QuerySet.bulk_create() with update_conflicts=True generates invalid ON CONFLICT SQL because unique_fields/update_fields use field names instead of db_column names when db_column is set.",
+    "context": [
+      "QuerySet.bulk_create()",
+      "update_conflicts",
+      "unique_fields",
+      "update_fields",
+      "db_column"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": [
+    {
+      "id": "django__django-12774#0",
+      "score": 0.7371,
+      "bm25": 13.5423,
+      "source_instance": "django__django-12774",
+      "source_created_at": "2020-04-22T11:02:30Z",
+      "payload": {
+        "problem": "QuerySet.in_bulk() rejects a field_name as non-unique because it only checks Field.unique, ignoring uniqueness declared via a total (unconditional) single-field UniqueConstraint in Meta.constraints.",
+        "solution": "In QuerySet.in_bulk() (django/db/models/query.py), when the field's unique flag is False, also scan self.model._meta.constraints for a UniqueConstraint whose condition is None and whose fields equal (field.name,), and only raise ValueError if none matches.",
+        "context": [
+          "django/db/models/query.py",
+          "QuerySet.in_bulk",
+          "django/db/models/constraints.py",
+          "UniqueConstraint",
+          "Meta.constraints"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Migration optimizer does not reduce consecutive AddIndex and RemoveIndex operations.",
+    "context": [
+      "migrations",
+      "optimizer",
+      "AddIndex",
+      "RemoveIndex"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}

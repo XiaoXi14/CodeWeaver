@@ -1,0 +1,13 @@
+{
+  "query": {
+    "problem": "Sitemap index raises ValueError from max() on an empty sequence when computing the latest lastmod for a sitemap with no items and a callable lastmod.",
+    "context": [
+      "django.contrib.sitemaps",
+      "Sitemap.get_latest_lastmod",
+      "django.contrib.sitemaps.views.index",
+      "lastmod callable"
+    ]
+  },
+  "retrieval": "dense",
+  "hits": []
+}
