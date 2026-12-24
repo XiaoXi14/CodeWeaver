@@ -64,3 +64,5 @@ benchmark/repos/
 benchmark/workspaces/
 benchmark/eval/
 benchmark/runs/smoke/
+
+notes/
