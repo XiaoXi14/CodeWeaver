@@ -57,7 +57,7 @@ htmlcov/
 .env
 _orig_backup/
 # Book manuscript (local reference only)
-book/
+book
 # Benchmark: 可重新生成或体积大的内容不提交
 benchmark/data/
 benchmark/repos/
@@ -65,4 +65,4 @@ benchmark/workspaces/
 benchmark/eval/
 benchmark/runs/smoke/
 
-notes/
+notes
